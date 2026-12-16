@@ -75,13 +75,14 @@ void items_drop(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy,int enemy
 void enemies_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
     bool pos_find = false;
+    size_t iter_find = 0;
     int pos_x,pos_y;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     Vector2 rand_pos;
     char** col_map = game_data->maps->collision_map->grid;
     //int enemies_amount[4][4] = {{3,2,1,0},{2,3,1,0},{0,2,3,1},{0,0,2,3}};
-    int enemies_amount[4][4] = {{10,2,5,10},{0,2,10,5},{0,10,5,2},{5,2,0,0}};
+    int enemies_amount[4][4] = {{10,20,5,10},{0,20,10,5},{0,10,5,2},{5,20,0,0}};
     float enemies_spawn_zones[4][2] = {{0,0.15},{0.15,0.1},{0.25,0.1},{0.35}};
     int mode[] = {0,0,0,1};
     for (int i =0;i<4;i++)
@@ -90,20 +91,26 @@ void enemies_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
         {
             for (int k =0;k <enemies_amount[i][j];k++)
             {
-                while (!pos_find)
+                while (!pos_find && iter_find <=10000)
                 {
                     rand_pos = rand_pos_within(tilesX,tilesY,enemies_spawn_zones[i][1],enemies_spawn_zones[i][0],mode[i]);
                     pos_x = rand_pos.x;
                     pos_y = rand_pos.y;
+                                        iter_find++;
+
                     if (col_map[pos_x][pos_y] != 'w' && col_map[pos_x][pos_y] != 's' && col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
                     {
                         pos_find = true;
+                        iter_find=0;
                     }
-                    
-                    
                 }
-                
-                
+                if(iter_find>10000)
+                {
+                    iter_find=0;
+                    pos_find = false;
+                    continue;
+                }
+                pr_int(123);
                 int skin = rand_num_within(0,1);
                 
                 spawn_enemy(game_anim,game_data,pos_x,pos_y,enemy_indexes,j,skin);
