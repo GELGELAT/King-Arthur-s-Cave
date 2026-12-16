@@ -5,7 +5,6 @@ void enemies_finding(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
     char** col_map = game_data->maps->collision_map->grid;
     int** id_map = game_data->maps->enemy_map->index_map;
-    Enemy** enemy_map = game_data->maps->enemy_map->enemy_map;
 
 
 
@@ -47,8 +46,9 @@ void enemies_finding(GAME_DATA* game_data,GAME_ANIM* game_anim)
                     if (col_map[current_pos_x][current_pos_y]=='m')
                     {
                         int current_id = id_map[current_pos_x][current_pos_y];
-
-                        append_enemy_to_arr(game_data,game_anim,enemy_map[current_id],2);
+                        Enemy* enemy = llist_find(game_data->maps->enemy_map->enemy_map,
+                        enemy_map_match_id,(void*)(intptr_t)current_id);
+                        append_enemy_to_queue(game_data,game_anim,enemy,2);
 
                     }
                 }
@@ -71,7 +71,7 @@ char enemy_activation(char** col_map,int current_pos_x,int current_pos_y,int rel
     int second_increment_x = second_increment.x;
     int second_increment_y = second_increment.y;
 
-    Vector2 queue[10000][2];
+    Vector2 queue[100000][2];
     int head = 0;
     int tail = 0;
 

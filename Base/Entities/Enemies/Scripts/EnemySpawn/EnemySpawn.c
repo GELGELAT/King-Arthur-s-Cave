@@ -14,8 +14,7 @@ void spawn_enemy(GAME_ANIM *game_anim,GAME_DATA *game_data,int pos_x, int pos_y,
 
     Enemy* enemy = create_enemy(game_anim,enemy_index,enemy_type,pos_x,pos_y,skin); 
     
-    append_enemy_to_arr(game_data,game_anim,enemy,1);
-    game_data->maps->enemy_map->enemy_map[enemy_indexes] = enemy;
+    append_enemy_to_queue(game_data,game_anim,enemy,ENEMY_MAP);
     
     CellsMap* objects_map = game_data->maps->cells_map;
     objects_map->cells[pos_x][pos_y]->objects[2] = enemy->enemy_main->name;
@@ -211,51 +210,58 @@ Enemy* create_enemy(GAME_ANIM* game_anim,int enemy_indexes,int enemy_type,int st
     return enemy;
 }
 
-void append_enemy_to_arr(GAME_DATA *game_data, GAME_ANIM* game_anim,Enemy *enemy, int map_index)
+void append_enemy_to_queue(GAME_DATA *game_data, GAME_ANIM* game_anim,Enemy *enemy, int map_index)
 {
     EnemyMap *enemy_map = game_data->maps->enemy_map;
-    Enemy **current_map;
-    int amount;
-    if (map_index == 1)
+    LlistManager*current_map;
+    if (map_index == ENEMY_MAP)
     {
         current_map = enemy_map->enemy_map;
+        llist_append(current_map,enemy);
         
-        amount = enemy_map->enemy_map_amount;
-        current_map[amount] = enemy;
-        amount +=1;
-        enemy_map->enemy_map_amount =amount;
 
     }
-    else if (map_index == 2)
+    else if (map_index == ENEMY_QUEUE)
     {
         current_map = enemy_map->move_queue;
-        amount = enemy_map->move_queue_amount;
-        current_map[amount] = enemy;
-        amount +=1;
-        enemy_map->move_queue_amount =amount;
+        llist_append(current_map,enemy);
         append_to_anim_enemy_list_updater(game_data,game_anim,enemy);
-        //pr_int(333);
     }
 }
 
-
-void delete_from_move_queue(GAME_DATA* game_data,int id)
+bool enemy_map_match_id(void* enemy_,void*index_)
 {
-    bool find_flag = false;
-    Enemy** move_queue = game_data->maps->enemy_map->move_queue;
-    for (int i = 0;i<game_data->maps->enemy_map->move_queue_amount;i++)
-    {
-        if (!find_flag )
-        {
-            if(move_queue[i]->enemy_main->index == id)
-            {
-                find_flag = true;
-            }
-        }
-        else
-        {
-            move_queue[i-1] = move_queue[i];
-        }
+    Enemy* enemy = (Enemy*)enemy_;
+    int index = (int)(intptr_t)index_;
+    if(enemy->enemy_main->index==index)
+    {return true;
     }
-    game_data->maps->enemy_map->move_queue_amount -=1;
+    else
+    {
+        return false;
+    }
+}
+void enemy_deleter(void* enemy_)
+{
+    Enemy* enemy = (Enemy*)enemy_;
+    Allocator* alloc = enemy->alloc;
+    destroy_allocator(alloc);
+}
+void delete_from_enemy_map(GAME_DATA* game_data,int id,EnemyQueue pool_id)
+{
+    EnemyMap *enemy_map=game_data->maps->enemy_map;
+    LlistManager* manager;
+    if(pool_id==ENEMY_MAP)
+    {
+        manager = enemy_map->enemy_map;
+        llist_find_and_delete(manager,enemy_map_match_id,
+        enemy_deleter,(void*)(intptr_t)(id));
+    }
+    else
+    {
+        manager = enemy_map->move_queue;
+        llist_find_and_delete(manager,enemy_map_match_id,
+        NULL,(void*)(intptr_t)(id));
+    }
+    
 }

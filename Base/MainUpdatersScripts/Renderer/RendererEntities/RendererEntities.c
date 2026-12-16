@@ -1,39 +1,26 @@
 #include "RendererEntities.h"
 
-void draw_enemy(GAME_DATA* game_data)
+void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
+{
+    Enemy* cur_enemy = (Enemy*)enemy_;
+    GAME_DATA* game_data=(GAME_DATA*)game_data_;
+    GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
+    if (cur_enemy->current_animation != NULL)
+    {
+        //cur_enemy->current_animation = &cur_enemy->enemy_animations->breathe;
+        //pr_int(cur_enemy->current_animation->framesCounter);
+        int pos_x = cur_enemy->enemy_position->position_pixels->pos_pixels.x -cur_enemy->enemy_animations->alignment_x;
+        int pos_y =cur_enemy->enemy_position->position_pixels->pos_pixels.y -cur_enemy->enemy_animations->alignment_y;
+        //pr_int(cur_enemy->current_animation->texture.id);
+        draw_animation(cur_enemy->current_animation[0],(Vector2){pos_x,pos_y},cur_enemy->enemy_animations->size_x,cur_enemy->enemy_animations->size_y,4,0,WHITE);
+        draw_animation(cur_enemy->enemy_current_effects->current_attack_animation[0],(Vector2){pos_x-cur_enemy->enemy_animations_effects->effect_attack->alignment_x,pos_y-cur_enemy->enemy_animations_effects->effect_attack->alignment_y},cur_enemy->enemy_animations_effects->effect_attack->size_x,cur_enemy->enemy_animations_effects->effect_attack->size_y,4,0,WHITE);
+    }
+}
+void draw_enemy(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
     EnemyMap* enemy_map = game_data->maps->enemy_map;
-    Enemy** enemy_arr = enemy_map->move_queue;
-    int* amount = &enemy_map->move_queue_amount;
-    for (int i =0;i<*amount;i++)
-    {
-        Enemy* cur_enemy = enemy_arr[i];
-        /*
-        for (int i = 0;i<4;i++)
-        {
-            if (cur_enemy->enemy_main->name==enemy_texturs[i])
-            {
-                //draw_animation(&cur_anim,pos_1,64,64,4,0);
-                DrawCircle(cur_enemy->enemy_position->position_pixels->pos_pixels.x,cur_enemy->enemy_position->position_pixels->pos_pixels.y, 32.0f, color_enemy_texturs[i]);
-            }
-        }
-            */
-        if (cur_enemy->current_animation != NULL)
-        {
-            //cur_enemy->current_animation = &cur_enemy->enemy_animations->breathe;
-            //pr_int(cur_enemy->current_animation->framesCounter);
-            int pos_x = cur_enemy->enemy_position->position_pixels->pos_pixels.x -cur_enemy->enemy_animations->alignment_x;
-            int pos_y =cur_enemy->enemy_position->position_pixels->pos_pixels.y -cur_enemy->enemy_animations->alignment_y;
-            //pr_int(cur_enemy->current_animation->texture.id);
-            draw_animation(cur_enemy->current_animation[0],(Vector2){pos_x,pos_y},cur_enemy->enemy_animations->size_x,cur_enemy->enemy_animations->size_y,4,0,WHITE);
-            draw_animation(cur_enemy->enemy_current_effects->current_attack_animation[0],(Vector2){pos_x-cur_enemy->enemy_animations_effects->effect_attack->alignment_x,pos_y-cur_enemy->enemy_animations_effects->effect_attack->alignment_y},cur_enemy->enemy_animations_effects->effect_attack->size_x,cur_enemy->enemy_animations_effects->effect_attack->size_y,4,0,WHITE);
-        }
-        
-        
-    }
-        
-        
-    
+    LlistManager * move_queue= enemy_map->move_queue;
+    llist_activate(move_queue,draw_enemy_fn,game_data,game_anim);
 }
 
 void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2)

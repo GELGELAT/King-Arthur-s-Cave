@@ -133,7 +133,6 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
-                            delete_from_move_queue(game_data,enemy_index);
                         }
                         else
                         {
@@ -325,7 +324,6 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
-                            delete_from_move_queue(game_data,enemy_index);
                         }
                         else
                         {
@@ -517,7 +515,6 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
-                            delete_from_move_queue(game_data,enemy_index);
                         }
                         else
                         {

@@ -7,7 +7,8 @@ void player_attaks(GAME_DATA* game_data, GAME_ANIM* game_anim,int enemy_x, int e
     EnemyMap* enemy_map = game_data->maps->enemy_map;
     int** id_map = enemy_map->index_map;
     int current_enemy_id = id_map[enemy_x][enemy_y];
-    Enemy* current_enemy = enemy_map->enemy_map[current_enemy_id];
+    Enemy* current_enemy = llist_find(game_data->maps->enemy_map->enemy_map,
+                        enemy_map_match_id,(void*)(intptr_t)current_enemy_id);
     
     Player* player = game_data->player;
     int player_damage = rand_num_within(player->player_stats->player_characteristics->min_physical_damage,player->player_stats->player_characteristics->max_physical_damage);

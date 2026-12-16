@@ -46,7 +46,6 @@ void enemy_life_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
         game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
         game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
         items_drop(game_data,game_anim,enemy,(int)enemy_x,(int)enemy_y);
-        delete_from_move_queue(game_data,enemy->enemy_main->index);
         */
 
     }
@@ -128,5 +127,6 @@ Enemy* get_enemy_from_enemy_map(GAME_DATA* game_data, int enemy_index)
     {
         return NULL;
     }
-    return game_data->maps->enemy_map->enemy_map[enemy_index];
+    return llist_find(game_data->maps->enemy_map->enemy_map,enemy_map_match_id,
+        (void*)(intptr_t)enemy_index);
 }

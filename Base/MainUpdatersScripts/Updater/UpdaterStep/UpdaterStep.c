@@ -12,7 +12,7 @@ void after_step(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
     player_review(game_data);
     enemies_finding(game_data,game_anim);
-    enemies_moving(game_data);
+    enemies_moving(game_data,game_anim);
     enemy_step_flag = false;
 }
 void enemies_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim)
