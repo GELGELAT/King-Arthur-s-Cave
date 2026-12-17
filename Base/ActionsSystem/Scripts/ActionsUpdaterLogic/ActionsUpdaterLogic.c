@@ -63,7 +63,4 @@ void append_action_to_actions_map(GAME_DATA* game_data,Action* action)
     
 
 }
-void delete_action_from_queue_action_map(Llist* cur_lst)
-{
-    llist_delete(cur_lst,action_deleter);
-}
+

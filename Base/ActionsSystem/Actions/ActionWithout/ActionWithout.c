@@ -136,7 +136,6 @@ void without_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
-                            delete_from_move_queue(game_data,enemy_index);
                         }
                         else
                         {
@@ -390,7 +389,7 @@ void without_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                     game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                     game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                     game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
-                    delete_from_move_queue(game_data,enemy_index);
+                    delete_from_enemy_map(game_data,enemy_index,ENEMY_QUEUE);
                     delete_from_anim_enemy_list_updater(game_data,game_anim,enemy);
                 }
                 else if (action_type[0] == RECEIVING_DAMAGE)
@@ -399,8 +398,10 @@ void without_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                     enemy->current_animation[0]->currentFrame =0;
                     enemy->current_animation[0]->framesCounter = 0;
                 }
+                if (action_type[0] != DIE)
                 enemy_animation_direction(directing_x,directing_y,enemy);
-                
+                if (action_type[0] == DIE)
+                delete_from_enemy_map(game_data,enemy_index,ENEMY_MAP);
             }
             else if (object_type == PLAYER)
             {

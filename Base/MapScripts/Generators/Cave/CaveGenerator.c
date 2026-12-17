@@ -60,8 +60,8 @@ void print_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_
 
 void random_filling(GAME_DATA *game_data)
 {
-    float percentage_fill = 0.4;
-    float percentage_filling = 0.4;
+    float percentage_fill = 0.4; //0,4
+    float percentage_filling = 0.4;//0.4
 
     int counter_fill = 0;
 

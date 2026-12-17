@@ -329,10 +329,8 @@ CollisionMap* create_collision_map(Allocator* alloc,int tilesX, int tilesY)
 EnemyMap* create_enemy_map(Allocator* alloc,int enemy_indexes,int tilesX,int tilesY)
 {
     EnemyMap* enemy_map = alloc_alloc(alloc,sizeof(EnemyMap));
-    enemy_map->enemy_map = alloc_alloc(alloc,sizeof(Enemy*)*100);
-    enemy_map->move_queue = alloc_alloc(alloc,sizeof(Enemy*)*100);
-    enemy_map->move_queue_amount = 0;
-    enemy_map->enemy_map_amount = 0;
+    enemy_map->enemy_map = llist_manager_create();
+    enemy_map->move_queue = llist_manager_create();
 
     enemy_map->index_map = alloc_alloc(alloc,sizeof(int*)*tilesX);
     for (int x = 0;x<tilesX;x++)

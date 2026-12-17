@@ -15,10 +15,8 @@ typedef struct ActionsMap
 }ActionsMap;
 typedef struct EnemyMap
 {
-    Enemy** move_queue;
-    int move_queue_amount;
-    Enemy** enemy_map;
-    int enemy_map_amount;
+    LlistManager * move_queue;
+    LlistManager * enemy_map;
     int** index_map;
 }EnemyMap;
 typedef struct ItemTilesPos

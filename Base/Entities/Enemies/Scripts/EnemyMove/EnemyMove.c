@@ -1,33 +1,17 @@
 #include "EnemyMove.h"
 
-void enemies_moving(GAME_DATA* game_data)
+void enemies_moving(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
-    Enemy** enemyeis = game_data->maps->enemy_map->move_queue;
-    int amount_enemyeis = game_data->maps->enemy_map->move_queue_amount;
-    if (amount_enemyeis == 0)
-    {
+    LlistManager* enemy_move_queue = game_data->maps->enemy_map->move_queue;
+    llist_activate(enemy_move_queue,enemy_moving,game_data,game_anim);
 
-    }
-    else
-    {
-        for (int i =0;i<amount_enemyeis;i++)
-        {
-            if (enemyeis[i]->current_animation != NULL)
-            {
-                //enemyeis[i]->current_animation = &enemyeis[i]->enemy_animations->attack;
-                
-                //enemyeis[i]->current_animation = &enemyeis[i]->enemy_animations->breathe;
-            }
-            enemy_moving(game_data,enemyeis[i]);
-            
-            
-            
-        }
-    }
 }
 
-void enemy_moving(GAME_DATA* game_data,Enemy* enemy)
+void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
 {
+    Enemy* enemy = (Enemy*)enemy_;
+    GAME_DATA* game_data=(GAME_DATA*)game_data_;
+    GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
     Allocator* alloc_path = create_alloc(1024*1024);
     int** id_map = game_data->maps->enemy_map->index_map;
     CellsMap* objecta_map = game_data->maps->cells_map;

@@ -288,6 +288,7 @@ void delete_from_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_an
     bool find_flag = false;
     Animation*** anim_enemy_list = game_anim->maps->animation_enemies_map->animation_map_queue;
     int* amount = &game_anim->maps->animation_enemies_map->amount_animation_map_queue;
+
     for (int i = 0;i<*amount;i++)
     {
         if (!find_flag )
@@ -295,6 +296,7 @@ void delete_from_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_an
             if(anim_enemy_list[i] == enemy->enemy_current_effects->current_attack_animation)
             {
                 find_flag = true;
+               
             }
         }
         else
