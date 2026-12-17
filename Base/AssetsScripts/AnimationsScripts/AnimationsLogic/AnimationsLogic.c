@@ -1,15 +1,7 @@
 #include "AnimationsLogic.h"
 #include <math.h>
-void append_player_anim_to_arr(GAME_ANIM* game_anim,Animation** anim)
-{
-    Animation*** queue = game_anim->maps->animation_player_map->animation_map_queue;
-    int amount_queue = game_anim->maps->animation_player_map->amount_animation_map_queue;
 
-    
-    queue[amount_queue] = anim;
-    game_anim->maps->animation_player_map->amount_animation_map_queue +=1;
-    
-}
+
 void draw_animation(Animation* anim,Vector2 pos,int size_x,int size_y,int pos_index,float rotate, Color color) 
 {
     if (anim == NULL)
@@ -24,6 +16,11 @@ void draw_animation(Animation* anim,Vector2 pos,int size_x,int size_y,int pos_in
     Rectangle dest = {pos.x+rand_pos[pos_index][0],pos.y+rand_pos[pos_index][1],size_x,size_y};
     DrawTexturePro(anim->texture,anim->cur_frameRec,dest,(Vector2){0,0}, rotate, color);
 }
+void append_player_anim_to_arr(GAME_ANIM* game_anim,Animation** anim)
+{
+    vanim_append_anim_2_ptr_to_llist(game_anim,anim);
+
+}
 Animation get_item_animation(GAME_ANIM* game_anim,int index) 
 {
     Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
@@ -31,12 +28,7 @@ Animation get_item_animation(GAME_ANIM* game_anim,int index)
 }
 void append_item_anim_to_arr(GAME_ANIM* game_anim,Animation* anim)
 {
-    Animation** queue = game_anim->maps->animation_items_map->animation_map_queue;
-    int amount_queue = game_anim->maps->animation_items_map->amount_animation_map_queue;
-
-    
-    queue[amount_queue] = anim;
-    game_anim->maps->animation_items_map->amount_animation_map_queue +=1;
+    vanim_append_anim_ptr_to_llist(game_anim,anim);
     
 }
 
@@ -252,52 +244,19 @@ void append_item_animation(GAME_ANIM* game_anim,int object_type,int textur_type,
 void append_to_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
 {//связали монстра с анимацией и апдейтором
     if (enemy->current_animation != NULL)
-    {
-        //pr_int(444);   
-        Animation*** anim_enemy_list = game_anim->maps->animation_enemies_map->animation_map_queue;
-        int* amount = &game_anim->maps->animation_enemies_map->amount_animation_map_queue;
-        anim_enemy_list[*amount] = enemy->current_animation;
-        
-        *amount+=1;
-
+    { 
+        vanim_append_anim_2_ptr_to_llist(game_anim,enemy->current_animation);
     }
-    
     if (enemy->enemy_current_effects->current_attack_animation[0] == NULL)
     {
-        
-        //pr_int(4414);   
-        Animation*** anim_enemy_list = game_anim->maps->animation_enemies_map->animation_map_queue;
-        int* amount = &game_anim->maps->animation_enemies_map->amount_animation_map_queue;
-
-        anim_enemy_list[*amount] = enemy->enemy_current_effects->current_attack_animation;
-        
-        *amount+=1;
+        vanim_append_anim_2_ptr_to_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
     }
         
 }
 void delete_from_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
 {
-
-    bool find_flag = false;
-    Animation*** anim_enemy_list = game_anim->maps->animation_enemies_map->animation_map_queue;
-    int* amount = &game_anim->maps->animation_enemies_map->amount_animation_map_queue;
-
-    for (int i = 0;i<*amount;i++)
-    {
-        if (!find_flag )
-        {
-            if(anim_enemy_list[i] == enemy->enemy_current_effects->current_attack_animation)
-            {
-                find_flag = true;
-               
-            }
-        }
-        else
-        {
-            anim_enemy_list[i-2] = anim_enemy_list[i];
-        }
-    }
-    game_anim->maps->animation_enemies_map->amount_animation_map_queue -=2;
+    vanim_delete_anim_2_ptr_from_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
+    vanim_delete_anim_2_ptr_from_llist(game_anim,enemy->current_animation);
 }
 void play_full_animation(GAME_DATA* game_data,Action* action,float directing_x,float directing_y)
 {

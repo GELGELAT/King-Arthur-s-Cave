@@ -14,7 +14,7 @@ void vanim_manager_updater(void* main_anim_,void* null_1,void* null_2)
     AnimType type = main_anim->type;
     if(type == ANIM_PTR)
     {
-        vanim_update_animation_ptr((Animation*)main_anim->anim)
+        vanim_update_animation_ptr((Animation*)main_anim->anim);
     }
     else
     {
@@ -32,4 +32,42 @@ void vanim_update_animation_2_ptr(Animation** anim)
 void vanim_deleter_main_anim(MainAnim* main_anim)
 {
     free(main_anim);
+}
+void vanim_append_anim_2_ptr_to_llist(GAME_ANIM* game_anim,Animation** anim)
+{
+    LlistManager* manager = game_anim->maps->animation_main_map->anim_main_map;
+    MainAnim*main_anim = vanim_create(anim,ANIM_2_PTR);
+    llist_append(manager,main_anim);
+}
+void vanim_append_anim_ptr_to_llist(GAME_ANIM* game_anim,Animation* anim)
+{
+    LlistManager* manager = game_anim->maps->animation_main_map->anim_main_map;
+    MainAnim*main_anim = vanim_create(anim,ANIM_PTR);
+    llist_append(manager,main_anim);
+}
+void vanim_delete_anim_ptr_from_llist(GAME_ANIM* game_anim,Animation* anim)
+{
+    LlistManager* manager = game_anim->maps->animation_main_map->anim_main_map;
+    llist_find_and_delete(manager,vanim_match_anim_ptr,NULL,anim);
+}
+bool vanim_match_anim_ptr(void* main_anim_,void* anim_)
+{
+    MainAnim*main_anim=(MainAnim*)main_anim_;
+    Animation*anim=(Animation*)anim_;
+    if(main_anim->type==ANIM_PTR&&main_anim->anim==anim)
+    return true;
+    return false;
+}
+void vanim_delete_anim_2_ptr_from_llist(GAME_ANIM* game_anim,Animation** anim)
+{
+    LlistManager* manager = game_anim->maps->animation_main_map->anim_main_map;
+    llist_find_and_delete(manager,vanim_match_anim_2_ptr,NULL,anim);
+}
+bool vanim_match_anim_2_ptr(void* main_anim_,void* anim_)
+{
+    MainAnim*main_anim=(MainAnim*)main_anim_;
+    Animation*anim=(Animation*)anim_;
+    if(main_anim->type==ANIM_2_PTR&&main_anim->anim==anim)
+    return true;
+    return false;
 }

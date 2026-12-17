@@ -5,6 +5,7 @@
 #include "AnimationsUpdater.h"
 #include "AnimationsInit.h"
 #include "EnemyMisc.h"
+#include "void_anim_work.h"
 
 void append_player_anim_to_arr(GAME_ANIM *game_anim, Animation **anim);
 
