@@ -13,8 +13,5 @@ void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim)
 
 void update_animations(GAME_ANIM* game_anim)
 {
-    update_items_animations(game_anim);
-    update_ememies_animations(game_anim);
-    update_player_animations(game_anim);
-    update_action_tiles_animations(game_anim);
+    update_all_animations(game_anim);
 }

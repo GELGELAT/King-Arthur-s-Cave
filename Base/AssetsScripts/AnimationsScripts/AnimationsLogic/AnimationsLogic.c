@@ -39,13 +39,6 @@ void append_item_anim_to_arr(GAME_ANIM* game_anim,Animation* anim)
     game_anim->maps->animation_items_map->amount_animation_map_queue +=1;
     
 }
-void append_item_anim_to_map(GAME_ANIM* game_anim,Animation anim,int index)
-{
-    Animation* map = game_anim->maps->animation_items_map->animation_map;
-    map[index] = anim;
-    
-
-}
 
 void delete_from_item_anim_queue(GAME_DATA* game_data,GAME_ANIM* game_anim,int id)
 {
