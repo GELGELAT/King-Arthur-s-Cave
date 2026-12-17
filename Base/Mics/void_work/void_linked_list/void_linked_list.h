@@ -27,10 +27,13 @@ LlistManager *llist_manager_create();
 LlistManager *llist_append(LlistManager *lstm, void *data);
 
 void llist_delete(Llist *lst, void (*del_data)(void *data));
+//возращает из списка по ctx
 void *llist_find(LlistManager *list_manager, bool (*match_fn)(void *data, void *ctx), void *ctx);
+//удаляет из списка по ctx
 void llist_find_and_delete(LlistManager *list_manager, bool (*match_fn)(void *data, void *ctx), void (*delete_fn)(void *ctx), void *ctx);
+//проверяет каждый эл из списка если условие выполнино активирует иначе удалает
 void llist_check_and_delete_or_activate(LlistManager *list_manager, bool (*match_fn)(void *ctx), void (*delete_fn)(void *ctx), void (*activate_fn)(void *ctx, void *ctx1, void *ctx2), void *ctx1, void *ctx2);
-
+//проходит по каждому и выполняет
 void llist_activate(LlistManager * list_manager, void(* activate_fn)(void *ctx, void *ctx1, void *ctx2), void * ctx1, void * ctx2);
 
 
