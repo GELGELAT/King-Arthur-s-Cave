@@ -401,6 +401,7 @@ void without_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                 if (action_type[0] != DIE)
                 enemy_animation_direction(directing_x,directing_y,enemy);
                 if (action_type[0] == DIE)
+                
                 delete_from_enemy_map(game_data,enemy_index,ENEMY_MAP);
             }
             else if (object_type == PLAYER)

@@ -21,224 +21,18 @@ void append_player_anim_to_arr(GAME_ANIM* game_anim,Animation** anim)
     vanim_append_anim_2_ptr_to_llist(game_anim,anim);
 
 }
-Animation get_item_animation(GAME_ANIM* game_anim,int index) 
-{
-    Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
-    return anim_map[index];
-}
+
 void append_item_anim_to_arr(GAME_ANIM* game_anim,Animation* anim)
 {
     vanim_append_anim_ptr_to_llist(game_anim,anim);
     
 }
 
-void delete_from_item_anim_queue(GAME_DATA* game_data,GAME_ANIM* game_anim,int id)
+void delete_from_item_anim_queue(GAME_DATA* game_data,GAME_ANIM* game_anim,Item* item)
 {
-    if (id > -1)
-    {
-        bool find_flag = false;
-        Animation** queue = game_anim->maps->animation_items_map->animation_map_queue;
-        for (int i = 0;i<game_anim->maps->animation_items_map->amount_animation_map_queue;i++)
-        {
-            if (!find_flag )
-            {
-                if(queue[i]->index == id)
-                {
-                    find_flag = true;
-                }
-            }
-            else
-            {
-                queue[i-1] = queue[i];
-            }
-        }
-        game_anim->maps->animation_items_map->amount_animation_map_queue -=1;
-    }
-    
+    vanim_append_anim_ptr_to_llist(game_anim,item->cur_anim);
 }
-void append_item_animation(GAME_ANIM* game_anim,int object_type,int textur_type,int object_id)
-{
-    if (object_type ==EXP)
-    {   
-        Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
-        if (textur_type == small)
-        {
-            Animation small_exp_anim = game_anim->animations->items_animation->misc_animation->exps_animation->small_exp;
-            small_exp_anim.currentFrame = rand_num_within(0,3);
 
-            anim_map[object_id] = small_exp_anim;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == medium)
-        {
-            Animation medium_exp_anim = game_anim->animations->items_animation->misc_animation->exps_animation->medium_exp;
-            //pr_int(medium_exp_anim.framesSpeed);
-            medium_exp_anim.currentFrame = rand_num_within(0,3);
-            anim_map[object_id] = medium_exp_anim;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-    }
-    else if (object_type ==HEALS)
-    {   
-        Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
-        if (textur_type == small)
-        {
-            Animation small_heal_anim = game_anim->animations->items_animation->misc_animation->heals_animation->small_heals;
-            small_heal_anim.currentFrame = 0;
-
-            anim_map[object_id] = small_heal_anim;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == medium)
-        {
-            Animation medium_heal_anim = game_anim->animations->items_animation->misc_animation->heals_animation->medium_heals;
-            //pr_int(medium_exp_anim.framesSpeed);
-            medium_heal_anim.currentFrame = 0;
-            anim_map[object_id] = medium_heal_anim;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-    }
-    else if (object_type ==ARMOR_CHEST) 
-    {   
-        Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
-        if (textur_type == 0)
-        {
-            Animation wooden_armor = game_anim->animations->items_animation->equipment_animation->armors_animation->wooden_armor;
-            wooden_armor.currentFrame = 0;
-
-            anim_map[object_id] = wooden_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 1)
-        {
-            Animation leather_armor = game_anim->animations->items_animation->equipment_animation->armors_animation->leather_armor;
-            //pr_int(medium_exp_anim.framesSpeed);
-            leather_armor.currentFrame = 0;
-            anim_map[object_id] = leather_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 2)
-        {
-            Animation iron_armor = game_anim->animations->items_animation->equipment_animation->armors_animation->iron_armor;
-            //pr_int(medium_exp_anim.framesSpeed);
-            iron_armor.currentFrame = 0;
-            anim_map[object_id] = iron_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 3)
-        {
-            Animation mithril_armor = game_anim->animations->items_animation->equipment_animation->armors_animation->mithril_armor;
-            //pr_int(medium_exp_anim.framesSpeed);
-            mithril_armor.currentFrame = 0;
-            anim_map[object_id] = mithril_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-    }
-    else if (object_type ==WEAPON) 
-    {   
-        Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
-        if (textur_type == 0)
-        {
-            Animation wooden_armor = game_anim->animations->items_animation->equipment_animation->swords_animation->wooden_weapon;
-            wooden_armor.currentFrame = 0;
-
-            anim_map[object_id] = wooden_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 1)
-        {
-            Animation leather_armor = game_anim->animations->items_animation->equipment_animation->swords_animation->stone_weapon;
-            //pr_int(medium_exp_anim.framesSpeed);
-            leather_armor.currentFrame = 0;
-            anim_map[object_id] = leather_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 2)
-        {
-            Animation iron_armor = game_anim->animations->items_animation->equipment_animation->swords_animation->iron_weapon;
-            //pr_int(medium_exp_anim.framesSpeed);
-            iron_armor.currentFrame = 0;
-            anim_map[object_id] = iron_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 3)
-        {
-            Animation mithril_armor = game_anim->animations->items_animation->equipment_animation->swords_animation->mithril_weapon;
-            //pr_int(medium_exp_anim.framesSpeed);
-            mithril_armor.currentFrame = 0;
-            anim_map[object_id] = mithril_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-    }
-    else if (object_type ==HELMET) 
-    {   
-        Animation* anim_map = game_anim->maps->animation_items_map->animation_map;
-        if (textur_type == 0)
-        {
-            Animation wooden_armor = game_anim->animations->items_animation->equipment_animation->helmets_animation->wooden_HELMET;
-            wooden_armor.currentFrame = 0;
-
-            anim_map[object_id] = wooden_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 1)
-        {
-            Animation leather_armor = game_anim->animations->items_animation->equipment_animation->helmets_animation->leather_HELMET;
-            //pr_int(medium_exp_anim.framesSpeed);
-            leather_armor.currentFrame = 0;
-            anim_map[object_id] = leather_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 2)
-        {
-            Animation iron_armor = game_anim->animations->items_animation->equipment_animation->helmets_animation->iron_HELMET;
-            //pr_int(medium_exp_anim.framesSpeed);
-            iron_armor.currentFrame = 0;
-            anim_map[object_id] = iron_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-        else if (textur_type == 3)
-        {
-            Animation mithril_armor = game_anim->animations->items_animation->equipment_animation->helmets_animation->mithril_HELMET;
-            //pr_int(medium_exp_anim.framesSpeed);
-            mithril_armor.currentFrame = 0;
-            anim_map[object_id] = mithril_armor;
-            anim_map[object_id].index = object_id;
-            anim_map[object_id].isPlaying = true;
-            append_item_anim_to_arr(game_anim,&anim_map[object_id]);
-        }
-    }
-}
 
 
 void append_to_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
@@ -247,10 +41,10 @@ void append_to_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim
     { 
         vanim_append_anim_2_ptr_to_llist(game_anim,enemy->current_animation);
     }
-    if (enemy->enemy_current_effects->current_attack_animation[0] == NULL)
-    {
-        vanim_append_anim_2_ptr_to_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
-    }
+    //if (enemy->enemy_current_effects->current_attack_animation[0] == NULL)
+   // {
+    //    vanim_append_anim_2_ptr_to_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
+    //}
         
 }
 void delete_from_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)

@@ -1,28 +1,28 @@
 #include "PlayerItem.h"
 
-int player_ground_check(GAME_DATA* game_data,GAME_ANIM* game_anim,int new_x,int new_y)
+Item* player_ground_check(GAME_DATA* game_data,GAME_ANIM* game_anim,int new_x,int new_y)
 {
-    int taken=-2;
+    Item* item =NULL;
     CellsMap* objects_map =game_data->maps->cells_map;
     int** items_indices = game_data->maps->items_map->index_map;
     
     if (items_indices[new_x][new_y] != -1)
     {
-         taken = take_item(game_data,game_anim,items_indices[new_x][new_y],new_x,new_y);
+         item = take_item(game_data,game_anim,items_indices[new_x][new_y]);
     }
-    if (taken != -1)
+    if (item)
     {
         objects_map->cells[new_x][new_y]->objects[1] = NULL;
         items_indices[new_x][new_y] = -1;
-        return taken;
+        return item;
     }
+    return NULL;    
 }
 
-int take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index,int pos_x,int pos_y)
+Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
 {
     Player* player = game_data->player;
-    Item** items_map = game_data->maps->items_map->items_map;
-    Item* item = items_map[index];
+    Item* item = item_get_by_index(game_data,index);
     char* item_type = item->item_main->name;
     for (int i = 0; i<4;i++)
     {
@@ -32,9 +32,9 @@ int take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index,int pos_x,int 
             {
                 player->player_stats->player_equipment_tier->armor_tier = i+1;
                 apply_equipment(game_data,game_anim,player,ARMOR_CHEST,i);
-                return index;
+                return item;
             }
-            return -1;
+            return NULL;
         }
         else if(item_type == textur(WEAPON,i))
         {
@@ -42,9 +42,9 @@ int take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index,int pos_x,int 
             {
                 player->player_stats->player_equipment_tier->sword_tier = i+1;
                 apply_equipment(game_data,game_anim,player,WEAPON,i);
-                return index;
+                return item;
             }
-            return -1;
+            return NULL;
         }
         else if(item_type == textur(HELMET,i))
         {
@@ -52,9 +52,9 @@ int take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index,int pos_x,int 
             {
                 player->player_stats->player_equipment_tier->HELMET_tier = i+1;
                 apply_equipment(game_data,game_anim,player,HELMET,i);
-                return index;
+                return item;
             }
-            return -1;
+            return NULL;
         }
     }
     for (int i = 0; i<2;i++)
@@ -63,14 +63,14 @@ int take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index,int pos_x,int 
         {
             game_data->player->player_stats->player_coins->coins +=item->item_main->value;
             pr_int(game_data->player->player_stats->player_coins->coins);
-            return index;
+            return item;
 
         }
         else if(item_type == textur(HEALS,i))
         {
             game_data->player->player_stats->player_characteristics->heal_points +=item->item_main->value;
             pr_int(game_data->player->player_stats->player_characteristics->heal_points);
-            return index;
+            return item;
 
         }
         else if(item_type == textur(EXP,i))
@@ -78,10 +78,10 @@ int take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index,int pos_x,int 
             game_data->player->player_stats->player_exp->experience_points +=item->item_main->value;
             pr_int_with_text(game_data->player->player_stats->player_exp->experience_points,"cur_exp");
             
-            return index;
+            return item;
 
         }
 
     }
-    return -1;
+    return NULL;
 }

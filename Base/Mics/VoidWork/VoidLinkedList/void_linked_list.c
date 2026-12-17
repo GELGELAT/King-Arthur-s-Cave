@@ -79,8 +79,10 @@ void llist_find_and_delete(LlistManager* list_manager
         current = current->next;
         if(match_fn(data,ctx))
         {
+            
             llist_delete(temp,delete_fn);
             list_manager->size--;
+            printf("list_manager->size\n");
         }
     }
     

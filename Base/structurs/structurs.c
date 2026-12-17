@@ -189,8 +189,7 @@ ItemsMap* create_items_map(Allocator* alloc,int tilesX, int tilesY)
 {
     ItemsMap* map = alloc_alloc(alloc,sizeof(ItemsMap));
     map->index_map = alloc_alloc(alloc,sizeof(int*)*tilesX);
-    map->items_map = alloc_alloc(alloc,sizeof(Item*)*tilesX*tilesX);
-    map->items_map_amount = 0;
+    map->items_map = llist_manager_create();
     for (int x =0;x<tilesX;x++)
     {
         map->index_map[x] = alloc_alloc(alloc,sizeof(int)*tilesY);
