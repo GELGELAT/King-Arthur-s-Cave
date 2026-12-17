@@ -218,7 +218,7 @@ void append_enemy_to_queue(GAME_DATA *game_data, GAME_ANIM* game_anim,Enemy *ene
     {
         current_map = enemy_map->enemy_map;
         llist_append(current_map,enemy);
-        
+        //append_to_anim_enemy_list_updater(game_data,game_anim,enemy);
 
     }
     else if (map_index == ENEMY_QUEUE)
