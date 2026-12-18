@@ -6,10 +6,12 @@
 #include "Allocator.h"
 #include "UpdaterLogic.h"
 #include "RendererLogic.h"
+#include "GUICreate.h"
 #include "InitializationLogic.h"
 #include "structurs.h"
 #include <stdio.h>
 #include <time.h>
+
 
 
 
@@ -19,7 +21,8 @@ int main(void)
     srand((unsigned int)time(NULL));
     GAME_DATA* game_data = create_game_data();
     GAME_ANIM* game_anim = create_game_anim();
-    GAME_INIT(game_data,50,50,64,game_anim);
+    GUI_MAIN* gui_main = gui_create_gui_main(40,20);
+    GAME_INIT(game_data,50,50,64,game_anim,gui_main);
     while (!WindowShouldClose())
     {
         GAME_UPDATE(game_data,game_anim);

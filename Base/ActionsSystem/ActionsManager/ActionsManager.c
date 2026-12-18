@@ -30,7 +30,7 @@ void action_attacks(GAME_DATA* game_data,//for alloc
     
     if (action_type[1]==ATTACK_PUNCH)
     {
-        Allocator* alloc =create_alloc(1024);
+        //Allocator* alloc =create_alloc(1024);
         int new_tile_x = new_tile.x;
         int new_tile_y = new_tile.y;
         int index = game_data->maps->enemy_map->index_map[new_tile_x][new_tile_y];

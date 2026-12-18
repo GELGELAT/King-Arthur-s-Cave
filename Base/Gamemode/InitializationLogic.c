@@ -3,7 +3,7 @@
 
 
 
-void GAME_INIT(GAME_DATA* game_data,int tilesX, int tilesY, int tileSize,GAME_ANIM* game_anim)
+void GAME_INIT(GAME_DATA* game_data,int tilesX, int tilesY, int tileSize,GAME_ANIM* game_anim,GUI_MAIN* gui_main)
 {
     window_init(game_data);
     structurs_init(game_data,game_anim,tilesX,  tilesY,  tileSize);
