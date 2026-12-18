@@ -1,8 +1,8 @@
-#ifndef GUI_CREATE_H
-#define GUI_CREATE_H
-#include "raylib.h"
+#ifndef GUICreate_H
+#define GUICreate_H
 #include "gui_struct.h"
 
+typedef struct GUI_MAIN GUI_MAIN;
 
 
 GUI_MAIN *gui_create_gui_main(int division_factor_col, int division_factor_raw);

@@ -4,10 +4,10 @@
 #include "raylib.h"
 #include "Allocator.h"
 #include "void_linked_list.h"
-#include "gui_struct.h"
 
 #include "game_anim_struct.h"
 #include "game_data_struct.h"
+
 #include "miscellanea_struct.h"
 
 extern int enemy_indexes;

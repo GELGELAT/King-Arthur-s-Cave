@@ -1,14 +1,18 @@
 #include <stdlib.h> 
 #include "raylib.h"
 
-#include "structurs.h"
 
 #include "Allocator.h"
+#include "gui_struct.h"
+
+#include "structurs.h"
 #include "UpdaterLogic.h"
 #include "RendererLogic.h"
-#include "GUICreate.h"
 #include "InitializationLogic.h"
-#include "structurs.h"
+#include "GUICreate.h"
+
+
+
 #include <stdio.h>
 #include <time.h>
 
@@ -25,12 +29,12 @@ int main(void)
     GAME_INIT(game_data,50,50,64,game_anim,gui_main);
     while (!WindowShouldClose())
     {
-        GAME_UPDATE(game_data,game_anim);
+        GAME_UPDATE(game_data,game_anim,gui_main);
 
         BeginDrawing();
             BeginMode2D(game_data->misc->camera);
                 ClearBackground(BLACK);
-                GAME_DRAW(game_data,game_anim);
+                GAME_DRAW(game_data,game_anim,gui_main);
             EndMode2D();
 
         EndDrawing();

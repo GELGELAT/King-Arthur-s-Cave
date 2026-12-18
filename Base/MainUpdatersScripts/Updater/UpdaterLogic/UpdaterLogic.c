@@ -1,6 +1,6 @@
 #include "UpdaterLogic.h"
 
-void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim,GUI_MAIN* gui_main)
 {
     pos_player_updater(game_data,game_anim);
     camera_updater(game_data);

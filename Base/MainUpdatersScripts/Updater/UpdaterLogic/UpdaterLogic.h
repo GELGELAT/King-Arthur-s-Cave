@@ -1,6 +1,8 @@
 #ifndef UPDATERLOGIC_H
 #define UPDATERLOGIC_H
 #include "structurs.h"
+#include "gui_struct.h"
+
 #include "raylib.h"
 #include <stdlib.h> 
 #include "MiscScripts.h"
@@ -23,7 +25,8 @@
 
 extern bool enemy_step_flag;
 
-void GAME_UPDATE(GAME_DATA *game_data, GAME_ANIM *game_anim);
+
+void GAME_UPDATE(GAME_DATA *game_data, GAME_ANIM *game_anim, GUI_MAIN *gui_main);
 
 void update_animations(GAME_ANIM *game_anim);
 
