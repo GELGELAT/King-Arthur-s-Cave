@@ -5,6 +5,7 @@
 #include "Allocator.h"
 #include "void_linked_list.h"
 
+
 #include "game_anim_struct.h"
 #include "game_data_struct.h"
 #include "miscellanea_struct.h"
@@ -41,13 +42,7 @@ Action *create_action(int flow, int object_type, int object_index, int *movement
 
 GAME_DATA *create_game_data();
 
-AnimationEnemyMap *create_anim_enemies_map(GAME_ANIM *game_anim);
-
-AnimationActionTilesMap *create_anim_action_tiles_map(GAME_ANIM *game_anim);
-
-AnimationPlayerMap *create_anim_player_map(GAME_ANIM *game_anim);
-
-AnimationItemsMap *create_anim_items_map(GAME_ANIM *game_anim);
+AnimationMainMap *create_animation_main_map(GAME_ANIM *game_anim);
 
 GAME_ANIM *create_game_anim();
 

@@ -43,19 +43,20 @@ typedef struct ItemMain
     int value;
     int textur_index;
     int pos_index;
+    Animation anim;
 }ItemMain;
 typedef struct Item
 {
     ItemMain* item_main;
     ItemPos* item_position;
+    Animation* cur_anim;
     Allocator* alloc;
 }Item;
 
 typedef struct ItemsMap
 {
     int** index_map;
-    Item** items_map;
-    int items_map_amount;
+    LlistManager* items_map;
 }ItemsMap;
 typedef struct FogMap
 {

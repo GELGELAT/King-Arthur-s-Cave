@@ -2,6 +2,17 @@
 #define ANIMATION_MAPS_STRUCT_H
 typedef struct Animation Animation;
 
+typedef struct AnimationMainMap
+{
+    LlistManager* anim_main_map;
+
+}AnimationMainMap;
+typedef struct AnimationMaps
+{
+    AnimationMainMap* animation_main_map;
+
+}AnimationMaps;
+/*
 typedef struct AnimationItemsMap
 {
     Animation* animation_map;
@@ -27,6 +38,8 @@ typedef struct AnimationActionTilesMap
     int amount_animation_action_tiles_map_queue;
 
 }AnimationActionTilesMap;
+*/
+/*
 typedef struct AnimationWorldMaps
 {
     AnimationActionTilesMap* animation_action_tiles_map;
@@ -40,5 +53,5 @@ typedef struct AnimationMaps
     AnimationPlayerMap* animation_player_map;
     AnimationWorldMaps* animation_world_maps;
 }AnimationMaps;
-
+*/
 #endif

@@ -5,6 +5,7 @@
 #include "AnimationsUpdater.h"
 #include "AnimationsInit.h"
 #include "EnemyMisc.h"
+#include "void_anim_work.h"
 
 void append_player_anim_to_arr(GAME_ANIM *game_anim, Animation **anim);
 
@@ -15,9 +16,7 @@ Animation get_item_animation(GAME_ANIM *game_anim, int index);
 
 void append_item_anim_to_arr(GAME_ANIM *game_anim, Animation *anim);
 
-void append_item_anim_to_map(GAME_ANIM *game_anim, Animation anim, int index);
-
-void delete_from_item_anim_queue(GAME_DATA *game_data, GAME_ANIM *game_anim, int id);
+void delete_from_item_anim_queue(GAME_DATA *game_data, GAME_ANIM *game_anim, Item *item);
 
 void append_item_animation(GAME_ANIM *game_anim, int object_type, int textur_type, int object_id);
 

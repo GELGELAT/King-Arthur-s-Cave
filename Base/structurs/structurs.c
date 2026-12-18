@@ -156,40 +156,17 @@ GAME_DATA* create_game_data()
     
     return game_data;
 }
+//////////////////////
 
-AnimationEnemyMap* create_anim_enemies_map(GAME_ANIM* game_anim)
+AnimationMainMap* create_animation_main_map(GAME_ANIM* game_anim)
 {
-    AnimationEnemyMap* enemy_map = alloc_alloc(game_anim->anim_alloc,sizeof(AnimationEnemyMap));
-    enemy_map->animation_map_queue = alloc_alloc(game_anim->anim_alloc,sizeof(Animation**)*1000);
-    enemy_map->amount_animation_map_queue = 0;
-    return enemy_map;
+    AnimationMainMap* animation_main_map = alloc_alloc(game_anim->anim_alloc,sizeof(AnimationMainMap));
+    animation_main_map->anim_main_map = llist_manager_create();
+    return animation_main_map;
 
 }
-AnimationActionTilesMap* create_anim_action_tiles_map(GAME_ANIM* game_anim)
-{
-    AnimationActionTilesMap* action_tiles_map = alloc_alloc(game_anim->anim_alloc,sizeof(AnimationActionTilesMap));
-    action_tiles_map->animation_action_tiles_map_queue = alloc_alloc(game_anim->anim_alloc,sizeof(Animation*)*20);
-    action_tiles_map->amount_animation_action_tiles_map_queue = 0;
-    return action_tiles_map;
 
-}
-AnimationPlayerMap* create_anim_player_map(GAME_ANIM* game_anim)
-{
-    AnimationPlayerMap* player_map = alloc_alloc(game_anim->anim_alloc,sizeof(AnimationPlayerMap));
-    player_map->animation_map_queue = alloc_alloc(game_anim->anim_alloc,sizeof(Animation**)*5);
-    player_map->amount_animation_map_queue = 0;
-    return player_map;
-
-}
-AnimationItemsMap* create_anim_items_map(GAME_ANIM* game_anim)
-{
-    AnimationItemsMap* items_map = alloc_alloc(game_anim->anim_alloc,sizeof(AnimationItemsMap));
-    items_map->animation_map = alloc_alloc(game_anim->anim_alloc,sizeof(Animation)*1000);
-    items_map->animation_map_queue = alloc_alloc(game_anim->anim_alloc,sizeof(Animation*)*1000);
-    items_map->amount_animation_map_queue = 0;
-    return items_map;
-
-}
+///////////////
 GAME_ANIM* create_game_anim()
 {
     Allocator* alloc = create_alloc(1024*1024);
@@ -199,22 +176,12 @@ GAME_ANIM* create_game_anim()
     AnimationMaps* maps = alloc_alloc(alloc,sizeof(AnimationMaps));
     
     game_anim->anim_alloc =alloc;
-    AnimationItemsMap* items_map = create_anim_items_map(game_anim);
     game_anim->animations = animations;
     game_anim->texturs = texturs;
     game_anim->maps = maps;
-    game_anim->maps->animation_items_map = items_map;
-    game_anim->maps->animation_enemies_map = create_anim_enemies_map(game_anim);
-    game_anim->maps->animation_player_map=create_anim_player_map(game_anim);
-    AnimationWorldMaps * animation_world_maps = alloc_alloc(alloc,sizeof(AnimationWorldMaps));
-    game_anim->maps->animation_world_maps = animation_world_maps;
-    game_anim->maps->animation_world_maps->animation_action_tiles_map = create_anim_action_tiles_map(game_anim);
-    //AnimationActionTilesMap  * animation_action_tiles_map = alloc_alloc(alloc,sizeof(AnimationActionTilesMap ));
-    //animation_world_maps->animation_action_tiles_map =animation_action_tiles_map;
-    //game_anim->maps->animation_world_maps = animation_world_maps;
-    //game_anim->maps->animation_world_maps->animation_action_tiles_map->animation_action_tiles_map_queue = alloc_alloc(game_anim->anim_alloc,sizeof(Animation**)*5);
-    //game_anim->maps->animation_world_maps->animation_action_tiles_map->amount_animation_action_tiles_map_queue = 0;
-    //game_anim->maps->animation_world_maps->animation_action_tiles_map=create_anim_action_tiles_map(game_anim);
+    AnimationMainMap * animation_main_map = create_animation_main_map(game_anim);
+    game_anim->maps->animation_main_map = animation_main_map;
+    
     return game_anim;
 }
 
@@ -222,8 +189,7 @@ ItemsMap* create_items_map(Allocator* alloc,int tilesX, int tilesY)
 {
     ItemsMap* map = alloc_alloc(alloc,sizeof(ItemsMap));
     map->index_map = alloc_alloc(alloc,sizeof(int*)*tilesX);
-    map->items_map = alloc_alloc(alloc,sizeof(Item*)*tilesX*tilesX);
-    map->items_map_amount = 0;
+    map->items_map = llist_manager_create();
     for (int x =0;x<tilesX;x++)
     {
         map->index_map[x] = alloc_alloc(alloc,sizeof(int)*tilesY);

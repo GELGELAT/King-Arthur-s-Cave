@@ -33,58 +33,38 @@ void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,in
     {
         return;
     }
-    Item* item = game_data->maps->items_map->items_map[index_item];
+    Item* item = item_get_by_index(game_data,index_item);
+    Animation* anim = item->cur_anim;
     int textur_id = item->item_main->textur_index;
     int pos_index = item->item_main->pos_index;
-    
     for (int i = 0;i<4;i++)
     {
         if (objects[1]==armor_chest_texturs[i])
         {
-            Animation cur_anim = get_item_animation(game_anim,index_item);
-            draw_animation(&cur_anim,pos_1,64,64,4,0,WHITE);
-            //DrawCircle(pos_1.x+32,pos_1.y+32, 20.0f, color_armor_chest_texturs[i]);        
+            draw_animation(anim,pos_1,64,64,4,0,WHITE);
         }
         else if (objects[1]==weapon_texturs[i])
         {
-            Animation cur_anim = get_item_animation(game_anim,index_item);
-            draw_animation(&cur_anim,pos_1,64,64,4,0,WHITE);
-            //DrawCircle(pos_1.x+32,pos_1.y+32, 10.0f, color_weapon_texturs[i]);
-                
-
+            draw_animation(anim,pos_1,64,64,4,0,WHITE);
         }
         else if (objects[1]==HELMET_texturs[i])
         {
-            Animation cur_anim = get_item_animation(game_anim,index_item);
-            draw_animation(&cur_anim,pos_1,64,64,4,0,WHITE);
-            //DrawCircle(pos_1.x+32,pos_1.y+32, 5.0f, color_HELMET_texturs[i]);
-                
-
+            draw_animation(anim,pos_1,64,64,4,0,WHITE);
         }
     }
-    
     for (int i = 0;i<3;i++)
     {
         if (objects[1]==coins_texturs[i])
         {
-            
             any_coins_draw(game_anim, pos_1,i,textur_id,pos_index);
         }
         else if (objects[1]==heals_texturs[i])
         {
-            Animation cur_anim = get_item_animation(game_anim,index_item);
-            draw_animation(&cur_anim,pos_1,32,32,pos_index,0,WHITE);
-            //DrawCircle(pos_1.x+32,pos_1.y+32, 5.0f, RED);
-                
-
+            draw_animation(anim,pos_1,32,32,pos_index,0,WHITE);
         }
         else if (objects[1]==experience_texturs[i])
         {
-            Animation cur_anim = get_item_animation(game_anim,index_item);
-            draw_animation(&cur_anim,pos_1,32,32,pos_index,0,WHITE);
-            //DrawCircle(pos_1.x+32,pos_1.y+32, 5.0f, BLUE);
-                
-
+            draw_animation(anim,pos_1,32,32,pos_index,0,WHITE);
         }
     }
 
