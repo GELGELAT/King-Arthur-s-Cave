@@ -30,7 +30,7 @@ void append_item_anim_to_arr(GAME_ANIM* game_anim,Animation* anim)
 
 void delete_from_item_anim_queue(GAME_DATA* game_data,GAME_ANIM* game_anim,Item* item)
 {
-    vanim_append_anim_ptr_to_llist(game_anim,item->cur_anim);
+    vanim_delete_anim_ptr_from_llist(game_anim,item->cur_anim);
 }
 
 
@@ -41,10 +41,10 @@ void append_to_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim
     { 
         vanim_append_anim_2_ptr_to_llist(game_anim,enemy->current_animation);
     }
-    //if (enemy->enemy_current_effects->current_attack_animation[0] == NULL)
-   // {
-    //    vanim_append_anim_2_ptr_to_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
-    //}
+    if (enemy->enemy_current_effects->current_attack_animation[0] == NULL)
+    {
+        vanim_append_anim_2_ptr_to_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
+    }
         
 }
 void delete_from_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)

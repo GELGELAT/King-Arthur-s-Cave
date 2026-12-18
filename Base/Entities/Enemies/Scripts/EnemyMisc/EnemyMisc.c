@@ -109,7 +109,6 @@ void enemies_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
                     pos_find = false;
                     continue;
                 }
-                pr_int(123);
                 int skin = rand_num_within(0,1);
                 
                 spawn_enemy(game_anim,game_data,pos_x,pos_y,enemy_indexes,j,skin);
