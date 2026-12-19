@@ -1,6 +1,7 @@
 #ifndef GUIVObjectsLogic_H
 #define GUIVObjectsLogic_H
 #include "gui_struct.h"
+#include "GUIScriptsMenu.h"
 
 #include "GUIVObject.h"
 #include "GUIText.h"

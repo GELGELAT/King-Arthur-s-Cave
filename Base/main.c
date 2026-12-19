@@ -8,8 +8,11 @@
 #include "structurs.h"
 #include "UpdaterLogic.h"
 #include "RendererLogic.h"
+#include "GUIRender.h"
+
 #include "InitializationLogic.h"
-#include "GUICreate.h"
+#include "GUIInitializationLogic.h"
+ ///////
 
 
 
@@ -30,13 +33,12 @@ int main(void)
     while (!WindowShouldClose())
     {
         GAME_UPDATE(game_data,game_anim,gui_main);
-
         BeginDrawing();
             BeginMode2D(game_data->misc->camera);
                 ClearBackground(BLACK);
-                GAME_DRAW(game_data,game_anim,gui_main);
+                GAME_DRAW(game_data,game_anim);
             EndMode2D();
-
+            GUI_DRAW(gui_main);
         EndDrawing();
     }
     CloseWindow();

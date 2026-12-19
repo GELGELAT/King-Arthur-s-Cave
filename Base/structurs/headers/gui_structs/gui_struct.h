@@ -5,31 +5,8 @@
 #include "Allocator.h"
 
 //typedef struct GUIBox GUIBox;
-typedef struct ScreenSize
-{
-    int screen_width;
-    int screen_height;
-}ScreenSize;
-typedef struct CellsSize
-{
-    float cell_width;
-    float cell_height;
-}CellsSize;
-typedef struct ScreenInfo
-{
-    ScreenSize* screen_size;
-    CellsSize* cell_size;
-}ScreenInfo;
-typedef struct ObjMaps
-{
-    LlistManager* objects_map;
-}ObjMaps;
-typedef struct GUI_DATA
-{
-    ScreenInfo* screen_info;
-    ObjMaps* obj_maps;
-    Allocator* alloc;
-}GUI_DATA;
+
+
 typedef struct ButtonColorInfo
 {
     Color hovered_color;
@@ -72,7 +49,6 @@ typedef struct BoxPos
 
 typedef struct GUIBox
 {
-    BoxPos* pos;
     Rectangle rect;
     Color color;
 } GUIBox;
@@ -98,10 +74,17 @@ typedef enum GUI_MENU_TYPE
     DIED,
     PAUSE
 }GUI_MENU_TYPE;
-
+typedef enum RENDERING_LEVEL_IN_GUI
+{
+    ZERO,
+    FIRST,
+    SECOND,
+    THIRD
+}RENDERING_LEVEL_IN_GUI;
 typedef struct GUI_main_obj
 {
     GUI_MENU_TYPE menu_type;
+    RENDERING_LEVEL_IN_GUI render_level;
     GUI_OBJ_TYPE obj_type;
     void* object;
 }GUI_main_obj;
@@ -112,8 +95,8 @@ typedef struct RenderingLevels
 typedef struct GUI_ANIM
 {
     RenderingLevels* rendering_levels;
-    GUI_MENU_TYPE current_menu;
     Allocator* alloc;
+    GUI_MENU_TYPE current_menu;
 
 }GUI_ANIM;
 typedef struct ScreenSize
@@ -126,8 +109,14 @@ typedef struct CellsSize
     float cell_width;
     float cell_height;
 }CellsSize;
+typedef struct DivFactor
+{
+    int col;
+    int raw;
+}DivFactor;
 typedef struct ScreenInfo
 {
+    DivFactor* div_factor;
     ScreenSize* screen_size;
     CellsSize* cell_size;
 }ScreenInfo;
@@ -139,6 +128,8 @@ typedef struct GUI_DATA
 {
     ScreenInfo* screen_info;
     ObjMaps* obj_maps;
+    GUI_MENU_TYPE current_menu;
+
     Allocator* alloc;
 }GUI_DATA;
 

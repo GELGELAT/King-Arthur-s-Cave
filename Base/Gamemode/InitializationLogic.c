@@ -1,11 +1,17 @@
 #include "InitializationLogic.h"
+#include "GUIInitializationLogic.h"
 
 
 
 
 void GAME_INIT(GAME_DATA* game_data,int tilesX, int tilesY, int tileSize,GAME_ANIM* game_anim,GUI_MAIN* gui_main)
 {
-    window_init(game_data);
+    window_init(game_data,gui_main);
+    gui_menus_init(gui_main->gui_data,gui_main->gui_anim);
+    game_data_init(game_data,tilesX,tilesY,tileSize,game_anim);
+}
+void game_data_init(GAME_DATA* game_data,int tilesX, int tilesY, int tileSize,GAME_ANIM* game_anim)
+{
     structurs_init(game_data,game_anim,tilesX,  tilesY,  tileSize);
     cave_init(game_data);
     spawn_pos_init(game_data);
@@ -16,8 +22,7 @@ void GAME_INIT(GAME_DATA* game_data,int tilesX, int tilesY, int tileSize,GAME_AN
     player_review(game_data);
     enemies_finding(game_data,game_anim);
 }
-
-void window_init(GAME_DATA* game_data)
+void window_init(GAME_DATA* game_data,GUI_MAIN* gui_main)
 {
     InitWindow(800,600,"tishanooboos");
     
@@ -28,6 +33,10 @@ void window_init(GAME_DATA* game_data)
     SetTargetFPS(60);
     game_data->misc->monitor_size.monitor_width = monitor_width;
     game_data->misc->monitor_size.monitor_height = monitor_height;
+    gui_main->gui_data->screen_info->screen_size->screen_height=monitor_height;
+    gui_main->gui_data->screen_info->screen_size->screen_width=monitor_width;
+    gui_main->gui_data->screen_info->cell_size->cell_width = (float)gui_main->gui_data->screen_info->screen_size->screen_width/gui_main->gui_data->screen_info->div_factor->col;
+    gui_main->gui_data->screen_info->cell_size->cell_height = (float)gui_main->gui_data->screen_info->screen_size->screen_height/gui_main->gui_data->screen_info->div_factor->raw;
     
 }
 
@@ -209,14 +218,14 @@ void enemy_init(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
     int posX = game_data->player->player_pos->position_tiles->pos_tiles.x;
     int posY = game_data->player->player_pos->position_tiles->pos_tiles.y;
-   spawn_enemy(game_anim,game_data,posX+1,posY,enemy_indexes,2,1);
+   //spawn_enemy(game_anim,game_data,posX+1,posY,enemy_indexes,2,1);
     // spawn_enemy(game_anim,game_data,posX+1,posY,enemy_indexes,0,0);
     //spawn_enemy(game_anim,game_data,posX+1,posY+1,enemy_indexes,0,1);
    // spawn_enemy(game_anim,game_data,posX+1,posY-1,enemy_indexes,1,1);
    //spawn_enemy(game_anim,game_data,posX-1,posY+1,enemy_indexes,2,1);
    // spawn_enemy(game_anim,game_data,posX+1,posY-1,enemy_indexes,3,0);
     
-  enemies_rand_spawn(game_data,game_anim);
+  //enemies_rand_spawn(game_data,game_anim);
 
                 
 }
