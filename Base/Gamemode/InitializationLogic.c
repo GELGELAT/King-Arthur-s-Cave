@@ -225,7 +225,7 @@ void enemy_init(GAME_DATA* game_data,GAME_ANIM* game_anim)
    //spawn_enemy(game_anim,game_data,posX-1,posY+1,enemy_indexes,2,1);
    // spawn_enemy(game_anim,game_data,posX+1,posY-1,enemy_indexes,3,0);
     
-  //enemies_rand_spawn(game_data,game_anim);
+  enemies_rand_spawn(game_data,game_anim);
 
                 
 }

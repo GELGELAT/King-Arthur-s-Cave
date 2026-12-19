@@ -10,13 +10,11 @@
 typedef struct ButtonColorInfo
 {
     Color hovered_color;
-    Color pressed_color;
     Color clicked_color;
 } ButtonColorInfo;
 typedef struct ButtonClickInfo
 {
     bool hovered;
-    bool pressed;
     bool clicked;
 } ButtonClickInfo;
 typedef struct ButtonInfo
@@ -33,6 +31,7 @@ typedef struct TextPos
 
 typedef struct GUIText
 {
+    int font_size;
     char *text;
     TextPos* pos;
     Color color;
@@ -52,13 +51,15 @@ typedef struct GUIBox
     Rectangle rect;
     Color color;
 } GUIBox;
+
 typedef struct GUIButton
 {
     ButtonInfo* btn_info;
     ButtonText* btn_text;
     GUIBox* btn_box;
+    void (*fn)(void* ctx);
+    void* ctx;
 } GUIButton;
-
 
 typedef enum GUI_OBJ_TYPE
 {

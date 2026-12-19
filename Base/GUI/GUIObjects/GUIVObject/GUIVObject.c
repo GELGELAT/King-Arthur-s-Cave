@@ -19,7 +19,7 @@ void gui_vobj_draw_object(void* GUI_main_obj_)
     GUI_main_obj* obj = (GUI_main_obj*)GUI_main_obj_;
     if(obj->obj_type==TEXT)
     {
-
+        gui_draw_text(obj->object);
     }
     else if (obj->obj_type==BUTTON)
     {

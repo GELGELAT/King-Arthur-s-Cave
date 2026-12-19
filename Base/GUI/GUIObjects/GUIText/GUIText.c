@@ -1,2 +1,30 @@
 #include "GUIText.h"
 
+GUIText* gui_obj_create_text(GUI_DATA *gui_data,char* txt,
+    Vector2 start_rel_pos, Vector2 end_rel_pos,
+    int font_size,
+    Color color )
+{
+    Allocator* alloc = gui_data->alloc;
+    GUIText* text = alloc_alloc(alloc,sizeof(GUIText));
+    text->color=color;
+    text->text = txt;
+    text->pos=alloc_alloc(alloc,sizeof(TextPos ));
+    text->pos->start=gui_from_rel_pos_to_screen_pos(gui_data,start_rel_pos);
+    text->pos->end=gui_from_rel_pos_to_screen_pos(gui_data,end_rel_pos);
+    text->font_size=font_size;
+    return text;
+}
+void gui_draw_text(void *text_) 
+{
+    GUIText*text =(GUIText*)text_;
+    float start_x=text->pos->start.x;
+    float start_y=text->pos->start.y;
+    float end_x=text->pos->end.x;
+    float end_y=text->pos->end.y;
+
+    int size = MeasureText(text->text, text->font_size);
+    int center_x = (int)(start_x + (end_x- start_x - size) / 2);
+    int center_y = (int)(start_y + (end_y- start_y- text->font_size) / 2);
+    DrawText(text->text, center_x, center_y, text->font_size, text->color);
+}

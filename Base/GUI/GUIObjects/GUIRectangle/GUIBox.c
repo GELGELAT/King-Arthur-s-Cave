@@ -15,10 +15,11 @@ GUIBox* gui_obj_create_box(GUI_DATA* gui_data,Vector2 start_rel_pos,
     float end_screen_pos_y = end_screen_pos.y;
 
     box->rect=(Rectangle){
-        end_screen_pos_x-start_screen_pos_x,
-        end_screen_pos_y-start_screen_pos_y,
         start_screen_pos_x,
-        start_screen_pos_y
+        start_screen_pos_y,
+        end_screen_pos_x-start_screen_pos_x,
+        end_screen_pos_y-start_screen_pos_y
+        
     };
     return box;
 }

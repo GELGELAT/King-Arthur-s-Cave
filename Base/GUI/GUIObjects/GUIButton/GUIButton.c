@@ -1,16 +1,45 @@
 #include "GUIButton.h"
 
 
-
-
+GUIButton* gui_obj_create_button(GUI_DATA *gui_data, 
+    Vector2 start_rel_pos, Vector2 end_rel_pos,
+    char* text,
+    void (*fn)(void* ctx),
+    void* ctx,
+    Color color,
+    int font_size )
+{
+    Allocator* alloc = gui_data->alloc;
+    GUIButton* btn = alloc_alloc(alloc,sizeof(GUIButton));
+    btn->btn_info = alloc_alloc(alloc,sizeof(ButtonInfo ));
+    btn->btn_info->btn_click=alloc_alloc(alloc,sizeof(ButtonClickInfo ));
+    btn->btn_info->btn_click->clicked=false;
+    btn->btn_info->btn_click->hovered=false;
+    btn->btn_info->btn_color=alloc_alloc(alloc,sizeof(ButtonColorInfo ));
+    Color clicked_color=ColorBrightness(color,-0.4);
+    Color hovered_color =ColorBrightness(color,-0.2);
+    btn->btn_info->btn_color->clicked_color=clicked_color;
+    btn->btn_info->btn_color->hovered_color=hovered_color;
+    btn->btn_box= gui_obj_create_box(gui_data,start_rel_pos,end_rel_pos,color);
+    btn->fn=fn;
+    btn->btn_text=alloc_alloc(alloc,sizeof(ButtonText  ));
+    btn->btn_text->text=gui_obj_create_text(gui_data,text,start_rel_pos,end_rel_pos,font_size,BLACK);
+    btn->ctx =ctx;
+    return btn;
+}
 
 void gui_update_button(void *btn_) 
 {
     GUIButton* btn = (GUIButton*)btn_;
     Vector2 mouse_pos = GetMousePosition();
     btn->btn_info->btn_click->hovered = CheckCollisionPointRec(mouse_pos, btn->btn_box->rect);
-    btn->btn_info->btn_click->pressed = btn->btn_info->btn_click->hovered && IsMouseButtonDown(MOUSE_BUTTON_LEFT);
     btn->btn_info->btn_click->clicked = btn->btn_info->btn_click->hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    if(btn->btn_info->btn_click->clicked)
+    {
+        if(btn->fn)
+        btn->fn(btn->ctx);
+        btn->btn_info->btn_click->clicked = false;
+    }
 }
 void gui_draw_button(void *btn_) 
 {
@@ -20,21 +49,12 @@ void gui_draw_button(void *btn_)
     {
         cur_color=btn->btn_info->btn_color->hovered_color;
     }
-    else if (btn->btn_info->btn_click->pressed)
-    {
-        cur_color=btn->btn_info->btn_color->pressed_color;
-    }
     else if (btn->btn_info->btn_click->clicked)
     {
         cur_color=btn->btn_info->btn_color->clicked_color;
     }
     
     gui_draw_box_another_color(btn->btn_box,cur_color);
-    /*
-    int tw = MeasureText(b->label, 20);
-    DrawText(b->label,
-             b->rect.x + (b->rect.width - tw) / 2,
-             b->rect.y + (b->rect.height - 20) / 2,
-             20, BLACK);
-    */
+    DrawRectangleLinesEx(btn->btn_box->rect, 2.0f, BLACK);
+    gui_draw_text(btn->btn_text->text);
 }
