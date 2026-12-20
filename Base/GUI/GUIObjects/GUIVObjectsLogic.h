@@ -9,7 +9,10 @@
 #include "GUIButton.h"
 #include "GUIAnim.h"
 
-
+typedef enum GUITextSize
+{
+    FULL_BUTTON
+}GUITextSize;
 
 
 #endif

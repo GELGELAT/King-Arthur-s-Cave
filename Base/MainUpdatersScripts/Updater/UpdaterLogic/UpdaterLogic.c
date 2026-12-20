@@ -1,8 +1,7 @@
 #include "UpdaterLogic.h"
 
-void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim,GUI_MAIN* gui_main)
+void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim)
 {
-    GUI_UPDATE(gui_main);
     game_update(game_data,game_anim);
 }
 

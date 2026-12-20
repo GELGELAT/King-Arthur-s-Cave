@@ -27,7 +27,8 @@
 extern bool enemy_step_flag;
 
 
-void GAME_UPDATE(GAME_DATA *game_data, GAME_ANIM *game_anim, GUI_MAIN *gui_main);
+
+void GAME_UPDATE(GAME_DATA *game_data, GAME_ANIM *game_anim);
 
 void game_update(GAME_DATA *game_data, GAME_ANIM *game_anim);
 

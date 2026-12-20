@@ -35,6 +35,7 @@ typedef struct GUIText
     char *text;
     TextPos* pos;
     Color color;
+    Allocator* alloc;
 } GUIText;
 typedef struct ButtonText
 {
@@ -50,6 +51,7 @@ typedef struct GUIBox
 {
     Rectangle rect;
     Color color;
+    Allocator* alloc;
 } GUIBox;
 
 typedef struct GUIButton
@@ -59,6 +61,7 @@ typedef struct GUIButton
     GUIBox* btn_box;
     void (*fn)(void* ctx);
     void* ctx;
+    Allocator* alloc;
 } GUIButton;
 
 typedef enum GUI_OBJ_TYPE
@@ -70,27 +73,30 @@ typedef enum GUI_OBJ_TYPE
 }GUI_OBJ_TYPE;
 typedef enum GUI_MENU_TYPE
 {
-    MODE_GEN,
-    MODE_START,
-    MODE_GAME,
-    MODE_DIED,
-    MODE_PAUSE,
-    MODE_EXIT
+    MENU_AMOUNT=5,
+    MENU_GEN=-1,
+    MENU_START=0,
+    MENU_GAME=1,
+    MENU_DIED=2,
+    MENU_PAUSE=3,
+    MENU_EXIT=4
 }GUI_MENU_TYPE;
 typedef enum RENDERING_LEVEL_IN_GUI
 {
-    ZERO,
-    FIRST,
-    SECOND,
-    THIRD
+    RENDERING_LEVEL_AMOUNT=4,
+    RENDERING_LEVEL_ZERO,
+    RENDERING_LEVEL_FIRST,
+    RENDERING_LEVEL_SECOND,
+    RENDERING_LEVEL_THIRD
 }RENDERING_LEVEL_IN_GUI;
-typedef struct GUI_main_obj
+typedef struct gui_main_obj
 {
     GUI_MENU_TYPE menu_type;
     RENDERING_LEVEL_IN_GUI render_level;
     GUI_OBJ_TYPE obj_type;
     void* object;
-}GUI_main_obj;
+    Allocator* alloc;
+}gui_main_obj;
 typedef struct RenderingLevels
 {
     LlistManager** current_canvas_map;
@@ -127,9 +133,14 @@ typedef struct ObjMaps
 {
     LlistManager* objects_map;
 }ObjMaps;
+typedef struct MenusInfo
+{
+    bool* is_menu_init;
+}MenusInfo;
 typedef struct GUI_DATA
 {
     ScreenInfo* screen_info;
+    MenusInfo* menus_info;
     ObjMaps* obj_maps;
     GUI_MENU_TYPE current_menu;
 

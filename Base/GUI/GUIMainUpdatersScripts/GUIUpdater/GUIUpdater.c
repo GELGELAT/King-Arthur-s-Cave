@@ -21,7 +21,7 @@ void gui_menu_object_update(void* obj_,void*gui_data_,void*gui_anim_)
 {
     GUI_DATA*gui_data = (GUI_DATA*)gui_data_;
     GUI_ANIM*gui_anim = (GUI_ANIM*)gui_anim_;
-    GUI_main_obj* obj = (GUI_main_obj*)obj_;
+    gui_main_obj* obj = (gui_main_obj*)obj_;
     if(obj->obj_type==BUTTON)
     {
         gui_update_button(obj->object);

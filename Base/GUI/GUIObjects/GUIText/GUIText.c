@@ -5,8 +5,9 @@ GUIText* gui_obj_create_text(GUI_DATA *gui_data,char* txt,
     int font_size,
     Color color )
 {
-    Allocator* alloc = gui_data->alloc;
+    Allocator* alloc = create_alloc(sizeof(GUIText)+sizeof(TextPos));
     GUIText* text = alloc_alloc(alloc,sizeof(GUIText));
+    text->alloc=alloc;
     text->color=color;
     text->text = txt;
     text->pos=alloc_alloc(alloc,sizeof(TextPos ));
@@ -43,4 +44,9 @@ char* gui_misc_get_txt(char* txt_)
     }
     txt[len]='\0';
     return txt;
+}
+void gui_deleter_text(void *txt_)
+{
+    GUIText* txt = (GUIText*)txt_;
+    destroy_allocator(txt->alloc);
 }

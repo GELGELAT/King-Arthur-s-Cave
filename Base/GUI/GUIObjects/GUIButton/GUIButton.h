@@ -9,5 +9,7 @@ void gui_update_button(void *btn_);
 
 void gui_draw_button(void *btn_);
 
+void gui_deleter_button(void *btn_);
+
 #endif
 
