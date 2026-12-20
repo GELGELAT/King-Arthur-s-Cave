@@ -196,7 +196,7 @@ Enemy* create_enemy(GAME_ANIM* game_anim,int enemy_indexes,int enemy_type,int st
         enemy->current_animation = NULL;
     }
     //enemy_indexes +=1;
-    enemy->enemy_main->name = textur(enemy_textur,enemy_type);
+    enemy->enemy_main->name = textur(ENEMY_TEXTUR,enemy_type);
     Vector2 s_p =  {start_posX,start_posY};
     Vector2 start_pixels_pos =  {start_posX*64+32,start_posY*64+32};
     enemy->enemy_position->position_tiles->pos_tiles =s_p;
@@ -247,7 +247,7 @@ void enemy_deleter(void* enemy_)
     Allocator* alloc = enemy->alloc;
     destroy_allocator(alloc);
 }
-void delete_from_enemy_map(GAME_DATA* game_data,int id,EnemyQueue pool_id)
+void delete_from_enemy_map(GAME_DATA* game_data,int id,ENEMY_QUEUE pool_id)
 {
     EnemyMap *enemy_map=game_data->maps->enemy_map;
     LlistManager* manager;

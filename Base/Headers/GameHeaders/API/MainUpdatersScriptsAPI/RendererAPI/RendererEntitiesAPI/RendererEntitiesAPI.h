@@ -1,7 +1,8 @@
-#ifndef RENDERERENTITIES_H
-#define RENDERERENTITIES_H
+#ifndef RENDERER_ENTITIES_API_H
+#define RENDERER_ENTITIES_API_H
 
-#include "RendererLogic.h"
+#include "GameMainTypes.h"
+#include "raylib.h"
 
 void draw_enemy_fn(void *enemy_, void *game_data_, void *game_anim_);
 

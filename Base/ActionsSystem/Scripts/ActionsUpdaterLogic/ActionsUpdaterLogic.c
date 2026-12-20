@@ -7,7 +7,7 @@ int movement_back_none[2] ={BACK,NONE};
 int movement_random_moving_none[2] ={RANDOM_MOVING,NONE};
 
 //ACTIONS
-//ENEMY DIE
+//ENEMY_ASSET DIE
 int action_fall_die[2] = {FALL,DIE};
 int action_corpse_die[2] ={CORPSE,DIE};
 int action_die_die[2] ={DIE,DIE};

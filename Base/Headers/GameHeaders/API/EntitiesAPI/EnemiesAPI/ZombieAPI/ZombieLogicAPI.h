@@ -1,14 +1,9 @@
-#ifndef ZOMBIELOGIC_H
-#define ZOMBIELOGIC_H
-#include <stdlib.h> 
+#ifndef ZOMBIE_LOGIC_API_H
+#define ZOMBIE_LOGIC_API_H
+#include "GameMainTypes.h"
 #include "raylib.h"
-#include "Allocator.h"
-#include "structurs.h"
-#include "MiscScripts.h"
-#include "AssetsLogic.h"
-#include "ItemLogic.h"
-#include "UpdaterLogic.h"
-#include "ActionsUpdaterLogic.h"
+#include "EnemyTypes.h"
+
 
 
 bool zombie_revival_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path);

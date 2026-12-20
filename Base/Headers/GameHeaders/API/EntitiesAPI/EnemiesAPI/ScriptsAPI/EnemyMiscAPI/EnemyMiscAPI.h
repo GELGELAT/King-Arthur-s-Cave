@@ -1,7 +1,8 @@
-#ifndef ENEMYMISC_H
-#define ENEMYMISC_H
+#ifndef ENEMY_MISC_API_H
+#define ENEMY_MISC_API_H
 
-#include "EnemyLogic.h"
+#include "EnemyTypes.h"
+#include "GameMainTypes.h"
 
 void plus_to_stamina(Enemy *enemy);
 

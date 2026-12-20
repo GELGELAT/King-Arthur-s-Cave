@@ -1,21 +1,9 @@
-#ifndef VOID_ANIM_WORK_H
-#define VOID_ANIM_WORK_H
-#include "structurs.h"
-#include <stdlib.h>
-#include <stdbool.h>
-#include "AnimationsUpdater.h"
+#ifndef VOID_ANIM_WORK_API_H
+#define VOID_ANIM_WORK_API_H
 
-typedef enum AnimType
-{
-    ANIM_PTR,
-    ANIM_2_PTR
-}AnimType;
-
-typedef struct MainAnim
-{
-    AnimType type;
-    void* anim;
-}MainAnim;
+#include "MainAnimStruct.h"
+#include "AnimationTypes.h"
+#include "GameMainTypes.h"
 
 MainAnim *vanim_create(void *anim, AnimType type);
 

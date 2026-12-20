@@ -1,10 +1,11 @@
 
 
-#ifndef ENEMYMOVE_H
-#define ENEMYMOVE_H
+#ifndef ENEMY_MOVE_API_H
+#define ENEMY_MOVE_API_H
 
-#include "EnemyLogic.h"
-#include "EnemyPath.h"
+#include "GameMainTypes.h"
+#include "EnemyTypes.h"
+
 
 void enemies_moving(GAME_DATA *game_data, GAME_ANIM *game_anim);
 

@@ -1,8 +1,10 @@
-#ifndef ITEMSPAWN_H
-#define ITEMSPAWN_H
+#ifndef ITEM_SPAWN_API_H
+#define ITEM_SPAWN_API_H
 
-#include "ItemLogic.h"
-#include "ItemMisc.h"
+#include "ItemTypes.h"
+#include "AnimationStruct.h"
+#include "GameMainTypes.h"
+
 Item* spawn_item(GAME_DATA *game_data, GAME_ANIM *game_anim, int pos_x, int pos_y, char *item_type);
 
 Item *create_item(GAME_ANIM *game_anim,int index, int pos_x, int pos_y, char *item_type);

@@ -16,8 +16,8 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
     int** id_map = game_data->maps->enemy_map->index_map;
     CellsMap* objecta_map = game_data->maps->cells_map;
     char** col_map = game_data->maps->collision_map->grid;
-    Vector2* persecution_path = path_finding(alloc_path,game_data,enemy,persecution);
-    Vector2* search_path = path_finding(alloc_path,game_data,enemy,search);
+    Vector2* persecution_path = path_finding(alloc_path,game_data,enemy,PERSECUTION_MODE);
+    Vector2* search_path = path_finding(alloc_path,game_data,enemy,SEARCH_MODE);
     Vector2* path = persecution_path;
 
     
@@ -92,10 +92,10 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
         
         if (enemy->enemy_main->name == enemy_texturs[3])
         {
-            Action* attack1 = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_forward_none,action_attack_none,END,-1,-1,
+            Action* attack1 = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_forward_none,action_attack_none,END,-1,-1,
             &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,ENEMY_ATTACK_SPEED_ANIM-2);
             
-            Action* moving1 = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_back_none,action_moving_none,END,-1,-1,
+            Action* moving1 = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_back_none,action_moving_none,END,-1,-1,
             &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,ENEMY_WALK_SPEED_ANIM);
             attack1->queue->ending_action=moving1;
 
@@ -103,10 +103,10 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
         }
         else
         {
-            Action* attack1 = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_forward_none,action_attack_punch,END,-1,-1,
+            Action* attack1 = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_forward_none,action_attack_punch,END,-1,-1,
             &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,ENEMY_ATTACK_SPEED_ANIM);
             
-            Action* moving1 = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_back_none,action_moving_none,END,-1,-1,
+            Action* moving1 = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_back_none,action_moving_none,END,-1,-1,
             &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,ENEMY_WALK_SPEED_ANIM);
             attack1->queue->ending_action=moving1;
 
@@ -147,7 +147,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
         Vector2 old_tile = {(float)old_x,(float)old_y};
         Vector2 new_tile = {(float)new_x,(float)new_y};
         //pr_int(enemy->enemy_main->index);
-        Action* moving = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_forward_none,action_moving_none,END,-1,-1,
+        Action* moving = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_forward_none,action_moving_none,END,-1,-1,
                 &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,2,ENEMY_WALK_SPEED_ANIM);
         append_action_to_actions_map(game_data,moving);
 

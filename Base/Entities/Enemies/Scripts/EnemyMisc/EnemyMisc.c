@@ -27,15 +27,15 @@ void enemy_life_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
             
             return;
         }
-        enemy->enemy_main->live = DIED;
+        enemy->enemy_main->live = ENEMY_STATE_DIED;
         
         Vector2 new_tile = {enemy->enemy_position->position_tiles->pos_tiles.x,enemy->enemy_position->position_tiles->pos_tiles.y};
         Vector2 old_tile = {enemy->enemy_position->position_tiles->pos_tiles.x,enemy->enemy_position->position_tiles->pos_tiles.y};
-        Action* fall = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_without_moving_none,action_fall_die,DURING,-1,-1,
+        Action* fall = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_without_moving_none,action_fall_die,DURING,-1,-1,
         &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,ENEMY_FALL_DIE_SPEED_ANIM);
-        Action* corpse = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_without_moving_none,action_corpse_die,DURING,-1,-1,
+        Action* corpse = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_without_moving_none,action_corpse_die,DURING,-1,-1,
         &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,ENEMY_CORPSE_FALLING_TIME_ANIM,1,1);
-        Action* die = create_action(MAIN_MAP,ENEMY,enemy->enemy_main->index,movement_without_moving_none,action_die_die,START,-1,-1,
+        Action* die = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_without_moving_none,action_die_die,START,-1,-1,
         &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,MOMENTAL_SPEED_ANIM,1,1);
         fall->queue->ending_action =corpse;
         corpse->queue->ending_action =die;
@@ -55,13 +55,13 @@ void items_drop(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy,int enemy
 {
     for (int i = 0;i<4;i++)
     {
-        if (enemy->enemy_main->name == textur(ENEMY,i))
+        if (enemy->enemy_main->name == textur(ENEMY_ASSET,i))
         {
             for (int j = 0;j<2;j++)
             {
                 for (int k = 0;k<list_drop[i][j];k++)
                 {
-                    item_throw(game_data,game_anim,textur(EXP,j), enemy_x, enemy_y);
+                    item_throw(game_data,game_anim,textur(EXP_ASSET,j), enemy_x, enemy_y);
                 }
             }
             

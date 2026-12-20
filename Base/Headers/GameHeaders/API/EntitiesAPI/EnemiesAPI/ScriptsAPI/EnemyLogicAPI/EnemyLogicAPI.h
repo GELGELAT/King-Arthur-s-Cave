@@ -1,31 +1,8 @@
-#ifndef ENEMYLOGIC_H
-#define ENEMYLOGIC_H
-#include <stdlib.h> 
-#include "raylib.h"
-#include "Allocator.h"
-#include "structurs.h"
-#include "MiscScripts.h"
-#include "AssetsLogic.h"
-#include "ItemLogic.h"
-#include "UpdaterLogic.h"
-#include "ActionsUpdaterLogic.h"
+#ifndef ENEMY_LOGIC_API_H
+#define ENEMY_LOGIC_API_H
 
-#include "EnemyMisc.h"
-#include "EnemyMove.h"
-#include "EnemyPath.h"
-#include "EnemySpawn.h"
 
-#include "ZombieArmLogic.h"
-#include "ZombieChickenLogic.h"
-#include "ZombieLogic.h"
-
-#define ALIVE 1
-#define DIED 0
-#define NEAR_DIE 2
-
-#define CHICKEN_ZOMBIE 0
-#define ARM_ZOMBIE 1
-#define RESETTER_ZOMBIE 1
+#include "GameMainTypes.h"
 
 
 

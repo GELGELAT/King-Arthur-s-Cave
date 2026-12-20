@@ -92,16 +92,16 @@ bool item_match_by_index(void* item1_,void * index_)
 Animation create_item_animation(GAME_ANIM* game_anim,int object_type,int textur_type,int object_id)
 {
     Animation anim;
-    if (object_type ==EXP)
+    if (object_type ==EXP_ASSET)
     {   
-        if (textur_type == small)
+        if (textur_type == SMALL_TYPE)
         {
             anim = game_anim->animations->items_animation->misc_animation->exps_animation->small_exp;
             anim.currentFrame = rand_num_within(0,3);
             anim.index = object_id;
             anim.isPlaying = true;
         }
-        else if (textur_type == medium)
+        else if (textur_type == MEDIUM_TYPE)
         {
             anim = game_anim->animations->items_animation->misc_animation->exps_animation->medium_exp;
         }
@@ -109,14 +109,14 @@ Animation create_item_animation(GAME_ANIM* game_anim,int object_type,int textur_
         anim.index = object_id;
         anim.isPlaying = true;
     }
-    else if (object_type ==HEALS)
+    else if (object_type ==HEALS_ASSET)
     {   
-        if (textur_type == small)
+        if (textur_type == SMALL_TYPE)
         {
             anim = game_anim->animations->items_animation->misc_animation->heals_animation->small_heals;
             
         }
-        else if (textur_type == medium)
+        else if (textur_type == MEDIUM_TYPE)
         {
             anim = game_anim->animations->items_animation->misc_animation->heals_animation->medium_heals;
         }
@@ -124,7 +124,7 @@ Animation create_item_animation(GAME_ANIM* game_anim,int object_type,int textur_
         anim.index = object_id;
         anim.isPlaying = true;
     }
-    else if (object_type ==ARMOR_CHEST) 
+    else if (object_type ==ARMOR_CHEST_ASSET) 
     {   
         if (textur_type == 0)
         {
@@ -146,7 +146,7 @@ Animation create_item_animation(GAME_ANIM* game_anim,int object_type,int textur_
         anim.index = object_id;
         anim.isPlaying = true;
     }
-    else if (object_type ==WEAPON) 
+    else if (object_type ==WEAPON_ASSET) 
     {   
         if (textur_type == 0)
         {
@@ -168,7 +168,7 @@ Animation create_item_animation(GAME_ANIM* game_anim,int object_type,int textur_
         anim.index = object_id;
         anim.isPlaying = true;
     }
-    else if (object_type ==HELMET) 
+    else if (object_type ==HELMET_ASSET) 
     {   
         if (textur_type == 0)
         {

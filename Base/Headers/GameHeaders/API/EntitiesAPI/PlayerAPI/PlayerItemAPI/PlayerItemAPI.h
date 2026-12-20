@@ -1,7 +1,8 @@
-#ifndef PLAYERITEM_H
-#define PLAYERITEM_H
+#ifndef PLAYER_ITEM_API_H
+#define PLAYER_ITEM_API_H
 
-#include "PlayerLogic.h"
+#include "GameMainTypes.h"
+#include "ItemTypes.h"
 
 
 

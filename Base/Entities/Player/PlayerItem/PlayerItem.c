@@ -26,32 +26,32 @@ Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
     char* item_type = item->item_main->name;
     for (int i = 0; i<4;i++)
     {
-        if(item_type == textur(ARMOR_CHEST,i))
+        if(item_type == textur(ARMOR_CHEST_ASSET,i))
         {
             if (player->player_stats->player_equipment_tier->armor_tier < i+1) 
             {
                 player->player_stats->player_equipment_tier->armor_tier = i+1;
-                apply_equipment(game_data,game_anim,player,ARMOR_CHEST,i);
+                apply_equipment(game_data,game_anim,player,ARMOR_CHEST_ASSET,i);
                 return item;
             }
             return NULL;
         }
-        else if(item_type == textur(WEAPON,i))
+        else if(item_type == textur(WEAPON_ASSET,i))
         {
             if (player->player_stats->player_equipment_tier->sword_tier < i+1)
             {
                 player->player_stats->player_equipment_tier->sword_tier = i+1;
-                apply_equipment(game_data,game_anim,player,WEAPON,i);
+                apply_equipment(game_data,game_anim,player,WEAPON_ASSET,i);
                 return item;
             }
             return NULL;
         }
-        else if(item_type == textur(HELMET,i))
+        else if(item_type == textur(HELMET_ASSET,i))
         {
             if (player->player_stats->player_equipment_tier->HELMET_tier < i+1)
             {
                 player->player_stats->player_equipment_tier->HELMET_tier = i+1;
-                apply_equipment(game_data,game_anim,player,HELMET,i);
+                apply_equipment(game_data,game_anim,player,HELMET_ASSET,i);
                 return item;
             }
             return NULL;
@@ -59,21 +59,21 @@ Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
     }
     for (int i = 0; i<2;i++)
     {
-        if(item_type == textur(COINS,i))
+        if(item_type == textur(COINS_ASSET,i))
         {
             game_data->player->player_stats->player_coins->coins +=item->item_main->value;
             pr_int(game_data->player->player_stats->player_coins->coins);
             return item;
 
         }
-        else if(item_type == textur(HEALS,i))
+        else if(item_type == textur(HEALS_ASSET,i))
         {
             game_data->player->player_stats->player_characteristics->heal_points +=item->item_main->value;
             pr_int(game_data->player->player_stats->player_characteristics->heal_points);
             return item;
 
         }
-        else if(item_type == textur(EXP,i))
+        else if(item_type == textur(EXP_ASSET,i))
         {
             game_data->player->player_stats->player_exp->experience_points +=item->item_main->value;
             pr_int_with_text(game_data->player->player_stats->player_exp->experience_points,"cur_exp");

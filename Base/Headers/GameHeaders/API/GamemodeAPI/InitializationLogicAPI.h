@@ -1,17 +1,10 @@
-#ifndef INITIALIZATION_H
-#define INITIALIZATION_H
-#include "structurs.h"
-#include "gui_struct.h"
-
-#include "Allocator.h"
-#include "Generators.h"     
-#include "MiscScripts.h"     
-#include "AssetsLogic.h"     
-#include "EnemyLogic.h"     
-#include "FogLogic.h"
-#include "ItemLogic.h"
+#ifndef INITIALIZATION_API_H
+#define INITIALIZATION_API_H
 
 
+
+#include "GameMainTypes.h"
+#include "GUIMainType.h"
 
 
 

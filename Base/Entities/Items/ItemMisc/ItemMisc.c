@@ -68,35 +68,35 @@ int* get_item_type_textur_type(char* item_type)
         if (item_type==experience_texturs[i])
         {
             int* item_info = malloc(sizeof(int)*2);
-            item_info[0] = EXP;
+            item_info[0] = EXP_ASSET;
             item_info[1] = i;
             return item_info;
         }
         else if (item_type==heals_texturs[i])
         {
             int* item_info = malloc(sizeof(int)*2);
-            item_info[0] = HEALS;
+            item_info[0] = HEALS_ASSET;
             item_info[1] = i;
             return item_info;
         }
         else if (item_type==armor_chest_texturs[i])
         {
             int* item_info = malloc(sizeof(int)*2);
-            item_info[0] = ARMOR_CHEST;
+            item_info[0] = ARMOR_CHEST_ASSET;
             item_info[1] = i;
             return item_info;
         }
         else if (item_type==weapon_texturs[i])
         {
             int* item_info = malloc(sizeof(int)*2);
-            item_info[0] = WEAPON;
+            item_info[0] = WEAPON_ASSET;
             item_info[1] = i;
             return item_info;
         }
         else if (item_type==HELMET_texturs[i])
         {
             int* item_info = malloc(sizeof(int)*2);
-            item_info[0] = HELMET;
+            item_info[0] = HELMET_ASSET;
             item_info[1] = i;
             return item_info;
         }
@@ -136,7 +136,7 @@ void equipments_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
                             if (col_map[pos_x][pos_y] == 'w')
                             {
                                 col_map[pos_x][pos_y] = 'f';
-                                map->cells[pos_x][pos_y]->objects[0] = textur(FLOOR,-1);
+                                map->cells[pos_x][pos_y]->objects[0] = textur(FLOOR_ASSET,-1);
                             }
                             pos_find = true;
                         }

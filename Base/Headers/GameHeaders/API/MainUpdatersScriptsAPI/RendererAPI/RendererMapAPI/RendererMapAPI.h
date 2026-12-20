@@ -1,8 +1,9 @@
-#ifndef RENDERERMAP_H
-#define RENDERERMAP_H
+#ifndef RENDERER_MAP_API_H
+#define RENDERER_MAP_API_H
 
-#include "RendererLogic.h"
-#include "RendererEntities.h"
+#include "GameMainTypes.h"
+#include "raylib.h"
+
 
 
 void map_draw(GAME_DATA *game_data, GAME_ANIM *game_anim);

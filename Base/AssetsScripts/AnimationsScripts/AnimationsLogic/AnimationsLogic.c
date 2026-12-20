@@ -58,12 +58,12 @@ void play_full_animation(GAME_DATA* game_data,Action* action,float directing_x,f
     if (action->misc->max_fill == 2)
     {
         Animation* current_animation;
-        if (action->object->object_type == ENEMY)
+        if (action->object->object_type == ENEMY_ASSET)
         {
             Enemy* enemy = get_enemy_from_enemy_map(game_data,action->object->object_index);
             current_animation = enemy->current_animation[0];
         }
-        else if (action->object->object_type == PLAYER)
+        else if (action->object->object_type == PLAYER_ASSET)
         {
             
             current_animation = game_data->player->current_animations->current_anim[0];

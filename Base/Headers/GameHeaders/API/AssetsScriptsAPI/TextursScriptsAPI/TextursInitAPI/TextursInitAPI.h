@@ -1,7 +1,8 @@
-#ifndef TEXTURSINIT_H
-#define TEXTURSINIT_H
-
-#include "TextursLogic.h"
+#ifndef TEXTURS_INIT_API_H
+#define TEXTURS_INIT_API_H
+#include "TexturTypes.h"
+#include "AllocatorType.h"
+#include "GameMainTypes.h"
 
 Texturs *create_texturs_struct(Allocator *alloc);
 

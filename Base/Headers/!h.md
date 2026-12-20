@@ -1,4 +1,5 @@
 
+#include "raylib.h"
 
 Types
 #include "PlayerTypes.h"
@@ -10,8 +11,9 @@ Types
 #include "GameMiscTypes.h"
 #include "AllocatorType.h"
 #include "GameMainTypes.h"
-#include "GameMainTypes.h"
 #include "ItemTypes.h"
+#include "AllocatorType.h"
 
 Struct
 #include "AnimationStruct.h"
+#include "MainAnimStruct.h"

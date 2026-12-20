@@ -1,13 +1,9 @@
-#ifndef CAVEGENERATOR_H
-#define CAVEGENERATOR_H
-#include "structurs.h"
-#include <stdlib.h> 
-#include "MiscScripts.h"
-//#include "Generators.h"
-typedef struct adjacent_walls_map //побочная для алгаритма
-{
-    int** grid;
-}adjacent_walls_map;
+#ifndef CAVE_GENERATOR_API_H
+#define CAVE_GENERATOR_API_H
+
+#include "AdjacentWallsMapStruct.h"
+#include "AllocatorType.h"
+#include "GameMainTypes.h"
 
 adjacent_walls_map *create_adjacent_walls_map(Allocator *alloc, int tilesX, int tilesY);
 

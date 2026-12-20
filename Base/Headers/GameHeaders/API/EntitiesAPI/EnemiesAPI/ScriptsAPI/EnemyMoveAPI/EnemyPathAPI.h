@@ -1,10 +1,11 @@
 #ifndef ENEMYPATH_H
 #define ENEMYPATH_H
 
-#include "EnemyLogic.h"
+#include "raylib.h"
+#include "GameMainTypes.h"
+#include "AllocatorType.h"
+#include "EnemyTypes.h"
 
-#define persecution 1
-#define search 2
 
 void clear_visited_tiles(GAME_DATA *game_data);
 

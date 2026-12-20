@@ -1,9 +1,12 @@
 #ifndef ANIMATIONS_LOGIC_API_H
 #define ANIMATIONS_LOGIC_API_H
 
+#include "raylib.h"
 #include "GameMainTypes.h"
 #include "AnimationStruct.h"
 #include "ActionTypes.h"
+#include "ItemTypes.h"
+#include "EnemyTypes.h"
 
 void append_player_anim_to_arr(GAME_ANIM *game_anim, Animation **anim);
 

@@ -3,8 +3,8 @@
 
 #include "EnemyLogic.h"
 
-#define persecution 1
-#define search 2
+#define PERSECUTION_MODE 1
+#define SEARCH_MODE 2
 
 void clear_visited_tiles(GAME_DATA *game_data);
 

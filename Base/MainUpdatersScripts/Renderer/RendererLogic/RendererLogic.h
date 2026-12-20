@@ -4,8 +4,8 @@
 
 
 #include "AssetsLogic.h"
-#define small 0
-#define medium 1
+#define SMALL_TYPE 0
+#define MEDIUM_TYPE 1
 #include "RendererEntities.h"
 #include "RendererItems.h"
 #include "RendererMap.h"

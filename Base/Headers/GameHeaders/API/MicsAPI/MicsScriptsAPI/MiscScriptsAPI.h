@@ -1,14 +1,12 @@
-#ifndef MISC_H
-#define MISC_H
+#ifndef MISC_SCRIPTS_API_H
+#define MISC_SCRIPTS_API_H
 
 
-#include "structurs.h"
+#include "GameMainTypes.h"
+#include "raylib.h"
 
-#include <stdlib.h> 
-#define CUTOUT 0
-#define FULL 1
 
-extern Vector2 parents_visen_map[9][9][2]; 
+
 
 int rand_num_within(int min, int max);
 void print_collision_map(GAME_DATA *game_data);

@@ -1,9 +1,8 @@
-#ifndef PLAYERHEAD_H
-#define PLAYERHEAD_H
+#ifndef PLAYER_HEAD_API_H
+#define PLAYER_HEAD_API_H
 
-#include "PlayerLogic.h"
+#include "GameMainTypes.h"
 
-extern Animation* head_list[3];
 
 void init_head_offsets_and_alignment_animations(GAME_DATA *game_data, GAME_ANIM *game_anim);
 

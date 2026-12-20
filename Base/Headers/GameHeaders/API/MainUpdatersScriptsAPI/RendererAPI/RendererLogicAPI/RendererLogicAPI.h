@@ -1,15 +1,7 @@
-#ifndef RENDERERLOGIC_H
-#define RENDERERLOGIC_H
-#include "structurs.h"
+#ifndef RENDERER_LOGIC_API_H
+#define RENDERER_LOGIC_API_H
 
-
-#include "AssetsLogic.h"
-#define small 0
-#define medium 1
-#include "RendererEntities.h"
-#include "RendererItems.h"
-#include "RendererMap.h"
-#include "RendererActionsTiles.h"
+#include "GameMainTypes.h"
 
 void GAME_DRAW(GAME_DATA *game_data, GAME_ANIM *game_anim);
 

@@ -184,23 +184,23 @@ void map_objects_init(GAME_DATA* game_data)
         {
             if (collision_map[x][y] == 'f')
             {
-                char* floor_t = textur(floor_textur,-1);
+                char* floor_t = textur(FLOOR_TEXTUR,-1);
                 objects_map->cells[x][y]->objects[0] = floor_t;
             }
             else if (collision_map[x][y] == 'w')
             {
-                char* wall_t = textur(wall_textur,-1);
+                char* wall_t = textur(WALL_TEXTUR,-1);
                 objects_map->cells[x][y]->objects[0] = wall_t;
             }
             else if (collision_map[x][y] == 'p')
             {
-                char* floor_t = textur(floor_textur,-1);
+                char* floor_t = textur(FLOOR_TEXTUR,-1);
                 objects_map->cells[x][y]->objects[0] = floor_t;
-                objects_map->cells[x][y]->objects[1] = textur(player_textur,-1);
+                objects_map->cells[x][y]->objects[1] = textur(PLAYER_TEXTUR,-1);
             }
             else if (collision_map[x][y] == 'b')
             {
-                char* wall_t = textur(wall_textur,-1);
+                char* wall_t = textur(WALL_TEXTUR,-1);
                 objects_map->cells[x][y]->objects[0] = wall_t;
             }
         }
@@ -236,10 +236,10 @@ void items_init(GAME_DATA* game_data,GAME_ANIM* game_anim)
 
 
 
-  //  spawn_item(game_data,game_anim,posX-1,posY-1,textur(WEAPON,1));
-  //  spawn_item(game_data,game_anim,posX-1,posY+1,textur(WEAPON,0));
-   // spawn_item(game_data,game_anim,posX+1,posY+1,textur(WEAPON,2));
-   // spawn_item(game_data,game_anim,posX+1,posY-1,textur(WEAPON,3));
+  //  spawn_item(game_data,game_anim,posX-1,posY-1,textur(WEAPON_ASSET,1));
+  //  spawn_item(game_data,game_anim,posX-1,posY+1,textur(WEAPON_ASSET,0));
+   // spawn_item(game_data,game_anim,posX+1,posY+1,textur(WEAPON_ASSET,2));
+   // spawn_item(game_data,game_anim,posX+1,posY-1,textur(WEAPON_ASSET,3));
 
     equipments_rand_spawn(game_data,game_anim);
 

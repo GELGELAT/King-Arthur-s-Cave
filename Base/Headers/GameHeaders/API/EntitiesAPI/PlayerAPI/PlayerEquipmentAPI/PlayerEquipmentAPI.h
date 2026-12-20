@@ -1,12 +1,9 @@
-#ifndef PLAYEREQUIPMENT_H
-#define PLAYEREQUIPMENT_H
+#ifndef PLAYERE_EQUIPMENT_API_H
+#define PLAYERE_EQUIPMENT_API_H
 
-#include "PlayerLogic.h"
-extern Vector2* equipment_pos_list[10];
-extern Animation* armor_list[4];
-extern Animation* sword_list[5];
-extern Animation* helmet_list[4];
-extern float sword_rotate[2];
+#include "GameMainTypes.h"
+#include "PlayerTypes.h"
+
 void init_equipment_animations(GAME_DATA *game_data, GAME_ANIM *game_anim);
 
 void apply_equipment(GAME_DATA *game_data, GAME_ANIM *game_anim, Player *player, int item_type, int index);

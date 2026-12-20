@@ -19,9 +19,9 @@
 #include "ZombieChickenLogic.h"
 #include "ZombieLogic.h"
 
-#define ALIVE 1
-#define DIED 0
-#define NEAR_DIE 2
+#define ENEMY_STATE_ALIVE 1
+#define ENEMY_STATE_DIED 0
+#define ENEMY_STATE_NEAR_DIE 2
 
 #define CHICKEN_ZOMBIE 0
 #define ARM_ZOMBIE 1

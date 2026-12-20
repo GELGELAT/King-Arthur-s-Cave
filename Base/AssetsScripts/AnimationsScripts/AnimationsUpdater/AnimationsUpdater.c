@@ -28,7 +28,7 @@ void update_animation(Animation* anim)
         {
             anim->currentFrame = 0;
         }
-        if (direction == Width)
+        if (direction == AnimWidth)
         {
             anim->cur_frameRec.x = anim->start_frameRec.x+ (anim->currentFrame * anim->frameWidth);
         }

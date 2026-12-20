@@ -1,7 +1,7 @@
-#ifndef FOGLOGIC_H
-#define FOGLOGIC_H
-#include "structurs.h"
-#include "AssetsLogic.h"
+#ifndef FOG_LOGIC_API_H
+#define FOG_LOGIC_API_H
+#include "GameMainTypes.h"
+
 void map_in_fog(GAME_DATA *game_data);
 
 void player_review(GAME_DATA *game_data);
