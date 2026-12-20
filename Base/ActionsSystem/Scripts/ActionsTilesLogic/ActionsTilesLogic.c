@@ -1,4 +1,9 @@
-#include "ActionsTilesLogic.h"
+#include "ActionsTilesLogicAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "MiscScriptsAPI.h"
+#include "AnimationStruct.h"
+#include "VoidAnimWorkAPI.h"
 
 Vector2 actions_tiles_glow_plus_one[4] = {{0,-1},{1,0},{0,1},{-1,0}};
 int actions_tiles_glow_plus_one_amount = 4;

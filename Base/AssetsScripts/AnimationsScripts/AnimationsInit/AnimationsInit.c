@@ -1,4 +1,8 @@
-#include "AnimationsInit.h"
+#include "AnimationsInitAPI.h"
+#include "GameMainStruct.h"
+#include "TexturStruct.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AllocatorAPI.h"
 
 void create_animations(GAME_DATA *game_data, GAME_ANIM *game_anim)
 {

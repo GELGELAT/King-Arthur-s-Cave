@@ -5,7 +5,7 @@
             "label": "build",          // ← Должно совпадать!
             "type": "shell",
             "command": "make",
-            "args": [],
+            "args": ["-Werror=implicit-function-declaration"],
             "group": {
                 "kind": "build",
                 "isDefault": true

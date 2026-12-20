@@ -1,4 +1,11 @@
-#include "EnemyLogic.h"
+#include "EnemyLogicAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "PlayerStruct.h"
+#include "EnemySpawnAPI.h"
+#include <stdint.h>
+#include "MiscScriptsVars.h"
+#include "VoidLinkedListAPI.h"
 
 
 void enemies_finding(GAME_DATA* game_data,GAME_ANIM* game_anim)

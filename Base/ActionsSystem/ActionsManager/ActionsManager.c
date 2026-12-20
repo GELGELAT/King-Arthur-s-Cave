@@ -1,4 +1,5 @@
-#include "ActionsManager.h"
+/*
+#include "ActionsManagerAPI.h"
 
 CreateActions(* action_factories)[10];
 
@@ -48,3 +49,4 @@ void action_attacks(GAME_DATA* game_data,//for alloc
         append_action_to_actions_map(game_data,attack_punch);
     }
 }
+    */

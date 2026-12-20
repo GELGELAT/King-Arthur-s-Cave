@@ -1,4 +1,12 @@
-#include "ActionsUpdaterLogic.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "ActionsVars.h"
+#include "ActionsEnumsTypes.h"
+#include "LlistType.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "ActionsMiscAPI.h"
+#include "ActionStruct.h"
+#include "VoidLinkedListAPI.h"
 
 //MOVEMENT
 int movement_without_moving_none[2]= {WITHOUT_MOVING,NONE};

@@ -1,5 +1,8 @@
-#include "EnemySpawn.h"
-
+#include "EnemySpawnAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "EnemyStruct.h"
+#include "EnemyVars.h"
 
 void spawn_enemy(GAME_ANIM *game_anim,GAME_DATA *game_data,int pos_x, int pos_y,int enemy_index, int enemy_type,int skin) //поставить в колизии s и в обьекты имя и в индексы индекс
 {

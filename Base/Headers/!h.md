@@ -1,6 +1,19 @@
 
 #include "raylib.h"
 
+
+
+Struct
+#include "AnimationStruct.h"
+//#include "MainAnimStruct.h"
+#include "ActionStruct.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "EnemyStruct.h"
+#include "ItemStruct.h"
+#include "PlayerStruct.h"
+#include "TexturStruct.h"
+
 Types
 #include "PlayerTypes.h"
 #include "GameMapsTypes.h"
@@ -14,7 +27,9 @@ Types
 #include "ItemTypes.h"
 #include "AllocatorType.h"
 #include "GUIMainType.h"
+#include "LlistType.h"
 
-Struct
-#include "AnimationStruct.h"
-#include "MainAnimStruct.h"
+ActionsEnumsTypes экшн END и тд
+AssetsLogicEnumsTypes
+
+stddef для NULL

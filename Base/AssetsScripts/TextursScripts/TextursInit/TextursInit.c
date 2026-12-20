@@ -1,4 +1,7 @@
-#include "TextursInit.h"
+#include "TextursInitAPI.h"
+#include "TexturStruct.h"
+#include "GameMainStruct.h"
+#include "AllocatorAPI.h"
 
 Texturs *create_texturs_struct(Allocator *alloc)
 {

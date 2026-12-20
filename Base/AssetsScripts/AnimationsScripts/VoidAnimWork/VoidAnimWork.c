@@ -1,4 +1,12 @@
-#include "void_anim_work.h"
+#include "VoidAnimWorkAPI.h"
+#include <stdlib.h>
+#include "AnimationStruct.h"
+#include "AnimationsUpdaterAPI.h"
+#include "VoidLinkedListAPI.h"
+#include <stddef.h>
+#include "LlistType.h"
+#include "GameMainStruct.h"
+
 
 MainAnim* vanim_create(void* anim, AnimType type)
 {

@@ -1,4 +1,25 @@
-#include "ActionWithout.h"
+#include "ActionWithoutAPI.h"
+#include "ActionStruct.h"
+#include "ActionsEnumsTypes.h"
+#include <stddef.h>
+#include "AssetsLogicEnumsTypes.h"
+#include "GameMainStruct.h"
+#include "EnemyStruct.h"
+#include "PlayerStruct.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "EnemyMiscAPI.h"
+#include "ActionsMiscAPI.h"
+#include "AnimationsLogicAPI.h"
+#include "PlayerMoveAPI.h"
+#include "EnemyMoveAPI.h"
+#include "MiscScriptsAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsVars.h"
+#include "GameMapsStruct.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "TextursLogicAPI.h"
+#include "EnemySpawnAPI.h"
 
 void without_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Action* action)
 {

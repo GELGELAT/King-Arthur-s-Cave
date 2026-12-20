@@ -3,8 +3,8 @@
 
 typedef enum PATH_SEARCH_MODE
 {
-    #define PERSECUTION_MODE =1,
-    #define SEARCH_MODE =2
+    PERSECUTION_MODE =1,
+     SEARCH_MODE =2
 }PATH_SEARCH_MODE;
 
 

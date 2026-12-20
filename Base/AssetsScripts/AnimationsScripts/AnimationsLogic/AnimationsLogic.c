@@ -1,6 +1,14 @@
-#include "AnimationsLogic.h"
+#include "AnimationsLogicAPI.h"
 #include <math.h>
-
+#include <stddef.h>
+#include "EnemyStruct.h"
+#include "ItemStruct.h"
+#include "ActionStruct.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "GameMainStruct.h"
+#include "PlayerStruct.h"
+#include "VoidAnimWorkAPI.h"
+#include "EnemyMiscAPI.h"
 
 void draw_animation(Animation* anim,Vector2 pos,int size_x,int size_y,int pos_index,float rotate, Color color) 
 {

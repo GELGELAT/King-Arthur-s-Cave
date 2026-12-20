@@ -44,13 +44,13 @@ void init_equipment_animations(GAME_DATA* game_data,GAME_ANIM* game_anim)
     int weapon_center_left_y = 37;
     int weapon_center_right_y = 3;
     player_equipment_offsets[BREATH][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x-8,weapon_center_left_y};
-    player_equipment_offsets[BREATH][WEAPON_ASSET][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[BREATH][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
     player_equipment_offsets[MOVING][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x-6,weapon_center_left_y};
-    player_equipment_offsets[MOVING][WEAPON_ASSET][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[MOVING][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
     player_equipment_offsets[ATTACK][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x+6,weapon_center_left_y};
-    player_equipment_offsets[ATTACK][WEAPON_ASSET][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[ATTACK][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
     player_equipment_offsets[MINE][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x+6,weapon_center_left_y};
-    player_equipment_offsets[MINE][WEAPON_ASSET][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[MINE][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
     int helmet_center_y = 36;
     player_equipment_offsets[BREATH][HELMET_ASSET][0] = (Vector2){center_x,helmet_center_y};
     player_equipment_offsets[BREATH][HELMET_ASSET][1] = (Vector2){center_x,helmet_center_y};

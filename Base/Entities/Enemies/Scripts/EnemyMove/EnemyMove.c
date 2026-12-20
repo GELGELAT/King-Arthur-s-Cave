@@ -1,4 +1,27 @@
-#include "EnemyMove.h"
+#include "EnemyMoveAPI.h"
+#include "LlistType.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "EnemyPathEnumsTypes.h"
+#include "EnemyStruct.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "AssetsLogicVars.h"
+#include "PlayerStruct.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "ActionsVars.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "ActionStruct.h"
+#include <stddef.h>
+#include "VoidLinkedListAPI.h"
+#include "EnemyPathAPI.h"
+#include "MiscScriptsAPI.h"
+#include "ZombieChickenLogicAPI.h"
+#include "ZombieArmLogicAPI.h"
+#include "ZombieLogicAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "EnemyMiscAPI.h"
 
 void enemies_moving(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {

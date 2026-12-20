@@ -1,4 +1,6 @@
-#include "TextursLogic.h"
+#include "TextursLogicAPI.h"
+#include "AssetsLogicVars.h"
+#include <stddef.h>
 
 char* textur(int index,int textur_index)
 {

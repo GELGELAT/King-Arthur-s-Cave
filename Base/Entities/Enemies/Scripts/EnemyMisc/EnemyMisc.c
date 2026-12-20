@@ -1,4 +1,22 @@
-#include "EnemyMisc.h"
+#include "EnemyMiscAPI.h"
+#include "EnemyStruct.h"
+#include <stddef.h>
+#include "EnemyLogicEnumsTypes.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "ActionsVars.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "ActionStruct.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "EnemyVars.h"
+#include "EnemySpawnAPI.h"
+#include "ZombieLogicAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "ItemMiscAPI.h"
+#include "MiscScriptsAPI.h"
+#include "VoidLinkedListAPI.h"
 void plus_to_stamina(Enemy* enemy)
 {
     int* cur_stam = &enemy->enemy_characteristics->enemy_stamina->stamina;

@@ -1,17 +1,10 @@
-#ifndef STRUCTURS_H
-#define STRUCTURS_H
-#include <stdlib.h>
-#include "raylib.h"
-#include "Allocator.h"
-#include "void_linked_list.h"
-#include "gui_struct.h"
-#include "game_anim_struct.h"
-#include "game_data_struct.h"
+#ifndef STRUCTURS_INIT_API_H
+#define STRUCTURS_INIT_API_H
 
-#include "miscellanea_struct.h"
 
-extern int enemy_indexes;
 
+#include "GameTypes.h"
+typedef struct AnimationMainMap AnimationMainMap;
 
 Player *create_player(Allocator *alloc, int start_posX, int start_posY);
 

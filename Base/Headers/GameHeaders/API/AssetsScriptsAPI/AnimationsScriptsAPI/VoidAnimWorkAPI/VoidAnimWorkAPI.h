@@ -1,5 +1,6 @@
 #ifndef VOID_ANIM_WORK_API_H
 #define VOID_ANIM_WORK_API_H
+#include <stdbool.h>
 
 #include "MainAnimStruct.h"
 #include "AnimationTypes.h"

@@ -1,3 +1,4 @@
+/*
 #ifndef ACTIONS_MANAGER_API_H
 #define ACTIONS_MANAGER_API_H
 
@@ -11,3 +12,4 @@ void action_attacks(GAME_DATA *game_data, int object_type, int object_index, int
 
 #endif
 
+*/

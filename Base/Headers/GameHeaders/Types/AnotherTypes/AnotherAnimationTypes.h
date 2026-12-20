@@ -1,6 +1,6 @@
 #ifndef ANOTHER_ANIMATION_TYPES_H
 #define ANOTHER_ANIMATION_TYPES_H
-
+typedef struct AnimationMainMap AnimationMainMap;
 typedef struct Animation Animation;
 typedef struct GUIAnimation GUIAnimation;
 typedef struct HumanAttacksAnimations HumanAttacksAnimations;

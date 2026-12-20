@@ -1,5 +1,4 @@
-#include "AssetsLogic.h"
-
+#include "AssetsLogicVars.h"
 char* floor_texturs[] = {"floor_0","floor_1","floor_2","floor_3"};
 char* wall_texturs[] = {"wall_0","wall_1","wall_2","wall_3"};
 char* player_texturs = "player";
