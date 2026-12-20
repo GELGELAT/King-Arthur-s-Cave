@@ -3,11 +3,6 @@
 #define ALLOCATOR_H
 
 
-typedef struct allocator
-{
-    char* memory; //работаем с чар для арефметических действий
-    size_t size,used;
-}Allocator;
 
 
 

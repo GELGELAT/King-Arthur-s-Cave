@@ -1,0 +1,36 @@
+#ifndef ANIMATION_TYPES_H
+#define ANIMATION_TYPES_H
+
+typedef struct Animation Animation;
+typedef struct GUIAnimation GUIAnimation;
+typedef struct HumanAttacksAnimations HumanAttacksAnimations;
+typedef struct HumanHead0Animations HumanHead0Animations;
+typedef struct HumanHeadAnimations HumanHeadAnimations;
+typedef struct HumanAnimations HumanAnimations;
+typedef struct PlayersAnimations PlayersAnimations;
+typedef struct ArmEnemiesAnimations ArmEnemiesAnimations;
+typedef struct SkeletonEnemiesAnimations SkeletonEnemiesAnimations;
+typedef struct ZombieEnemiesAnimations ZombieEnemiesAnimations;
+typedef struct KnightZombieEnemiesAnimations KnightZombieEnemiesAnimations;
+typedef struct EnemiesAnimations EnemiesAnimations;
+typedef struct CoinsAnimation CoinsAnimation;
+typedef struct ExpAnimation ExpAnimation;
+typedef struct HealAnimation HealAnimation;
+typedef struct MiscellaneousAnimation MiscellaneousAnimation;
+typedef struct HelmetAnimation HelmetAnimation;
+typedef struct SwordAnimation SwordAnimation;
+typedef struct ArmorAnimation ArmorAnimation;
+typedef struct EquipmentAnimation EquipmentAnimation;
+typedef struct ItemsAnimation ItemsAnimation;
+typedef struct FloorAnimation FloorAnimation;
+typedef struct WallAnimation WallAnimation;
+typedef struct ActionTilesAnimations ActionTilesAnimations;
+typedef struct TilesAnimation TilesAnimation;
+typedef struct WorldAnimation WorldAnimation;
+typedef struct Animations Animations;
+typedef struct ArmorsEquipmentsAnimations ArmorsEquipmentsAnimations;
+typedef struct SwordsEquipmentsAnimations SwordsEquipmentsAnimations;
+typedef struct HelmetsEquipmentsAnimations HelmetsEquipmentsAnimations;
+typedef struct PlayerEquipmentsAnimations PlayerEquipmentsAnimations;
+
+#endif

@@ -3,20 +3,7 @@
 #include "Allocator.h"
 #include <stdlib.h>
 #include <stdbool.h>
-typedef struct Llist Llist;
 
-typedef struct Llist
-{
-    void* data;
-    Llist* next;
-    Llist*previous;
-}Llist;
-
-typedef struct {
-    Llist* head;
-    Llist* tail;
-    size_t size;
-} LlistManager;
 
 
 
