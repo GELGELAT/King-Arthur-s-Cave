@@ -1,8 +1,16 @@
 #include "EnemySpawnAPI.h"
+
 #include "GameMainStruct.h"
 #include "GameMapsStruct.h"
 #include "EnemyStruct.h"
 #include "EnemyVars.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AllocatorAPI.h"
+#include "MiscScriptsAPI.h"
+#include "TextursLogicAPI.h"
+#include "VoidLinkedListAPI.h"
+#include "AnimationsLogicAPI.h"
 
 void spawn_enemy(GAME_ANIM *game_anim,GAME_DATA *game_data,int pos_x, int pos_y,int enemy_index, int enemy_type,int skin) //поставить в колизии s и в обьекты имя и в индексы индекс
 {
@@ -250,7 +258,7 @@ void enemy_deleter(void* enemy_)
     Allocator* alloc = enemy->alloc;
     destroy_allocator(alloc);
 }
-void delete_from_enemy_map(GAME_DATA* game_data,int id,ENEMY_QUEUE pool_id)
+void delete_from_enemy_map(GAME_DATA* game_data,int id,ENEMY_QUEUE_ pool_id)
 {
     EnemyMap *enemy_map=game_data->maps->enemy_map;
     LlistManager* manager;

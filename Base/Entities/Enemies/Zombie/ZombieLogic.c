@@ -1,4 +1,4 @@
-#include "ZombieLogic.h"
+#include "ZombieLogicAPI.h"
 bool zombie_revival_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path)
 {
     if (enemy->enemy_main->live == ENEMY_STATE_ALIVE)
