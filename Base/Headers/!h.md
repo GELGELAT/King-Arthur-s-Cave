@@ -13,6 +13,7 @@ Types
 #include "GameMainTypes.h"
 #include "ItemTypes.h"
 #include "AllocatorType.h"
+#include "GUIMainType.h"
 
 Struct
 #include "AnimationStruct.h"
