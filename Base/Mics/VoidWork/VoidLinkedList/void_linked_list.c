@@ -66,8 +66,8 @@ void* llist_find(LlistManager* list_manager, bool (*match_fn)(void* data, void* 
 }
 void llist_find_and_delete(LlistManager* list_manager
     ,bool (*match_fn)(void* data,void* ctx)
-    ,void (*delete_fn)(void* ctx)
-    , void* ctx)
+    ,void (*delete_fn)(void* data)
+    , void* match_ctx)
 {
     Llist* start = list_manager->head->next;
     Llist* end = list_manager->tail;
@@ -77,7 +77,7 @@ void llist_find_and_delete(LlistManager* list_manager
         void* data = current->data;
         Llist* temp = current;
         current = current->next;
-        if(match_fn(data,ctx))
+        if(match_fn(data,match_ctx))
         {
             llist_delete(temp,delete_fn);
             list_manager->size--;
@@ -131,7 +131,7 @@ void llist_check_and_activate(LlistManager* list_manager
     
 }
 void llist_activate(LlistManager* list_manager
-    ,void (*activate_fn)(void* ctx, void* ctx1,void* ctx2), void* ctx1,void* ctx2)
+    ,void (*activate_fn)(void* data, void* ctx1,void* ctx2), void* ctx1,void* ctx2)
 {
     Llist* start = list_manager->head->next;
     Llist* end = list_manager->tail;
@@ -144,3 +144,20 @@ void llist_activate(LlistManager* list_manager
     }
     
 }
+void llist_deleter(LlistManager* list_manager,
+    void (*delete_fn)(void* data))
+{
+    Llist* start = list_manager->head->next;
+    Llist* end = list_manager->tail;
+    Llist* current=start;
+    while (current!=end)
+    {
+        Llist* temp = current;
+        current = current->next;
+        llist_delete(temp,delete_fn);
+        list_manager->size--;
+        
+    }
+    
+}
+

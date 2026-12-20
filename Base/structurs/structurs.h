@@ -4,7 +4,7 @@
 #include "raylib.h"
 #include "Allocator.h"
 #include "void_linked_list.h"
-
+#include "gui_struct.h"
 #include "game_anim_struct.h"
 #include "game_data_struct.h"
 
@@ -40,7 +40,12 @@ typedef struct GAME_MAIN
     Allocator *alloc;
 } GAME_MAIN;
 
-
+typedef struct MAIN
+{
+    GUI_MAIN* gui_main;
+    GAME_MAIN* game_main;
+    
+}MAIN;
 Player *create_player(Allocator *alloc, int start_posX, int start_posY);
 
 ActionsMap *create_action_map(Allocator *alloc, int tilesX, int tilesY);

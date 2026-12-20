@@ -15,24 +15,31 @@ GUI_ANIM* gui_create_gui_anim()
     Allocator* alloc = create_alloc(1024);
     GUI_ANIM* gui_anim = alloc_alloc(alloc,sizeof(GUI_ANIM));
     gui_anim->alloc=alloc;
-    gui_anim->current_menu=MODE_GEN;
+    gui_anim->current_menu=MENU_GEN;
     gui_anim->rendering_levels =alloc_alloc(alloc,sizeof(RenderingLevels));
-    gui_anim->rendering_levels->current_canvas_map= alloc_alloc(alloc,sizeof(LlistManager*)*4);
-    gui_anim->rendering_levels->current_canvas_map[0]=llist_manager_create();
-    gui_anim->rendering_levels->current_canvas_map[1]=llist_manager_create();
-    gui_anim->rendering_levels->current_canvas_map[2]=llist_manager_create();
-    gui_anim->rendering_levels->current_canvas_map[3]=llist_manager_create();
+    gui_anim->rendering_levels->current_canvas_map= alloc_alloc(alloc,sizeof(LlistManager*)*RENDERING_LEVEL_AMOUNT);
+    for (size_t i = 0; i < RENDERING_LEVEL_AMOUNT; i++)
+    {
+        gui_anim->rendering_levels->current_canvas_map[i]=llist_manager_create();
+    }
     return gui_anim;
 }
 GUI_DATA* gui_create_gui_data(int division_factor_col,int division_factor_raw )
 {
-    Allocator* alloc = create_alloc(1024);
+    Allocator* alloc = create_alloc(1024*1024);
     GUI_DATA* gui_data = alloc_alloc(alloc,sizeof(GUI_DATA));
     gui_data->alloc=alloc;
-    gui_data->current_menu=MODE_START;
+    gui_data->current_menu=MENU_START;
     gui_data->obj_maps=gui_create_obj_maps(alloc);
     gui_data->obj_maps->objects_map=llist_manager_create();
     gui_data->screen_info=gui_create_screen_info(alloc,division_factor_col,division_factor_raw);
+    gui_data->menus_info=alloc_alloc(alloc,sizeof(MenusInfo ));
+    gui_data->menus_info->is_menu_init = alloc_alloc(alloc,sizeof(bool)*MENU_AMOUNT);
+    for (size_t i = 0; i < MENU_AMOUNT; i++)
+    {
+        gui_data->menus_info->is_menu_init[i]=false;
+    }
+    
     return gui_data;
 }
 ScreenInfo* gui_create_screen_info(Allocator* alloc,int division_factor_col,int division_factor_raw )

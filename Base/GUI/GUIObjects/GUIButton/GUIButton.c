@@ -9,8 +9,10 @@ GUIButton* gui_obj_create_button(GUI_DATA *gui_data,
     Color color,
     int font_size )
 {
-    Allocator* alloc = gui_data->alloc;
+    Allocator* alloc = create_alloc(sizeof(GUIButton)+sizeof(ButtonInfo)+sizeof(ButtonClickInfo)+
+    sizeof(ButtonColorInfo)+sizeof(ButtonText));
     GUIButton* btn = alloc_alloc(alloc,sizeof(GUIButton));
+    btn->alloc=alloc;
     btn->btn_info = alloc_alloc(alloc,sizeof(ButtonInfo ));
     btn->btn_info->btn_click=alloc_alloc(alloc,sizeof(ButtonClickInfo ));
     btn->btn_info->btn_click->clicked=false;
@@ -23,7 +25,17 @@ GUIButton* gui_obj_create_button(GUI_DATA *gui_data,
     btn->btn_box= gui_obj_create_box(gui_data,start_rel_pos,end_rel_pos,color);
     btn->fn=fn;
     btn->btn_text=alloc_alloc(alloc,sizeof(ButtonText  ));
+    
     btn->btn_text->text=gui_obj_create_text(gui_data,text,start_rel_pos,end_rel_pos,font_size,BLACK);
+    if(font_size==FULL_BUTTON)
+    {
+        int real_font_size = 1;
+        while (MeasureText(btn->btn_text->text->text, real_font_size)<btn->btn_box->rect.width)
+        {
+            real_font_size++;
+        }
+        btn->btn_text->text->font_size=real_font_size-1;
+    }
     btn->ctx =ctx;
     return btn;
 }
@@ -57,4 +69,9 @@ void gui_draw_button(void *btn_)
     gui_draw_box_another_color(btn->btn_box,cur_color);
     DrawRectangleLinesEx(btn->btn_box->rect, 2.0f, BLACK);
     gui_draw_text(btn->btn_text->text);
+}
+void gui_deleter_button(void *btn_)
+{
+    GUIButton* btn = (GUIButton*)btn_;
+    destroy_allocator(btn->alloc);
 }

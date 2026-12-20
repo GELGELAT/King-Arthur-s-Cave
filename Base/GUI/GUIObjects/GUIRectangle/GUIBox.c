@@ -4,7 +4,9 @@
 GUIBox* gui_obj_create_box(GUI_DATA* gui_data,Vector2 start_rel_pos,
     Vector2 end_rel_pos,Color color)
 {
-    GUIBox* box = alloc_alloc(gui_data->alloc,sizeof(GUIBox));
+    Allocator* alloc = create_alloc(sizeof(GUIBox));
+    GUIBox* box = alloc_alloc(alloc,sizeof(GUIBox));
+    box->alloc=alloc;
     box->color =color;
     Vector2 start_screen_pos = gui_from_rel_pos_to_screen_pos(gui_data,start_rel_pos);
     
@@ -33,4 +35,9 @@ void gui_draw_box(void* box_)
 {
     GUIBox* box = (GUIBox*)box_;
     DrawRectangleRec(box->rect, box->color);
+}
+void gui_deleter_box(void *box_)
+{
+    GUIBox* box = (GUIBox*)box_;
+    destroy_allocator(box->alloc);
 }
