@@ -11,41 +11,8 @@
 #include "miscellanea_struct.h"
 
 extern int enemy_indexes;
-typedef struct Enemy Enemy;
-typedef struct Animation Animation;
-typedef struct Action Action;
 
-typedef struct GAME_DATA
-{
-    Player *player;
-    Maps *maps;
-    Allocators *allocators;
-    Misc *misc;
-    bool is_game_init;
 
-} GAME_DATA;
-
-typedef struct GAME_ANIM
-{
-    Animations *animations;
-    Texturs *texturs;
-    Allocator *anim_alloc;
-    AnimationMaps *maps;
-    Allocator *alloc_struct;
-} GAME_ANIM;
-typedef struct GAME_MAIN
-{
-    GAME_DATA* game_data;
-    GAME_ANIM* game_anim;
-    Allocator *alloc;
-} GAME_MAIN;
-
-typedef struct MAIN
-{
-    GUI_MAIN* gui_main;
-    GAME_MAIN* game_main;
-    
-}MAIN;
 Player *create_player(Allocator *alloc, int start_posX, int start_posY);
 
 ActionsMap *create_action_map(Allocator *alloc, int tilesX, int tilesY);

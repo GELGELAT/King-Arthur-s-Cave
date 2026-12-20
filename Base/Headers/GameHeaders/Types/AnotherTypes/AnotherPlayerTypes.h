@@ -1,0 +1,29 @@
+#ifndef ANOTHER_PLAYER_TYPES_H
+#define ANOTHER_PLAYER_TYPES_H
+
+typedef struct Player Player;
+typedef struct PlayerStats PlayerStats;
+typedef struct PlayerPos PlayerPos;
+typedef struct PlayerCharacteristics PlayerCharacteristics;
+typedef struct PlayerEquipmentTier PlayerEquipmentTier;
+typedef struct PlayerExp PlayerExp;
+typedef struct PlayerCoins PlayerCoins;
+typedef struct PlayerPixelsPos PlayerPixelsPos;
+typedef struct PlayerTilesPos PlayerTilesPos;
+typedef struct PlayerEquipmentOffsetPos PlayerEquipmentOffsetPos;
+typedef struct HeadOffsetPos HeadOffsetPos;
+typedef struct ArmorOffsetPos ArmorOffsetPos;
+typedef struct HelmetOffsetPos HelmetOffsetPos;
+typedef struct SwordOffsetPos SwordOffsetPos;
+typedef struct PlayerCurrentAnimations PlayerCurrentAnimations;
+typedef struct PlayerCurrentEquipmentAnimations PlayerCurrentEquipmentAnimations;
+typedef struct PlayerHeadAnimations PlayerHeadAnimations;
+typedef struct PlayerActionAnimations PlayerActionAnimations;
+typedef struct PlayerEquipmentAnimations PlayerEquipmentAnimations;
+typedef struct PlayerAnimations PlayerAnimations;
+typedef struct PlayerEquipmentsAnimations PlayerEquipmentsAnimations;
+typedef struct ArmorsEquipmentsAnimations ArmorsEquipmentsAnimations;
+typedef struct SwordsEquipmentsAnimations SwordsEquipmentsAnimations;
+typedef struct HelmetsEquipmentsAnimations HelmetsEquipmentsAnimations;
+
+#endif

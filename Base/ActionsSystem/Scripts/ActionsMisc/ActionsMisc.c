@@ -38,7 +38,7 @@ void player_animation_direction(int directing_x,int directing_y,Player* player)
             sword_list[i]->cur_frameRec.width = -17;
             helmet_list[i]->cur_frameRec.width = -17;
         }
-        current_direction = LEFT;
+        current_direction = DIRECTION_LEFT;
        // player->player_anim = width;
        // player->player_anim = width;
     }
