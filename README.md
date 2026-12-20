@@ -1,6 +1,9 @@
 # King-Arthur-s-Cave
 Turn-based dungeon crawl roguelike. (Project for the 3rd semester at NSU)
 ------------------------------------
+<img width="447" height="416" alt="изображение" src="https://github.com/user-attachments/assets/8b0de04f-3b5f-430d-9a8b-601af9a8d6e1" />
+
+------------------------------------
 
 <img width="880" height="628" alt="изображение" src="https://github.com/user-attachments/assets/3dbc7e7e-9a5e-4a46-94b0-3d41ae3ae0be" />
 ------------------------------------
