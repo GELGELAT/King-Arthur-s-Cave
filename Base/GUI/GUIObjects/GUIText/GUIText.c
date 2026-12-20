@@ -28,3 +28,19 @@ void gui_draw_text(void *text_)
     int center_y = (int)(start_y + (end_y- start_y- text->font_size) / 2);
     DrawText(text->text, center_x, center_y, text->font_size, text->color);
 }
+char* gui_misc_get_txt(char* txt_)
+{
+    size_t len =0;
+    while (txt_[len]!='\0')
+    {
+        len++;
+    }
+    
+    char* txt = malloc(sizeof(char)*len+1);
+    for (size_t i = 0; i < len; i++)
+    {
+        txt[i]=txt_[i];
+    }
+    txt[len]='\0';
+    return txt;
+}

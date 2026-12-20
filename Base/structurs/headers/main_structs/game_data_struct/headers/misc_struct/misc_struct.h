@@ -20,7 +20,7 @@ typedef struct SpeedAnim
 typedef struct Misc
 {
     Camera2D camera;
-    MonitorSize monitor_size;
+    MonitorSize* monitor_size;
     Path *path;
     SpeedAnim *speed_anim;
 } Misc;

@@ -70,10 +70,12 @@ typedef enum GUI_OBJ_TYPE
 }GUI_OBJ_TYPE;
 typedef enum GUI_MENU_TYPE
 {
-    START,
-    GAME,
-    DIED,
-    PAUSE
+    MODE_GEN,
+    MODE_START,
+    MODE_GAME,
+    MODE_DIED,
+    MODE_PAUSE,
+    MODE_EXIT
 }GUI_MENU_TYPE;
 typedef enum RENDERING_LEVEL_IN_GUI
 {

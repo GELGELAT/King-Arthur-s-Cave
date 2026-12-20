@@ -17,7 +17,10 @@
 
 
 
-void GAME_INIT(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim, GUI_MAIN *gui_main);
+
+void WINDOW_INIT(GAME_DATA *game_data, GUI_MAIN *gui_main);
+
+void GAME_INIT(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim);
 
 void game_data_init(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim);
 

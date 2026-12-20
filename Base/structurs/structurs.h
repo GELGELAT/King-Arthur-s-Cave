@@ -21,6 +21,7 @@ typedef struct GAME_DATA
     Maps *maps;
     Allocators *allocators;
     Misc *misc;
+    bool is_game_init;
 
 } GAME_DATA;
 
@@ -30,8 +31,15 @@ typedef struct GAME_ANIM
     Texturs *texturs;
     Allocator *anim_alloc;
     AnimationMaps *maps;
-
+    Allocator *alloc_struct;
 } GAME_ANIM;
+typedef struct GAME_MAIN
+{
+    GAME_DATA* game_data;
+    GAME_ANIM* game_anim;
+    Allocator *alloc;
+} GAME_MAIN;
+
 
 Player *create_player(Allocator *alloc, int start_posX, int start_posY);
 
@@ -61,5 +69,7 @@ EnemyMap *create_enemy_map(Allocator *alloc, int enemy_indexes, int tilesX, int 
 void raw_initialization_cells(Allocator *alloc, CellsMap *cells_map);
 
 Path *create_path_structur(Allocator *alloc, int tilesX, int tilesY);
+
+GAME_MAIN *create_game_main();
 
 #endif
