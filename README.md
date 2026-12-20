@@ -34,6 +34,10 @@ Turn-based dungeon crawl roguelike. (Project for the 3rd semester at NSU)
 <img width="800" height="599" alt="изображение" src="https://github.com/user-attachments/assets/52c1d055-ee28-4353-a3ee-eed25c56b9bb" />
 ------------------------------------
 fixed all memory leaks
-dynamic memory based on a doubly linked list within an action system
+dynamic memory based on a doubly linked list
 fixed a movement bug
+------------------------------------
+made a small GUI library
+------------------------------------
+<img width="786" height="585" alt="изображение" src="https://github.com/user-attachments/assets/c2dc7093-0b51-4a88-bf76-e89521436422" />
 
