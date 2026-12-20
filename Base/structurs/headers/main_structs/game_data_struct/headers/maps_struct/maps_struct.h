@@ -82,6 +82,7 @@ typedef struct CellsMap
     int tilesX;
     int tilesY;
     int tileSize;
+    Allocator* alloc;
 }CellsMap;
 typedef struct Maps
 {

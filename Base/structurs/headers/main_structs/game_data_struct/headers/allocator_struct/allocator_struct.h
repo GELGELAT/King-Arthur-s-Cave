@@ -6,6 +6,6 @@ typedef struct Allocators
 {
     Allocator *alloc_data;
     Allocator *alloc_misc;
-
+    Allocator* alloc_struct;
 } Allocators;
 #endif

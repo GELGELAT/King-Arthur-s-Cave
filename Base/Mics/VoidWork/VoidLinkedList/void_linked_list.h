@@ -33,7 +33,9 @@ void *llist_find(LlistManager *list_manager, bool (*match_fn)(void *data, void *
 void llist_find_and_delete(LlistManager *list_manager, bool (*match_fn)(void *data, void *ctx), void (*delete_fn)(void *ctx), void *ctx);
 //проверяет каждый эл из списка если условие выполнино активирует иначе удалает
 void llist_check_and_delete_or_activate(LlistManager *list_manager, bool (*match_fn)(void *ctx), void (*delete_fn)(void *ctx), void (*activate_fn)(void *ctx, void *ctx1, void *ctx2), void *ctx1, void *ctx2);
-//проходит по каждому и выполняет
+void llist_check_and_activate(LlistManager *list_manager, bool (*match_fn)(void *data, void *ctx1), void (*activate_fn)(void *data, void *ctx1, void *ctx2), void *ctx1, void *ctx2);
+
+// проходит по каждому и выполняет
 void llist_activate(LlistManager * list_manager, void(* activate_fn)(void *ctx, void *ctx1, void *ctx2), void * ctx1, void * ctx2);
 
 

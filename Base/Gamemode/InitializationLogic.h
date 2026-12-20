@@ -1,6 +1,8 @@
 #ifndef INITIALIZATION_H
 #define INITIALIZATION_H
 #include "structurs.h"
+#include "gui_struct.h"
+
 #include "Allocator.h"
 #include "Generators.h"     
 #include "MiscScripts.h"     
@@ -13,10 +15,16 @@
 
 
 
+
+
+
+void WINDOW_INIT(GAME_DATA *game_data, GUI_MAIN *gui_main);
+
 void GAME_INIT(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim);
 
-void window_init(GAME_DATA *game_data);
+void game_data_init(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim);
 
+void window_init(GAME_DATA *game_data, GUI_MAIN *gui_main);
 
 void structurs_init(GAME_DATA *game_data, GAME_ANIM *game_anim, int tilesX, int tilesY, int tileSize);
 

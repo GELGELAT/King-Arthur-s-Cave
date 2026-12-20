@@ -140,27 +140,29 @@ Action* create_action(int flow,int object_type,int object_index,int* movement_ty
 GAME_DATA* create_game_data()
 {
     Allocator* alloc = create_alloc(1024*1024);
-    
+    Allocator* alloc_struct = create_alloc(1024);
     Allocator* alloc_path = create_alloc(1024*1024);
    
-    GAME_DATA* game_data = alloc_alloc(alloc,sizeof(GAME_DATA));
-    Maps* maps = alloc_alloc(alloc,sizeof(Maps));
-    Allocators* allocs = alloc_alloc(alloc,sizeof(Allocators));
-    Misc* misc = alloc_alloc(alloc,sizeof(Misc));
+    GAME_DATA* game_data = alloc_alloc(alloc_struct,sizeof(GAME_DATA));
+    Maps* maps = alloc_alloc(alloc_struct,sizeof(Maps));
+    Allocators* allocs = alloc_alloc(alloc_struct,sizeof(Allocators));
+    Misc* misc = alloc_alloc(alloc_struct,sizeof(Misc));
     
     game_data->maps = maps;
     game_data->allocators = allocs;
     game_data->misc = misc;
+    game_data->misc->monitor_size = alloc_alloc(alloc_struct,sizeof(MonitorSize));
     game_data->allocators->alloc_data = alloc; 
     game_data->allocators->alloc_misc = alloc_path; 
-    
+    game_data->allocators->alloc_struct=alloc_struct;
+    game_data->is_game_init=false;
     return game_data;
 }
 //////////////////////
 
 AnimationMainMap* create_animation_main_map(GAME_ANIM* game_anim)
 {
-    AnimationMainMap* animation_main_map = alloc_alloc(game_anim->anim_alloc,sizeof(AnimationMainMap));
+    AnimationMainMap* animation_main_map = alloc_alloc(game_anim->alloc_struct,sizeof(AnimationMainMap));
     animation_main_map->anim_main_map = llist_manager_create();
     return animation_main_map;
 
@@ -169,13 +171,14 @@ AnimationMainMap* create_animation_main_map(GAME_ANIM* game_anim)
 ///////////////
 GAME_ANIM* create_game_anim()
 {
-    Allocator* alloc = create_alloc(1024*1024);
-    GAME_ANIM* game_anim = alloc_alloc(alloc,sizeof(GAME_ANIM));
-    Animations* animations = alloc_alloc(alloc,sizeof(Animations));
-    Texturs* texturs = alloc_alloc(alloc,sizeof(Texturs));
-    AnimationMaps* maps = alloc_alloc(alloc,sizeof(AnimationMaps));
-    
+    Allocator* alloc = create_alloc(1024*64);
+    Allocator* alloc_struct = create_alloc(64*64);
+    GAME_ANIM* game_anim = alloc_alloc(alloc_struct,sizeof(GAME_ANIM));
+    Animations* animations = alloc_alloc(alloc_struct,sizeof(Animations));
+    Texturs* texturs = alloc_alloc(alloc_struct,sizeof(Texturs));
+    AnimationMaps* maps = alloc_alloc(alloc_struct,sizeof(AnimationMaps));
     game_anim->anim_alloc =alloc;
+    game_anim->alloc_struct =alloc_struct;
     game_anim->animations = animations;
     game_anim->texturs = texturs;
     game_anim->maps = maps;
@@ -203,17 +206,8 @@ ItemsMap* create_items_map(Allocator* alloc,int tilesX, int tilesY)
 Cell* create_cell(Allocator* alloc)
 {
     Cell* cell = alloc_alloc(alloc, sizeof(Cell));
-    if (cell == NULL)
-    {
-        printf("error no memory for mainmap3");
-        return NULL;
-    }
+
     cell->objects = (char**)alloc_alloc(alloc, sizeof(char*)*4);
-    if (cell->objects == NULL)
-    {
-        printf("error no memory for mainmap3");
-        return NULL;
-    }
     return cell;
 }
 
@@ -232,42 +226,24 @@ FogMap* create_fog_map(Allocator* alloc,int tilesX, int tilesY)
     return map;
 }
 
-CellsMap* create_cells_map(Allocator* alloc,int tilesX, int tilesY, int tileSize)
+CellsMap* create_cells_map(Allocator* alloc_,int tilesX, int tilesY, int tileSize)
 {
+    Allocator* alloc = create_alloc(tilesX*tilesY*sizeof(Cell)*20+sizeof(CellsMap));
     CellsMap* object = alloc_alloc(alloc,sizeof(CellsMap));
-    if (object == NULL)
-    {
-        printf("error no memory for mainmap1");
-        return NULL;
-    }
+    object->alloc=alloc;
     object->tilesX = tilesX;
     object->tilesY = tilesY;
     object->tileSize = tileSize;
-    object->cells = (Cell***)(alloc_alloc(alloc,tilesX*sizeof(Cell**)));
-    if (object->cells == NULL)
-    {
-        printf("error no memory for mainmap2");
-        return NULL;
-    }
+    object->cells = (alloc_alloc(alloc,tilesX*sizeof(Cell**)));
     for (int x = 0;x<tilesX;x++)
     {
-        object->cells[x] = (Cell**)(alloc_alloc(alloc,tilesY*sizeof(Cell*)));
+        object->cells[x] = alloc_alloc(alloc,tilesY*sizeof(Cell*));
         
-        if (object->cells[x] == NULL)
-        {
-            printf("error no memory for mainmap3");
-            return NULL;
-        }
         for (int y = 0; y< tilesY;y++)
         {
             object->cells[x][y] = create_cell(alloc);
-            Vector2 pos = {x*tileSize,y*tileSize};
-            object->cells[x][y]->positin = pos;
-            if (object->cells[x][y] == NULL)
-            {
-                printf("error no memory for mainmap4");
-                return NULL;
-            }
+            object->cells[x][y]->positin = (Vector2){x*tileSize,y*tileSize};
+
         }
     }
     return object;
@@ -353,4 +329,12 @@ Path* create_path_structur(Allocator* alloc,int tilesX,int tilesY)
         }
     }
     return path;
+}
+
+GAME_MAIN* create_game_main()
+{
+    Allocator* alloc = create_alloc(sizeof(GAME_MAIN));
+    GAME_MAIN* main = alloc_alloc(alloc,sizeof(GAME_MAIN));
+    main->alloc=alloc;
+    return main;
 }
