@@ -11,6 +11,7 @@ EnemyMap* create_enemy_map(int enemy_indexes,int tilesX,int tilesY)
 {
     Allocator* alloc = create_alloc(sizeof(EnemyMap)+sizeof(int*)*tilesX+sizeof(int)*tilesY*tilesX);
     EnemyMap* enemy_map = alloc_alloc(alloc,sizeof(EnemyMap));
+
     enemy_map->enemy_map = llist_manager_create();
     enemy_map->move_queue = llist_manager_create();
 
@@ -23,6 +24,7 @@ EnemyMap* create_enemy_map(int enemy_indexes,int tilesX,int tilesY)
             enemy_map->index_map[x][y] = -1;
         }
     }
+    enemy_map->alloc=alloc;
     return enemy_map;
 
 }

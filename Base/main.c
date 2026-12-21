@@ -14,6 +14,7 @@
 #include "RendererLogicAPI.h"
 
 #include "GameAggregatorInitAPI.h"
+#include "ClearGameDataAPI.h"
 
 int main(void)
 {
@@ -57,6 +58,7 @@ int main(void)
                     EndMode2D();
                     GUI_DRAW(gui_main);
                 EndDrawing();
+                
                 break;
             case MENU_PAUSE:
                 GUI_UPDATE(gui_main);
@@ -67,6 +69,10 @@ int main(void)
                     EndMode2D();
                     GUI_DRAW(gui_main);
                 EndDrawing();
+                if(gui_main->gui_data->current_menu==MENU_START)
+                {
+                    clear_all_data_anim(main);
+                }
                 break;
             case MENU_EXIT:
                 return 0;

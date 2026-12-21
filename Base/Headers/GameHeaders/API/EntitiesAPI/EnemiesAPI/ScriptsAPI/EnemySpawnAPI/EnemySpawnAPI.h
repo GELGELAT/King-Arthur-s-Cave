@@ -17,6 +17,8 @@ void enemy_map_put_away_from_move_queue(void *enemy);
 
 bool enemy_map_match_id(void *enemy_, void *index_);
 
+void enemy_deleter(void *enemy_);
+
 void delete_from_enemy_map(GAME_DATA *game_data, int id, ENEMY_QUEUE_ pool_id);
 
 

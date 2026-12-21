@@ -10,6 +10,7 @@ Player* create_player(int start_posX,int start_posY)
 sizeof(PlayerHeadAnimations)+sizeof(PlayerEquipmentOffsetPos)+sizeof(HeadOffsetPos )+sizeof(ArmorOffsetPos  )+sizeof(HelmetOffsetPos  )+sizeof(SwordOffsetPos  )+
 sizeof(Animation*)+sizeof(Animation*)+sizeof(Animation*));
     Player* player = alloc_alloc(alloc,sizeof(Player));
+    player->alloc=alloc;
     PlayerExp* player_exp = alloc_alloc(alloc,sizeof(PlayerExp));
     player_exp->experience_points = 0;
     player_exp->level = 0;
