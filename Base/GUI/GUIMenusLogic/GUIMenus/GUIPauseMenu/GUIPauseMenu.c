@@ -1,5 +1,12 @@
-#include "GUIPauseMenu.h"
-#include "structurs.h"
+#include "GUIPauseMenuAPI.h"
+#include "GUIMainStruct.h"
+#include "GameMainStruct.h"
+#include "GUIButtonAPI.h"
+#include "GUITextAPI.h"
+#include "GUIBoxAPI.h"
+#include <stddef.h>
+#include "GUIVObjectAPI.h"
+#include "GUIMenusLogicAPI.h"
 
 void gui_menu_create_pause(MAIN* main)
 {

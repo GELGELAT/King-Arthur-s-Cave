@@ -1,4 +1,10 @@
-#include "MiscScripts.h"
+#include "MiscScriptsAPI.h"
+#include "MiscScriptsVars.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "GameMiscStruct.h"
+#include <stdlib.h>
+#include <stdio.h>
 
 Vector2 parents_visen_map[9][9][2] = {
     // x = 0 (бывший y = 0)

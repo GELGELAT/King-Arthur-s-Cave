@@ -1,4 +1,10 @@
-#include "UpdaterLogic.h"
+#include "UpdaterLogicAPI.h"
+#include "UpdaterStepAPI.h"
+#include "UpdaterCameraAPI.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "PlayerHeadAPI.h"
+#include "PlayerEquipmentAPI.h"
+#include "AnimationsUpdaterAPI.h"
 
 void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim)
 {

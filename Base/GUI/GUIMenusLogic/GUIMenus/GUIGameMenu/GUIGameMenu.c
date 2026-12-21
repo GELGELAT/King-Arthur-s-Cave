@@ -1,5 +1,10 @@
-#include "GUIGameMenu.h"
-#include "structurs.h"
+#include "GUIGameMenuAPI.h"
+#include "GUIMainStruct.h"
+#include "GameMainStruct.h"
+#include "GUIButtonAPI.h"
+#include "GUITextAPI.h"
+#include "GUIVObjectAPI.h"
+#include "GUIMenusLogicAPI.h"
 
 void gui_menu_create_game(MAIN* main)
 {

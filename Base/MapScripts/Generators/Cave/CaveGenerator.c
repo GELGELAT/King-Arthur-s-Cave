@@ -1,4 +1,9 @@
-#include "CaveGenerator.h"
+#include "CaveGeneratorAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "AllocatorAPI.h"
+#include "MiscScriptsAPI.h"
+#include <stdio.h>
 adjacent_walls_map* create_adjacent_walls_map(Allocator* alloc,int tilesX,int tilesY)
 {
     adjacent_walls_map* adjacent_walls_map = alloc_alloc(alloc,sizeof(adjacent_walls_map));

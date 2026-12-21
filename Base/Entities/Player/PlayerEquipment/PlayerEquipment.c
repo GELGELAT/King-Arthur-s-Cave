@@ -1,4 +1,15 @@
-#include "PlayerEquipment.h"
+#include "PlayerEquipmentAPI.h"
+#include "PlayerVars.h"
+#include <stdlib.h>
+#include "GameMainStruct.h"
+#include "AnimationStruct.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "PlayerStruct.h"
+#include "ItemLogicVars.h"
+#include "GameVars.h"
+#include "PlayerAnimationsAPI.h"
+
 int equipment_list[10] = {0};
 Vector2* equipment_pos_list[10] = {0};
 //ANIM ARRS
@@ -33,73 +44,73 @@ void init_equipment_animations(GAME_DATA* game_data,GAME_ANIM* game_anim)
     //OFFSET
     int center_x = 24;
     int armor_center_y = 18;
-    player_equipment_offsets[BREATH][ARMOR_CHEST][0] = (Vector2){center_x-1,armor_center_y};
-    player_equipment_offsets[BREATH][ARMOR_CHEST][1] = (Vector2){center_x+1,armor_center_y};
-    player_equipment_offsets[MOVING][ARMOR_CHEST][0] = (Vector2){center_x+5,armor_center_y};
-    player_equipment_offsets[MOVING][ARMOR_CHEST][1] = (Vector2){center_x-5,armor_center_y};
-    player_equipment_offsets[ATTACK][ARMOR_CHEST][0] = (Vector2){center_x+6,armor_center_y};
-    player_equipment_offsets[ATTACK][ARMOR_CHEST][1] = (Vector2){center_x-6,armor_center_y};
-    player_equipment_offsets[MINE][ARMOR_CHEST][0] = (Vector2){center_x+6,armor_center_y};
-    player_equipment_offsets[MINE][ARMOR_CHEST][1] = (Vector2){center_x-6,armor_center_y};
+    player_equipment_offsets[BREATH][ARMOR_CHEST_ASSET][0] = (Vector2){center_x-1,armor_center_y};
+    player_equipment_offsets[BREATH][ARMOR_CHEST_ASSET][1] = (Vector2){center_x+1,armor_center_y};
+    player_equipment_offsets[MOVING][ARMOR_CHEST_ASSET][0] = (Vector2){center_x+5,armor_center_y};
+    player_equipment_offsets[MOVING][ARMOR_CHEST_ASSET][1] = (Vector2){center_x-5,armor_center_y};
+    player_equipment_offsets[ATTACK][ARMOR_CHEST_ASSET][0] = (Vector2){center_x+6,armor_center_y};
+    player_equipment_offsets[ATTACK][ARMOR_CHEST_ASSET][1] = (Vector2){center_x-6,armor_center_y};
+    player_equipment_offsets[MINE][ARMOR_CHEST_ASSET][0] = (Vector2){center_x+6,armor_center_y};
+    player_equipment_offsets[MINE][ARMOR_CHEST_ASSET][1] = (Vector2){center_x-6,armor_center_y};
     int weapon_center_left_y = 37;
     int weapon_center_right_y = 3;
-    player_equipment_offsets[BREATH][WEAPON][LEFT] = (Vector2){center_x-8,weapon_center_left_y};
-    player_equipment_offsets[BREATH][WEAPON][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
-    player_equipment_offsets[MOVING][WEAPON][LEFT] = (Vector2){center_x-6,weapon_center_left_y};
-    player_equipment_offsets[MOVING][WEAPON][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
-    player_equipment_offsets[ATTACK][WEAPON][LEFT] = (Vector2){center_x+6,weapon_center_left_y};
-    player_equipment_offsets[ATTACK][WEAPON][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
-    player_equipment_offsets[MINE][WEAPON][LEFT] = (Vector2){center_x+6,weapon_center_left_y};
-    player_equipment_offsets[MINE][WEAPON][RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[BREATH][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x-8,weapon_center_left_y};
+    player_equipment_offsets[BREATH][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[MOVING][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x-6,weapon_center_left_y};
+    player_equipment_offsets[MOVING][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[ATTACK][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x+6,weapon_center_left_y};
+    player_equipment_offsets[ATTACK][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
+    player_equipment_offsets[MINE][WEAPON_ASSET][DIRECTION_LEFT] = (Vector2){center_x+6,weapon_center_left_y};
+    player_equipment_offsets[MINE][WEAPON_ASSET][DIRECTION_RIGHT] = (Vector2){center_x-6,weapon_center_right_y};
     int helmet_center_y = 36;
-    player_equipment_offsets[BREATH][HELMET][0] = (Vector2){center_x,helmet_center_y};
-    player_equipment_offsets[BREATH][HELMET][1] = (Vector2){center_x,helmet_center_y};
-    player_equipment_offsets[MOVING][HELMET][0] = (Vector2){center_x+6,helmet_center_y};
-    player_equipment_offsets[MOVING][HELMET][1] = (Vector2){center_x-6,helmet_center_y};
-    player_equipment_offsets[ATTACK][HELMET][0] = (Vector2){center_x+6,helmet_center_y};
-    player_equipment_offsets[ATTACK][HELMET][1] = (Vector2){center_x-6,helmet_center_y};
-    player_equipment_offsets[MINE][HELMET][0] = (Vector2){center_x+6,helmet_center_y};
-    player_equipment_offsets[MINE][HELMET][1] = (Vector2){center_x-6,helmet_center_y};
+    player_equipment_offsets[BREATH][HELMET_ASSET][0] = (Vector2){center_x,helmet_center_y};
+    player_equipment_offsets[BREATH][HELMET_ASSET][1] = (Vector2){center_x,helmet_center_y};
+    player_equipment_offsets[MOVING][HELMET_ASSET][0] = (Vector2){center_x+6,helmet_center_y};
+    player_equipment_offsets[MOVING][HELMET_ASSET][1] = (Vector2){center_x-6,helmet_center_y};
+    player_equipment_offsets[ATTACK][HELMET_ASSET][0] = (Vector2){center_x+6,helmet_center_y};
+    player_equipment_offsets[ATTACK][HELMET_ASSET][1] = (Vector2){center_x-6,helmet_center_y};
+    player_equipment_offsets[MINE][HELMET_ASSET][0] = (Vector2){center_x+6,helmet_center_y};
+    player_equipment_offsets[MINE][HELMET_ASSET][1] = (Vector2){center_x-6,helmet_center_y};
 
     //ALIGNMENT
-    player_equipment_alignment[BREATH][ARMOR_CHEST][0] = (Vector2){0,1};
-    player_equipment_alignment[BREATH][ARMOR_CHEST][1] = (Vector2){0,0};
-    player_equipment_alignment[BREATH][ARMOR_CHEST][2] = (Vector2){0,-1};
-    player_equipment_alignment[BREATH][ARMOR_CHEST][3] = (Vector2){0,0};
+    player_equipment_alignment[BREATH][ARMOR_CHEST_ASSET][0] = (Vector2){0,1};
+    player_equipment_alignment[BREATH][ARMOR_CHEST_ASSET][1] = (Vector2){0,0};
+    player_equipment_alignment[BREATH][ARMOR_CHEST_ASSET][2] = (Vector2){0,-1};
+    player_equipment_alignment[BREATH][ARMOR_CHEST_ASSET][3] = (Vector2){0,0};
 
-    player_equipment_alignment[MOVING][ARMOR_CHEST][0] = (Vector2){0,1};
-    player_equipment_alignment[MOVING][ARMOR_CHEST][1] = (Vector2){0,0};
-    player_equipment_alignment[MOVING][ARMOR_CHEST][2] = (Vector2){0,-1};
-    player_equipment_alignment[MOVING][ARMOR_CHEST][3] = (Vector2){0,0};
+    player_equipment_alignment[MOVING][ARMOR_CHEST_ASSET][0] = (Vector2){0,1};
+    player_equipment_alignment[MOVING][ARMOR_CHEST_ASSET][1] = (Vector2){0,0};
+    player_equipment_alignment[MOVING][ARMOR_CHEST_ASSET][2] = (Vector2){0,-1};
+    player_equipment_alignment[MOVING][ARMOR_CHEST_ASSET][3] = (Vector2){0,0};
 
 
-    player_equipment_alignment[BREATH][WEAPON][0] = (Vector2){0,-1};
-    player_equipment_alignment[BREATH][WEAPON][1] = (Vector2){0,0};
-    player_equipment_alignment[BREATH][WEAPON][2] = (Vector2){0,1};
-    player_equipment_alignment[BREATH][WEAPON][3] = (Vector2){0,0};
+    player_equipment_alignment[BREATH][WEAPON_ASSET][0] = (Vector2){0,-1};
+    player_equipment_alignment[BREATH][WEAPON_ASSET][1] = (Vector2){0,0};
+    player_equipment_alignment[BREATH][WEAPON_ASSET][2] = (Vector2){0,1};
+    player_equipment_alignment[BREATH][WEAPON_ASSET][3] = (Vector2){0,0};
 
-    player_equipment_alignment[MOVING][WEAPON][0] = (Vector2){0,-1};
-    player_equipment_alignment[MOVING][WEAPON][1] = (Vector2){0,0};
-    player_equipment_alignment[MOVING][WEAPON][2] = (Vector2){0,1};
-    player_equipment_alignment[MOVING][WEAPON][3] = (Vector2){0,0};
+    player_equipment_alignment[MOVING][WEAPON_ASSET][0] = (Vector2){0,-1};
+    player_equipment_alignment[MOVING][WEAPON_ASSET][1] = (Vector2){0,0};
+    player_equipment_alignment[MOVING][WEAPON_ASSET][2] = (Vector2){0,1};
+    player_equipment_alignment[MOVING][WEAPON_ASSET][3] = (Vector2){0,0};
 
-    player_equipment_alignment[BREATH][HELMET][0] = (Vector2){0,0};
-    player_equipment_alignment[BREATH][HELMET][1] = (Vector2){0,-1};
-    player_equipment_alignment[BREATH][HELMET][2] = (Vector2){0,0};
-    player_equipment_alignment[BREATH][HELMET][3] = (Vector2){0,1};
+    player_equipment_alignment[BREATH][HELMET_ASSET][0] = (Vector2){0,0};
+    player_equipment_alignment[BREATH][HELMET_ASSET][1] = (Vector2){0,-1};
+    player_equipment_alignment[BREATH][HELMET_ASSET][2] = (Vector2){0,0};
+    player_equipment_alignment[BREATH][HELMET_ASSET][3] = (Vector2){0,1};
 
-    player_equipment_alignment[MOVING][HELMET][0] = (Vector2){0,0};
-    player_equipment_alignment[MOVING][HELMET][1] = (Vector2){0,-1};
-    player_equipment_alignment[MOVING][HELMET][2] = (Vector2){0,0};
-    player_equipment_alignment[MOVING][HELMET][3] = (Vector2){0,1};
+    player_equipment_alignment[MOVING][HELMET_ASSET][0] = (Vector2){0,0};
+    player_equipment_alignment[MOVING][HELMET_ASSET][1] = (Vector2){0,-1};
+    player_equipment_alignment[MOVING][HELMET_ASSET][2] = (Vector2){0,0};
+    player_equipment_alignment[MOVING][HELMET_ASSET][3] = (Vector2){0,1};
 
-    equipment_list[0] = ARMOR_CHEST;
-    equipment_list[1] =WEAPON;
-    equipment_list[2] =HELMET;
+    equipment_list[0] = ARMOR_CHEST_ASSET;
+    equipment_list[1] =WEAPON_ASSET;
+    equipment_list[2] =HELMET_ASSET;
 
-    equipment_pos_list[ARMOR_CHEST]= &game_data->player->player_pos->equipment_pos->armor_pos->current_pos;
-    equipment_pos_list[WEAPON]= &game_data->player->player_pos->equipment_pos->sword_pos->current_pos;
-    equipment_pos_list[HELMET]= &game_data->player->player_pos->equipment_pos->helmet_pos->current_pos;
+    equipment_pos_list[ARMOR_CHEST_ASSET]= &game_data->player->player_pos->equipment_pos->armor_pos->current_pos;
+    equipment_pos_list[WEAPON_ASSET]= &game_data->player->player_pos->equipment_pos->sword_pos->current_pos;
+    equipment_pos_list[HELMET_ASSET]= &game_data->player->player_pos->equipment_pos->helmet_pos->current_pos;
     sword_rotate[0] = 45;
     sword_rotate[1] = -45;
 }
@@ -107,21 +118,21 @@ void init_equipment_animations(GAME_DATA* game_data,GAME_ANIM* game_anim)
 void apply_equipment(GAME_DATA* game_data,GAME_ANIM* game_anim,Player* player,int item_type,int index)
 {
     
-    if (item_type == ARMOR_CHEST)
+    if (item_type == ARMOR_CHEST_ASSET)
     {
         player->player_stats->player_characteristics->defense = armor_stats[index]; 
         player->current_animations->current_equipment_anim->current_armor_anim[0] = armor_list[index];
         
         
     }
-    else if (item_type == WEAPON)
+    else if (item_type == WEAPON_ASSET)
     {
         player->player_stats->player_characteristics->min_physical_damage = weapon_stats[index];
         player->player_stats->player_characteristics->max_physical_damage = weapon_stats[index];
         player->current_animations->current_equipment_anim->current_sword_anim[0] = sword_list[index];
         currant_sword_anim= sword_list[index];
     }
-    else if (item_type == HELMET)
+    else if (item_type == HELMET_ASSET)
     {
         player->player_stats->player_characteristics->defense = HELMET_stats[index];
         player->current_animations->current_equipment_anim->current_helmet_anim[0] = helmet_list[index];

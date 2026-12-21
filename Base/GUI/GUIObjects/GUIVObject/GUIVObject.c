@@ -1,4 +1,13 @@
-#include "GUIVObject.h"
+#include "GUIVObjectAPI.h"
+#include "AllocatorStruct.h"
+#include "AllocatorAPI.h"
+#include "GUIMainObjType.h"
+#include "GUIMainObjStruct.h"
+#include "GUIMainStruct.h"
+#include "LlistAPI.h"
+#include "GUITextAPI.h"
+#include "GUIButtonAPI.h"
+#include "GUIBoxAPI.h"
 
 gui_main_obj* gui_vobj_create_gui_obj(void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_TYPE menu_type,RENDERING_LEVEL_IN_GUI render_level)
 {
@@ -60,6 +69,8 @@ void gui_vobj_full_deleter_struct(void* GUI_main_obj_)
 }
 void gui_vobj_deleter_object(void* GUI_main_obj_)
 {
+        printf("aaaaaaaaaaaa");
+
     gui_main_obj* obj = (gui_main_obj*)GUI_main_obj_;
     destroy_allocator(obj->alloc);
 }

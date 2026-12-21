@@ -1,4 +1,24 @@
-#include "ActionRandom.h"
+#include "ActionRandomAPI.h"
+#include "ActionStruct.h"
+#include "ActionsEnumsTypes.h"
+#include <stddef.h>
+#include "AssetsLogicEnumsTypes.h"
+#include "GameMainStruct.h"
+#include "EnemyStruct.h"
+#include "PlayerStruct.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "EnemyMiscAPI.h"
+#include "ActionsMiscAPI.h"
+#include "AnimationsLogicAPI.h"
+#include "PlayerMoveAPI.h"
+#include "EnemyMoveAPI.h"
+#include "MiscScriptsAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsVars.h"
+#include "GameMapsStruct.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "TextursLogicAPI.h"
 
 void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Action* action)
 {
@@ -23,7 +43,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             {
                 append_action_to_actions_map(game_data,beginning_action);
             }
-            if (object_type == ENEMY)
+            if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
                 Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
@@ -43,7 +63,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 enemy_animation_direction(-directing_x,-directing_y,enemy);
                 
             }
-            else if (object_type == PLAYER)
+            else if (object_type == PLAYER_ASSET)
             {
                 if (action_type[0] == MOVING)
                 {
@@ -94,14 +114,14 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 Action* ending_action = action->queue->ending_action;
                 if (ending_action !=NULL)
                 {
-                    if (object_type == PLAYER)
+                    if (object_type == PLAYER_ASSET)
                     {
                         if (action_type[0] == ATTACK)
                         {
                             player_attaks(game_data,game_anim,action->pos->new_tile.x,action->pos->new_tile.y);
                         }
                     }
-                    else if (object_type == ENEMY)
+                    else if (object_type == ENEMY_ASSET)
                     {
                         int enemy_index = action->object->object_index;
                         Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
@@ -121,7 +141,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
 
                 if (!next_action_flag)
                 {
-                    if (object_type == ENEMY)
+                    if (object_type == ENEMY_ASSET)
                     {
                         if (action_type[0] == DIE)
                         {
@@ -144,7 +164,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         
                         
                     }
-                    else if (object_type == PLAYER)
+                    else if (object_type == PLAYER_ASSET)
                     {
                         game_data->player->current_animations->current_anim[0] = &game_data->player->player_anim->player_action_animation->player_breathe_animation;
                     }
@@ -178,7 +198,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             {
                 append_action_to_actions_map(game_data,beginning_action);
             }
-            if (object_type == ENEMY)
+            if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
                 Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
@@ -203,7 +223,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 enemy_animation_direction(-directing_x,-directing_y,enemy);
                 
             }
-            else if (object_type == PLAYER)
+            else if (object_type == PLAYER_ASSET)
             {
                 if (action_type[0] == MOVING)
                 {
@@ -265,7 +285,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             if ((int)action->misc->current_fill % 8 ==0)
             {
             
-                if (object_type == ENEMY)
+                if (object_type == ENEMY_ASSET)
                 {
                     if (action_type[0] == ATTACK)
                     {
@@ -286,14 +306,14 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 Action* ending_action = action->queue->ending_action;
                 if (ending_action !=NULL)
                 {
-                    if (object_type == PLAYER)
+                    if (object_type == PLAYER_ASSET)
                     {
                         if (action_type[0] == ATTACK)
                         {
                             
                         }
                     }
-                    else if (object_type == ENEMY)
+                    else if (object_type == ENEMY_ASSET)
                     {
                         if (action_type[0] == ATTACK)
                         {
@@ -311,7 +331,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
 
                 if (!next_action_flag)
                 {
-                    if (object_type == ENEMY)
+                    if (object_type == ENEMY_ASSET)
                     {
                         if (action_type[0] == DIE)
                         {
@@ -335,7 +355,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         
                         
                     }
-                    else if (object_type == PLAYER)
+                    else if (object_type == PLAYER_ASSET)
                     {
                         game_data->player->current_animations->current_anim[0] = &game_data->player->player_anim->player_action_animation->player_breathe_animation;
                     }
@@ -369,7 +389,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             {
                 append_action_to_actions_map(game_data,beginning_action);
             }
-            if (object_type == ENEMY)
+            if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
                 Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
@@ -394,7 +414,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 enemy_animation_direction(-directing_x,-directing_y,enemy);
                 
             }
-            else if (object_type == PLAYER)
+            else if (object_type == PLAYER_ASSET)
             {
                 if (action_type[0] == MOVING)
                 {
@@ -456,7 +476,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             if ((int)action->misc->current_fill % 8 ==0)
             {
             
-                if (object_type == ENEMY)
+                if (object_type == ENEMY_ASSET)
                 {
                     if (action_type[0] == ATTACK)
                     {
@@ -477,14 +497,14 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 Action* ending_action = action->queue->ending_action;
                 if (ending_action !=NULL)
                 {
-                    if (object_type == PLAYER)
+                    if (object_type == PLAYER_ASSET)
                     {
                         if (action_type[0] == ATTACK)
                         {
                             
                         }
                     }
-                    else if (object_type == ENEMY)
+                    else if (object_type == ENEMY_ASSET)
                     {
                         if (action_type[0] == ATTACK)
                         {
@@ -502,7 +522,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
 
                 if (!next_action_flag)
                 {
-                    if (object_type == ENEMY)
+                    if (object_type == ENEMY_ASSET)
                     {
                         if (action_type[0] == DIE)
                         {
@@ -531,7 +551,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         
                         
                     }
-                    else if (object_type == PLAYER)
+                    else if (object_type == PLAYER_ASSET)
                     {
                         game_data->player->current_animations->current_anim[0] = &game_data->player->player_anim->player_action_animation->player_breathe_animation;
                     }

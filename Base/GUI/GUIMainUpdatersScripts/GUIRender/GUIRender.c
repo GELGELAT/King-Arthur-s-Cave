@@ -1,5 +1,8 @@
-#include "GUIRender.h"
-#include "GUIVObjectsLogic.h"
+#include "GUIRenderAPI.h"
+#include "GUIMainStruct.h"
+#include <stdlib.h>
+#include "LlistAPI.h"
+#include "GUIVObjectAPI.h"
 
 void GUI_DRAW(GUI_MAIN *gui_main)
 {

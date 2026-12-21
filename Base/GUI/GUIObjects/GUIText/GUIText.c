@@ -1,4 +1,12 @@
-#include "GUIText.h"
+#include "GUITextAPI.h"
+#include "AllocatorStruct.h"
+#include <stdlib.h>
+
+#include "AllocatorAPI.h"
+#include "GUITextStruct.h"
+#include "GUITextStruct.h"
+#include "GUITextAPI.h"
+#include "GUICellsAPI.h"
 
 GUIText* gui_obj_create_text(GUI_DATA *gui_data,char* txt,
     Vector2 start_rel_pos, Vector2 end_rel_pos,

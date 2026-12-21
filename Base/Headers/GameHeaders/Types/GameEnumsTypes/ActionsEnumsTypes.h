@@ -1,0 +1,54 @@
+#ifndef ACTIONS_ENUMS_TYPES_H
+#define ACTIONS_ENUMS_TYPES_H
+
+typedef enum CURRENT_DIRECTION
+{
+    DIRECTION_LEFT =0,
+    DIRECTION_RIGHT = 1
+}CURRENT_DIRECTION;
+typedef enum ACTION_MAP_TYPE
+{
+    MAIN_MAP =0,
+    EFFECT_MAP = 1
+}ACTION_MAP_TYPE;
+typedef enum ACTION_MOVE_TYPE
+{
+    WITHOUT_MOVING =0,
+    FORWARD = 1,
+    BACK =2,
+    RANDOM_MOVING =3
+}ACTION_MOVE_TYPE;
+typedef enum ACTION_EVENT_TYPE
+{
+    START =-1,
+    END = 0,
+    DURING =1,
+}ACTION_EVENT_TYPE;
+
+typedef enum ACTION_TYPE
+{
+    BREATH =8,
+     MOVING =0,
+     ATTACK= 1,
+     MINE= 2,
+     DIE =3,
+     PREPARATION= 4,
+     FALL =5,
+     CORPSE =6,
+     RECEIVING_DAMAGE =7,
+     NONE =-1
+}ACTION_TYPE;
+typedef enum ACTION_ATTACK_TYPE
+{
+    ATTACK_PUNCH,
+    ATTACK_JAB,
+    ATTACK_SLASH,
+    ATTACK_COUNT
+} ACTION_ATTACK_TYPE;
+typedef enum ACTION_STAGE_TYPE
+{
+    ZERO_STAGE =0,
+    FIRST_STAGE= 1,
+    SECOND_STAGE =2
+} ACTION_STAGE_TYPE;
+#endif

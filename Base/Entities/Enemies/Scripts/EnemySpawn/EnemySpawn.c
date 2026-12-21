@@ -1,5 +1,16 @@
-#include "EnemySpawn.h"
+#include "EnemySpawnAPI.h"
 
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "EnemyStruct.h"
+#include "EnemyVars.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AllocatorAPI.h"
+#include "MiscScriptsAPI.h"
+#include "TextursLogicAPI.h"
+#include "LlistAPI.h"
+#include "AnimationsLogicAPI.h"
 
 void spawn_enemy(GAME_ANIM *game_anim,GAME_DATA *game_data,int pos_x, int pos_y,int enemy_index, int enemy_type,int skin) //поставить в колизии s и в обьекты имя и в индексы индекс
 {
@@ -196,7 +207,7 @@ Enemy* create_enemy(GAME_ANIM* game_anim,int enemy_indexes,int enemy_type,int st
         enemy->current_animation = NULL;
     }
     //enemy_indexes +=1;
-    enemy->enemy_main->name = textur(enemy_textur,enemy_type);
+    enemy->enemy_main->name = textur(ENEMY_TEXTUR,enemy_type);
     Vector2 s_p =  {start_posX,start_posY};
     Vector2 start_pixels_pos =  {start_posX*64+32,start_posY*64+32};
     enemy->enemy_position->position_tiles->pos_tiles =s_p;
@@ -247,7 +258,7 @@ void enemy_deleter(void* enemy_)
     Allocator* alloc = enemy->alloc;
     destroy_allocator(alloc);
 }
-void delete_from_enemy_map(GAME_DATA* game_data,int id,EnemyQueue pool_id)
+void delete_from_enemy_map(GAME_DATA* game_data,int id,ENEMY_QUEUE_ pool_id)
 {
     EnemyMap *enemy_map=game_data->maps->enemy_map;
     LlistManager* manager;

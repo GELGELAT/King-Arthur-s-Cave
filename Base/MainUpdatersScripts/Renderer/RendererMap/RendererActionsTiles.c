@@ -1,4 +1,8 @@
-#include "RendererActionsTiles.h"
+#include "RendererActionsTilesAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "AnimationStruct.h"
+#include "AnimationsLogicAPI.h"
 
 void actions_glow_tiles_draw(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {

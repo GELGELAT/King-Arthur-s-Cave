@@ -1,4 +1,9 @@
-#include "RendererMap.h"
+#include "RendererMapAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "AssetsLogicVars.h"
+#include "TexturStruct.h"
+#include "RendererEntitiesAPI.h"
 
 void map_draw(GAME_DATA *game_data,GAME_ANIM* game_anim)
 {

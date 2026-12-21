@@ -1,4 +1,5 @@
-#include "ActionsManager.h"
+/*
+#include "ActionsManagerAPI.h"
 
 CreateActions(* action_factories)[10];
 
@@ -36,15 +37,16 @@ void action_attacks(GAME_DATA* game_data,//for alloc
         int index = game_data->maps->enemy_map->index_map[new_tile_x][new_tile_y];
         //Enemy* enemy = get_enemy_from_enemy_map(game_data,index); 
         //FORWARD ATTACK PUNCH      
-        Action* attack_punch = create_action(MAIN_MAP,PLAYER,-1,movement_forward_none,(int[]){ATTACK,ATTACK_PUNCH},END,ENEMY,index,
+        Action* attack_punch = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_forward_none,(int[]){ATTACK,ATTACK_PUNCH},END,ENEMY_ASSET,index,
         &game_data->player->player_pos->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,PLAYER_ATTACK_SPEED_ANIM);
-        Action* moving = create_action(MAIN_MAP,PLAYER,-1,movement_back_none,action_moving_none,END,-1,-1,
+        Action* moving = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_back_none,action_moving_none,END,-1,-1,
         &game_data->player->player_pos->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
         attack_punch->queue->ending_action=moving;
         
-        //Action* receiving_damage = create_action(game_data->allocators->alloc_data,MAIN_MAP,ENEMY,index,RANDOM_MOVING,RECEIVING_DAMAGE,START,-1,-1,
+        //Action* receiving_damage = create_action(game_data->allocators->alloc_data,MAIN_MAP,ENEMY_ASSET,index,RANDOM_MOVING,RECEIVING_DAMAGE,START,-1,-1,
         // &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,ENEMY_RECEIVING_DAMAGE_TIME_ANIM,1,5);
         // moving->queue->beginning_action = receiving_damage;
         append_action_to_actions_map(game_data,attack_punch);
     }
 }
+    */

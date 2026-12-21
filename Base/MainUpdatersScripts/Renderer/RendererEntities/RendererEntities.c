@@ -1,4 +1,18 @@
-#include "RendererEntities.h"
+#include "RendererEntitiesAPI.h"
+#include "EnemyStruct.h"
+#include "GameMapsStruct.h"
+#include "GameMainStruct.h"
+#include <stdlib.h>
+#include "LlistAPI.h"
+#include "ItemStruct.h"
+#include "AssetsLogicVars.h"
+#include "PlayerStruct.h"
+#include "PlayerVars.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "TexturStruct.h"
+#include "AnimationsLogicAPI.h"
+#include "ItemSpawnAPI.h"
+#include "GameVars.h"
 
 void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
 {
@@ -82,10 +96,10 @@ void player_draw(GAME_DATA *game_data)
     int pos_head_y =player->player_pos->head_pos->current_pos.y;
 
     draw_animation(player->current_animations->current_anim[0],(Vector2){pos_player_x,pos_player_y},player->player_anim->player_action_animation->size_x,player->player_anim->player_action_animation->size_y,4,0,WHITE);
-    draw_animation(player->current_animations->current_equipment_anim->current_armor_anim[0],*equipment_pos_list[ARMOR_CHEST],player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,0,WHITE);
+    draw_animation(player->current_animations->current_equipment_anim->current_armor_anim[0],*equipment_pos_list[ARMOR_CHEST_ASSET],player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,0,WHITE);
     draw_animation(player->current_animations->current_head_anim[0],(Vector2){pos_head_x,pos_head_y},player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,0,WHITE);
-    draw_animation(player->current_animations->current_equipment_anim->current_helmet_anim[0],*equipment_pos_list[HELMET],player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,0,WHITE);
-    draw_animation(player->current_animations->current_equipment_anim->current_sword_anim[0],*equipment_pos_list[WEAPON],player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,sword_rotate[current_direction],WHITE);
+    draw_animation(player->current_animations->current_equipment_anim->current_helmet_anim[0],*equipment_pos_list[HELMET_ASSET],player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,0,WHITE);
+    draw_animation(player->current_animations->current_equipment_anim->current_sword_anim[0],*equipment_pos_list[WEAPON_ASSET],player->player_anim->player_head_animation->size_x,player->player_anim->player_head_animation->size_y,4,sword_rotate[current_direction],WHITE);
     //DrawCircle(game_data->player->player_pos->position_pixels->pos_pixels.x,game_data->player->player_pos->position_pixels->pos_pixels.y, 32.0f, GOLD); 
 
 }
@@ -95,13 +109,13 @@ void any_coins_draw(GAME_ANIM* game_anim, Vector2 pos,int coins_type, int frame_
 
     
     Texture2D coins_list = game_anim->texturs->items_texturs->misc_texturs->coins_texturs->coins;
-    if (coins_type == small)
+    if (coins_type == SMALL_TYPE)
     {
         Rectangle source = game_anim->texturs->items_texturs->misc_texturs->coins_texturs->small_frames[frame_index];
         Rectangle dest = {pos.x+rand_pos[pos_index][0],pos.y+rand_pos[pos_index][1],48,48};
         DrawTexturePro(coins_list,source,dest,(Vector2){0,0}, 0, WHITE);
     }
-    else if (coins_type == medium)
+    else if (coins_type == MEDIUM_TYPE)
     {
         Rectangle source = game_anim->texturs->items_texturs->misc_texturs->coins_texturs->medium_frames[frame_index];
         Rectangle dest = {pos.x+rand_pos[pos_index][0],pos.y+rand_pos[pos_index][1],48,48};

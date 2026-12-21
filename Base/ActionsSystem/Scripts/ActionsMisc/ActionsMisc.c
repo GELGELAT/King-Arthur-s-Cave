@@ -1,4 +1,15 @@
-#include "ActionsMisc.h"
+#include "ActionsMiscAPI.h"
+#include "PlayerStruct.h"
+#include "PlayerVars.h"
+#include "ActionsEnumsTypes.h"
+#include "EnemyStruct.h"
+#include "ActionStruct.h"
+#include "GameMainTypes.h"
+#include "AllocatorAPI.h"
+#include "ActionWithoutAPI.h"
+#include "ActionRandomAPI.h"
+#include "ActionForwardAPI.h"
+#include "ActionBackAPI.h"
 int current_direction = 0;
 void player_animation_direction(int directing_x,int directing_y,Player* player)
 {
@@ -18,7 +29,7 @@ void player_animation_direction(int directing_x,int directing_y,Player* player)
             sword_list[i]->cur_frameRec.width = 17;
             helmet_list[i]->cur_frameRec.width = 17;
         }
-        current_direction = RIGHT;
+        current_direction = DIRECTION_RIGHT;
         //player->player_anim. = -width;
        // player->player_anim = -width;
     }
@@ -38,7 +49,7 @@ void player_animation_direction(int directing_x,int directing_y,Player* player)
             sword_list[i]->cur_frameRec.width = -17;
             helmet_list[i]->cur_frameRec.width = -17;
         }
-        current_direction = LEFT;
+        current_direction = DIRECTION_LEFT;
        // player->player_anim = width;
        // player->player_anim = width;
     }

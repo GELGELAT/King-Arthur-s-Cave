@@ -1,5 +1,13 @@
-#include "GUIButton.h"
-
+#include "GUIButtonAPI.h"
+#include "AllocatorStruct.h"
+#include "AllocatorAPI.h"
+#include "GUIButtonStruct.h"
+#include "GUIEnumType.h"
+#include "GUITextStruct.h"
+#include "GUIBoxStruct.h"
+#include "GUIBoxAPI.h"
+#include "GUITextAPI.h"
+#include "GUIMainStruct.h"
 
 GUIButton* gui_obj_create_button(GUI_DATA *gui_data, 
     Vector2 start_rel_pos, Vector2 end_rel_pos,
@@ -40,17 +48,21 @@ GUIButton* gui_obj_create_button(GUI_DATA *gui_data,
     return btn;
 }
 
-void gui_update_button(void *btn_) 
+void gui_update_button(void *btn_,void*gui_anim_) 
 {
+    GUI_ANIM*gui_anim = (GUI_ANIM*)gui_anim_;
     GUIButton* btn = (GUIButton*)btn_;
     Vector2 mouse_pos = GetMousePosition();
     btn->btn_info->btn_click->hovered = CheckCollisionPointRec(mouse_pos, btn->btn_box->rect);
     btn->btn_info->btn_click->clicked = btn->btn_info->btn_click->hovered && IsMouseButtonPressed(MOUSE_BUTTON_LEFT);
+    //printf("%d",btn->btn_info->btn_click->clicked);
+    
     if(btn->btn_info->btn_click->clicked)
     {
-        if(btn->fn)
-        btn->fn(btn->ctx);
         btn->btn_info->btn_click->clicked = false;
+        gui_anim->fn=btn->fn;
+        gui_anim->ctx=btn->ctx;
+        
     }
 }
 void gui_draw_button(void *btn_) 

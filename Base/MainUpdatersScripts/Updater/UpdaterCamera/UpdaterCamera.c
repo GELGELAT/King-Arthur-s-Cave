@@ -1,4 +1,7 @@
-#include "UpdaterCamera.h"
+#include "UpdaterCameraAPI.h"
+#include "GameMainStruct.h"
+#include "GameMiscStruct.h"
+#include "PlayerStruct.h"
 
 void camera_updater(GAME_DATA *game_data)
 {

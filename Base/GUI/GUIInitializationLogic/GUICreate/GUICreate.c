@@ -1,4 +1,10 @@
-#include "GUICreate.h"
+#include "GUICreateAPI.h"
+#include "GUIMainStruct.h"
+#include <stdlib.h>
+#include <stdbool.h>
+#include "LlistAPI.h"
+#include "LlistStruct.h"
+#include "AllocatorAPI.h"
 
 
 GUI_MAIN* gui_create_gui_main(int division_factor_col,int division_factor_raw)
@@ -22,6 +28,8 @@ GUI_ANIM* gui_create_gui_anim()
     {
         gui_anim->rendering_levels->current_canvas_map[i]=llist_manager_create();
     }
+    gui_anim->fn=NULL;
+    gui_anim->ctx=NULL;
     return gui_anim;
 }
 GUI_DATA* gui_create_gui_data(int division_factor_col,int division_factor_raw )
@@ -29,7 +37,7 @@ GUI_DATA* gui_create_gui_data(int division_factor_col,int division_factor_raw )
     Allocator* alloc = create_alloc(1024*1024);
     GUI_DATA* gui_data = alloc_alloc(alloc,sizeof(GUI_DATA));
     gui_data->alloc=alloc;
-    gui_data->current_menu=MENU_START;
+    gui_data->current_menu=MENU_GEN;
     gui_data->obj_maps=gui_create_obj_maps(alloc);
     gui_data->obj_maps->objects_map=llist_manager_create();
     gui_data->screen_info=gui_create_screen_info(alloc,division_factor_col,division_factor_raw);

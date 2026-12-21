@@ -1,7 +1,13 @@
-#include "PlayerAnimations.h"
+#include "PlayerAnimationsAPI.h"
+#include "PlayerVars.h"
+#include "PlayerStruct.h"
+#include "GameMainStruct.h"
+#include "ActionsEnumsTypes.h"
+#include "PlayerHeadAPI.h"
+#include "PlayerEquipmentAPI.h"
+#include "AnimationsLogicAPI.h"
 
 Animation* player_animations[10];
-
 void player_anim_init(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {
     Player* player = game_data->player;

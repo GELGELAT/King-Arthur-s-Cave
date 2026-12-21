@@ -1,5 +1,12 @@
-#include "GUIStartMenu.h"
-
+#include "GUIStartMenuAPI.h"
+#include "GUIMainStruct.h"
+#include "GameMainStruct.h"
+#include "GUIButtonAPI.h"
+#include "GUITextAPI.h"
+#include "GUIBoxAPI.h"
+#include <stddef.h>
+#include "GUIVObjectAPI.h"
+#include "GUIMenusLogicAPI.h"
 void gui_menu_create_start(MAIN* main)
 {
     GUI_MAIN*gui_main=main->gui_main;
@@ -25,7 +32,7 @@ void gui_menu_create_start(MAIN* main)
     char* txt_settings=gui_misc_get_txt("Settings");
     GUIButton* btn_settings = gui_obj_create_button(gui_main->gui_data,
     (Vector2){14,11},(Vector2){26,13},
-    txt_settings,NULL,NULL,RED,50);
+    txt_settings,gui_btn_sex_game,NULL,RED,50);
     gui_vobj_append(gui_main->gui_data,btn_settings,BUTTON,MENU_START,RENDERING_LEVEL_FIRST);
 
     //// КНОПКА ВЫХОД
@@ -50,7 +57,10 @@ void gui_menu_create_start(MAIN* main)
 
     
 }
-
+void gui_btn_sex_game(void* main_)
+{
+    //pr_float(123);
+}
 void gui_btn_open_game(void* main_)
 {
     MAIN* main=(MAIN*)main_;

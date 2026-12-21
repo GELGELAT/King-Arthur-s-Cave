@@ -1,0 +1,13 @@
+#ifndef ENEMY_PATH_ENUMS_TYPES_H
+#define ENEMY_PATH_ENUMS_TYPES_H
+
+typedef enum PATH_SEARCH_MODE
+{
+    PERSECUTION_MODE =1,
+     SEARCH_MODE =2
+}PATH_SEARCH_MODE;
+
+
+
+
+#endif

@@ -1,5 +1,13 @@
-#include "FogLogic.h"
-/*
+#include "FogLogicAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "AssetsLogicVars.h"
+#include "PlayerStruct.h"
+#include <stdlib.h>
+#include "MiscScriptsVars.h"
+
+/*#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
 Vector2 parents_visen_map[9][9][2] = {
     {{{1, 1}, {0, 0}}, {{1, 1}, {0, 0}}, {{1, 1}, {0, 0}}, {{1, 1}, {0, 1}}, {{0, 1}, {0, 0}}, {{-1, 1}, {0, 1}}, {{-1, 1}, {0, 0}}, {{-1, 1}, {0, 0}}, {{-1, 1}, {0, 0}}},
 

@@ -1,4 +1,12 @@
-#include "ActionsUpdaterLogic.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "ActionsVars.h"
+#include "ActionsEnumsTypes.h"
+#include "LlistType.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "ActionsMiscAPI.h"
+#include "ActionStruct.h"
+#include "LlistAPI.h"
 
 //MOVEMENT
 int movement_without_moving_none[2]= {WITHOUT_MOVING,NONE};
@@ -7,7 +15,7 @@ int movement_back_none[2] ={BACK,NONE};
 int movement_random_moving_none[2] ={RANDOM_MOVING,NONE};
 
 //ACTIONS
-//ENEMY DIE
+//ENEMY_ASSET DIE
 int action_fall_die[2] = {FALL,DIE};
 int action_corpse_die[2] ={CORPSE,DIE};
 int action_die_die[2] ={DIE,DIE};

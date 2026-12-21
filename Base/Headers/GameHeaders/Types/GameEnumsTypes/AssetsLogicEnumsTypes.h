@@ -1,0 +1,34 @@
+#ifndef ASSETS_LOGIC_ENUMS_TYPES_H
+#define ASSETS_LOGIC_ENUMS_TYPES_H
+
+typedef enum ASSETS_TYPE
+{
+    FLOOR_ASSET =1,
+    WALL_ASSET =2,
+    PLAYER_ASSET= 3,
+    ENEMY_ASSET =4,
+    ARMOR_CHEST_ASSET= 5,
+    WEAPON_ASSET =6,
+    HELMET_ASSET= 7,
+    COINS_ASSET= 8,
+    HEALS_ASSET =9,
+    EXP_ASSET =10
+}ASSETS_TYPE ;
+typedef enum ANIM_DIRECTION
+{
+    AnimWidth =0,
+    AnimHeight =1
+}ANIM_DIRECTION ;
+typedef enum TEXTUR_TYPE
+{
+    FLOOR_TEXTUR= 1,
+    WALL_TEXTUR= 2,
+    PLAYER_TEXTUR= 3,
+    ENEMY_TEXTUR= 4
+}TEXTUR_TYPE ;
+typedef enum SIZE_TYPE
+{
+    SMALL_TYPE =0,
+    MEDIUM_TYPE= 1
+}SIZE_TYPE ;
+#endif

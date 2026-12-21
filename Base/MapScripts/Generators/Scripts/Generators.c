@@ -1,4 +1,10 @@
-#include "Generators.h"
+#include "GeneratorsAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "AllocatorAPI.h"
+#include "AdjacentWallsMapStruct.h"
+#include "CaveGeneratorAPI.h"
+
 void generate_cave_cellular_smoothing(GAME_DATA* game_data)
 {
     /*

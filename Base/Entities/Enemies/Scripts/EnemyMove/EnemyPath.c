@@ -1,4 +1,10 @@
-#include "EnemyPath.h"
+#include "EnemyPathAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "GameMiscStruct.h"
+#include "EnemyStruct.h"
+#include "AllocatorAPI.h"
+
 void clear_visited_tiles(GAME_DATA *game_data)
 {
     int tilesX = game_data->maps->cells_map->tilesX;

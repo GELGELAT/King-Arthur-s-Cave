@@ -1,4 +1,11 @@
-#include "AnimationsUpdater.h"
+#include "AnimationsUpdaterAPI.h"
+#include "LlistType.h"
+#include "GameMainStruct.h"
+#include "AnimationStruct.h"
+#include "VoidAnimWorkAPI.h"
+#include <stddef.h>
+#include "AssetsLogicEnumsTypes.h"
+#include "LlistAPI.h"
 
 void update_all_animations(GAME_ANIM* game_anim)
 {
@@ -28,7 +35,7 @@ void update_animation(Animation* anim)
         {
             anim->currentFrame = 0;
         }
-        if (direction == Width)
+        if (direction == AnimWidth)
         {
             anim->cur_frameRec.x = anim->start_frameRec.x+ (anim->currentFrame * anim->frameWidth);
         }
