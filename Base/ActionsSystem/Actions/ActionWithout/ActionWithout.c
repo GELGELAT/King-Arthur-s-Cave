@@ -13,7 +13,7 @@
 #include "PlayerMoveAPI.h"
 #include "EnemyMoveAPI.h"
 #include "MiscScriptsAPI.h"
-#include "StructursInitAPI.h"
+ 
 #include "ActionsVars.h"
 #include "GameMapsStruct.h"
 #include "AssetsAnimSpeedEnumsTypes.h"

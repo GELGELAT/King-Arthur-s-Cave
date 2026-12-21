@@ -19,7 +19,8 @@
 #include "ZombieChickenLogicAPI.h"
 #include "ZombieArmLogicAPI.h"
 #include "ZombieLogicAPI.h"
-#include "StructursInitAPI.h"
+ #include "ActionStructursInitAPI.h"
+
 #include "ActionsUpdaterLogicAPI.h"
 #include "EnemyMiscAPI.h"
 #include "AllocatorAPI.h"

@@ -163,3 +163,21 @@ void llist_deleter(LlistManager* list_manager,
     
 }
 
+void llist_destroy_manager(LlistManager* list_manager,
+    void (*delete_fn)(void* data))
+{
+    Llist* start = list_manager->head->next;
+    Llist* end = list_manager->tail;
+    Llist* current=start;
+    while (current!=end)
+    {
+        Llist* temp = current;
+        current = current->next;
+        llist_delete(temp,delete_fn);
+        list_manager->size--;
+        
+    }
+    free(list_manager->head);
+    free(list_manager->tail);
+    free(list_manager);
+}

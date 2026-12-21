@@ -15,7 +15,8 @@
 #include "ActionsTilesLogicAPI.h"
 #include "PlayerItemAPI.h"
 #include "AnimationsLogicAPI.h"
-#include "StructursInitAPI.h"
+ #include "ActionStructursInitAPI.h"
+
 #include "ActionsUpdaterLogicAPI.h"
 #include "ItemSpawnAPI.h"
 

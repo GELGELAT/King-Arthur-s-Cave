@@ -30,7 +30,7 @@ Allocator* growing_alloc(Allocator* alloc, size_t right_size)
     while (new_size < alloc->used+right_size)
     {
         old_size = new_size;
-        new_size = (size_t)(new_size * 2);
+        new_size = (size_t)(2*new_size );
         if (new_size < old_size)
         {
             new_size= old_size + right_size;

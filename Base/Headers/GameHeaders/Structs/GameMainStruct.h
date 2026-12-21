@@ -13,7 +13,7 @@ typedef struct GAME_DATA
     Allocators *allocators;
     Misc *misc;
     bool is_game_init;
-
+    Allocator* alloc;
 } GAME_DATA;
 
 typedef struct GAME_ANIM
@@ -23,6 +23,7 @@ typedef struct GAME_ANIM
     Allocator *anim_alloc;
     AnimationMaps *maps;
     Allocator *alloc_struct;
+    Allocator* alloc;
 } GAME_ANIM;
 typedef struct GAME_MAIN
 {
@@ -35,6 +36,7 @@ typedef struct MAIN
 {
     GUI_MAIN* gui_main;
     GAME_MAIN* game_main;
-    
+    bool is_game_init;
+    bool is_game_create;
 }MAIN;
 #endif

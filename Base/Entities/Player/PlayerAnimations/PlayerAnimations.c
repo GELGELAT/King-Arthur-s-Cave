@@ -48,4 +48,5 @@ int get_current_animation(Animation* current_animation)
     {
         return MINE;
     }
+    return 0;
 }

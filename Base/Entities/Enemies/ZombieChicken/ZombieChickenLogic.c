@@ -10,10 +10,11 @@
 #include "ActionStruct.h"
 #include "GameMapsStruct.h"
 #include <stddef.h>
+#include "ActionStructursInitAPI.h"
 
 #include "PlayerStruct.h"
 #include "MiscScriptsAPI.h"
-#include "StructursInitAPI.h"
+ 
 #include "ActionsUpdaterLogicAPI.h"
 
 bool chicken_zombie_dobble_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)

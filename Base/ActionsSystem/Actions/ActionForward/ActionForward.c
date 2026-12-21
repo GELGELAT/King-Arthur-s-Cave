@@ -13,7 +13,8 @@
 #include "PlayerMoveAPI.h"
 #include "EnemyMoveAPI.h"
 #include "MiscScriptsAPI.h"
-#include "StructursInitAPI.h"
+ #include "ActionStructursInitAPI.h"
+
 #include "ActionsVars.h"
 #include "GameMapsStruct.h"
 #include "AssetsAnimSpeedEnumsTypes.h"
@@ -98,8 +99,8 @@ void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
         }
         if (*current_state==FIRST_STAGE)
         {
-            int enemy_index = action->object->object_index;
-            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+            //int enemy_index = action->object->object_index;
+            //Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
             if (action_type[1] == ATTACK_PUNCH)
             {
                 //pr_int(enemy->enemy_current_effects->current_attack_animation[0]->currentFrame);

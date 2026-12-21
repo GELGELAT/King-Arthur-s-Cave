@@ -30,6 +30,8 @@ void llist_activate(LlistManager *list_manager, void (*activate_fn)(void *data, 
 
 void llist_deleter(LlistManager *list_manager, void (*delete_fn)(void *data));
 
+void llist_destroy_manager(LlistManager *list_manager, void (*delete_fn)(void *data));
+
 void llist_match_true_0(void *ctx);
 
 void llist_match_false_0(void *ctx);

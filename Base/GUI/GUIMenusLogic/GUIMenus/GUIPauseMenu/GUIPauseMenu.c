@@ -8,6 +8,7 @@
 #include "GUIVObjectAPI.h"
 #include "GUIMenusLogicAPI.h"
 
+
 void gui_menu_create_pause(MAIN* main)
 {
     GUI_MAIN*gui_main=main->gui_main;
@@ -56,4 +57,5 @@ void gui_btn_open_start_menu(void* main_)
 {
     MAIN* main=(MAIN*)main_;
     gui_menu_open(main,MENU_START,true);
+    //clear_all_data_anim(main_);
 }
