@@ -9,7 +9,7 @@ int enemy_indexes = 0;
 
 EnemyMap* create_enemy_map(int enemy_indexes,int tilesX,int tilesY)
 {
-    Allocator* alloc = create_alloc(sizeof(EnemyMap)+sizeof(int*)*tilesX+sizeof(int)*tilesY);
+    Allocator* alloc = create_alloc(sizeof(EnemyMap)+sizeof(int*)*tilesX+sizeof(int)*tilesY*tilesX);
     EnemyMap* enemy_map = alloc_alloc(alloc,sizeof(EnemyMap));
     enemy_map->enemy_map = llist_manager_create();
     enemy_map->move_queue = llist_manager_create();
@@ -30,7 +30,7 @@ EnemyMap* create_enemy_map(int enemy_indexes,int tilesX,int tilesY)
 Path* create_path_structur(int tilesX,int tilesY)
 {
      Allocator* alloc = create_alloc(sizeof(Path)+tilesX*sizeof(Vector2*)+tilesX*sizeof(char*)
-     +sizeof(Vector2)*tilesY+sizeof(char)*tilesY);
+     +tilesX*sizeof(Vector2)*tilesY+tilesX*sizeof(char)*tilesY);
     Path* path = alloc_alloc(alloc,sizeof(Path));
     path->alloc=alloc;
     path->parents_position_tiles = alloc_alloc(alloc,tilesX*sizeof(Vector2*));

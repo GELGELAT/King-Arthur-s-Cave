@@ -7,7 +7,8 @@
 #include "AssetsLogicEnumsTypes.h"
 #include "AssetsLogicVars.h"
 #include "MiscScriptsAPI.h"
-#include "StructursInitAPI.h"
+ #include "ActionStructursInitAPI.h"
+
 #include "ActionsUpdaterLogicAPI.h"
 #include "ActionStruct.h"
 

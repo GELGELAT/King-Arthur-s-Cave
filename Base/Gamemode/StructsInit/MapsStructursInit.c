@@ -6,7 +6,7 @@
 
 ItemsMap* create_items_map(int tilesX, int tilesY)
 {
-    Allocator* alloc = create_alloc(sizeof(ItemsMap)+sizeof(int*)*tilesX+sizeof(int)*tilesY);
+    Allocator* alloc = create_alloc(sizeof(ItemsMap)+sizeof(int*)*tilesX+sizeof(int)*tilesY*tilesX);
     ItemsMap* map = alloc_alloc(alloc,sizeof(ItemsMap));
     map->alloc=alloc;
     map->index_map = alloc_alloc(alloc,sizeof(int*)*tilesX);
@@ -30,8 +30,9 @@ Cell* create_cell(Allocator* alloc)
 
 FogMap* create_fog_map(int tilesX, int tilesY)
 {
-    Allocator* alloc = create_alloc(sizeof(FogMap)+)
+    Allocator* alloc = create_alloc(sizeof(FogMap)+sizeof(char*)*tilesX+sizeof(char)*tilesY*tilesX);
     FogMap* map = alloc_alloc(alloc,sizeof(FogMap));
+    map->alloc=alloc;
     map->grid = (alloc_alloc(alloc,sizeof(char*)*tilesX));
     for (int x =0;x<tilesX;x++)
     {
@@ -46,7 +47,7 @@ FogMap* create_fog_map(int tilesX, int tilesY)
 
 CellsMap* create_cells_map(int tilesX, int tilesY, int tileSize)
 {
-    Allocator* alloc = create_alloc(sizeof(CellsMap)+tilesX*sizeof(Cell**)+tilesY*sizeof(Cell*)+tilesX*tilesY*sizeof(Cell)+tilesX*tilesY*sizeof(char*)*4);
+    Allocator* alloc = create_alloc(sizeof(CellsMap)+tilesX*sizeof(Cell**)+tilesX*tilesY*sizeof(Cell*)+tilesX*tilesY*sizeof(Cell)+tilesX*tilesY*sizeof(char*)*4);
     CellsMap* object = alloc_alloc(alloc,sizeof(CellsMap));
     object->alloc=alloc;
     object->tilesX = tilesX;
@@ -67,9 +68,11 @@ CellsMap* create_cells_map(int tilesX, int tilesY, int tileSize)
     return object;
 }
 
-CollisionMap* create_collision_map(Allocator* alloc,int tilesX, int tilesY)
+CollisionMap* create_collision_map(int tilesX, int tilesY)
 {
+    Allocator* alloc =create_alloc(sizeof(CollisionMap)+sizeof(char*)*tilesX+sizeof(char)*tilesY*tilesX);
     CollisionMap* collision_map = alloc_alloc(alloc,sizeof(CollisionMap));
+    collision_map->alloc =alloc;
     collision_map->tilesX = tilesX;
     collision_map->tilesY = tilesY;
     collision_map->grid = (char**)(alloc_alloc(alloc,sizeof(char*)*tilesX));
@@ -84,12 +87,11 @@ CollisionMap* create_collision_map(Allocator* alloc,int tilesX, int tilesY)
     return collision_map;
 }
 
-void raw_initialization_cells(Allocator* alloc,CellsMap* cells_map)
+void raw_initialization_cells(CellsMap* cells_map)
 {
     int tile_size = cells_map->tileSize;
     int tilesX = cells_map->tilesX;
     int tilesY = cells_map->tilesY;
-    //char** objects = alloc_alloc(alloc,sizeof(char*));
     int amount = 1;
     for (int x = 0; x<tilesX;x++)
     {
@@ -100,7 +102,6 @@ void raw_initialization_cells(Allocator* alloc,CellsMap* cells_map)
             
 
 
-            //cells_map->cells[x][y]->objects = &objects;
             cells_map->cells[x][y]->amount_objects = amount;
         }
     }

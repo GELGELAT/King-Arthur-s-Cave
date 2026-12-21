@@ -4,7 +4,7 @@
 #include "GameMainStruct.h"
 #include "GUIMainStruct.h"
 #include "GameMiscStruct.h"
-#include "StructursInitAPI.h"
+ 
 #include "GUICreateAPI.h"
 #include "InitializationLogicAPI.h"
 #include "GUIMenusLogicAPI.h"
@@ -12,6 +12,8 @@
 #include "GUIRenderAPI.h"
 #include "UpdaterLogicAPI.h"
 #include "RendererLogicAPI.h"
+
+#include "GameAggregatorInitAPI.h"
 
 int main(void)
 {

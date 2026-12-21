@@ -12,7 +12,8 @@
 #include "EnemyVars.h"
 #include "EnemySpawnAPI.h"
 #include "ZombieLogicAPI.h"
-#include "StructursInitAPI.h"
+ #include "ActionStructursInitAPI.h"
+
 #include "ActionsUpdaterLogicAPI.h"
 #include "ItemMiscAPI.h"
 #include "MiscScriptsAPI.h"

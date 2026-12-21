@@ -13,12 +13,17 @@
 #include "AnimationsInitAPI.h"
 #include "PlayerAnimationsAPI.h"
 #include "ActionsTilesLogicAPI.h"
-#include "StructursInitAPI.h"
 #include "MiscScriptsAPI.h"
 #include "GeneratorsAPI.h"
 #include "TextursLogicAPI.h"
 #include "EnemyMiscAPI.h"
 #include "ItemMiscAPI.h"
+
+#include "EnemiesStructursInitAPI.h"
+#include "MapsStructursInitAPI.h"
+#include "PlayerStructursInitAPI.h"
+#include "MapsStructursInitAPI.h"
+#include "ActionStructursInitAPI.h"
 
 void WINDOW_INIT(GAME_DATA* game_data, GUI_MAIN* gui_main)
 {
@@ -93,7 +98,7 @@ void path_init(GAME_DATA* game_data)
 {
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
-    Path* path = create_path_structur(game_data->allocators->alloc_misc,tilesX,tilesY);
+    Path* path = create_path_structur(tilesX,tilesY);
     game_data->misc->path = path; 
     
 }
@@ -101,7 +106,7 @@ void items_map_init(GAME_DATA* game_data)
 {
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
-    ItemsMap* map = create_items_map(game_data->allocators->alloc_data,tilesX,tilesY);
+    ItemsMap* map = create_items_map(tilesX,tilesY);
     game_data->maps->items_map = map;
 }
 
@@ -112,17 +117,17 @@ void allcator_init(GAME_DATA* game_data)
 
 void player_init(GAME_DATA* game_data)
 {
-    Player* player = create_player(game_data->allocators->alloc_data,game_data->misc->monitor_size->monitor_width/2,game_data->misc->monitor_size->monitor_height/2);
+    Player* player = create_player(game_data->misc->monitor_size->monitor_width/2,game_data->misc->monitor_size->monitor_height/2);
     game_data->player = player;
     
 }
 
 void cells_map_init(GAME_DATA* game_data,int tilesX, int tilesY, int tileSize)
 {
-    CellsMap* cells_map = create_cells_map(game_data->allocators->alloc_data,tilesX,tilesY,tileSize);
+    CellsMap* cells_map = create_cells_map(tilesX,tilesY,tileSize);
     
     game_data->maps->cells_map = cells_map;
-    raw_initialization_cells(game_data->allocators->alloc_data,game_data->maps->cells_map);
+    raw_initialization_cells(game_data->maps->cells_map);
     
 }
 
@@ -165,18 +170,18 @@ void spawn_pos_init(GAME_DATA* game_data)
 void collision_map_init(GAME_DATA* game_data)
 {
 
-    CollisionMap* map = create_collision_map(game_data->allocators->alloc_data,game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
+    CollisionMap* map = create_collision_map(game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
     game_data->maps->collision_map = map;
 }
 void action_map_init(GAME_DATA* game_data)
 {
 
-    ActionsMap* map = create_action_map(game_data->allocators->alloc_data,game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
+    ActionsMap* map = create_action_map(game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
     game_data->maps->actins_map = map;
 }
 void fog_init(GAME_DATA* game_data)
 {
-    FogMap* fog_map = create_fog_map(game_data->allocators->alloc_data,game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
+    FogMap* fog_map = create_fog_map(game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
     game_data->maps->fog_map = fog_map;
     map_in_fog(game_data);
 
@@ -228,7 +233,7 @@ void map_objects_init(GAME_DATA* game_data)
 
 void enemy_map_init(GAME_DATA* game_data)
 {
-    EnemyMap* map = create_enemy_map(game_data->allocators->alloc_misc,10,game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
+    EnemyMap* map = create_enemy_map(10,game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
     game_data->maps->enemy_map = map;
 }
 

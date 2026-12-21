@@ -6,7 +6,7 @@
 
 ActionsMap* create_action_map(int tilesX,int tilesY)
 {
-    Allocator* alloc = create_action(sizeof(ActionsMap)+sizeof(char*)*tilesX+sizeof(char)*tilesY);
+    Allocator* alloc = create_alloc(sizeof(ActionsMap)+sizeof(char*)*tilesX+sizeof(char)*tilesY*tilesX);
     ActionsMap* actions_map = alloc_alloc(alloc,sizeof(ActionsMap));
     actions_map->alloc=alloc;
     LlistManager* actions_main_queue= llist_manager_create();

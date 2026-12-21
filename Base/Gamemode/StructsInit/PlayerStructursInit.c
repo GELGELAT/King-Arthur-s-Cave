@@ -1,7 +1,14 @@
 #include "PlayerStructursInitAPI.h"
+#include "AllocatorAPI.h"
+#include "PlayerStruct.h"
 
-Player* create_player(Allocator* alloc,int start_posX,int start_posY)
+Player* create_player(int start_posX,int start_posY)
 {
+    Allocator* alloc = create_alloc(sizeof(Player)+sizeof(PlayerExp)+sizeof(PlayerCoins)+sizeof(PlayerEquipmentTier)+sizeof(PlayerCharacteristics)
++sizeof(PlayerStats)+sizeof(PlayerTilesPos)+sizeof(PlayerPixelsPos)+sizeof(PlayerPos)+sizeof(PlayerCurrentAnimations)+sizeof(Animation*)
++sizeof(PlayerCurrentEquipmentAnimations)+sizeof(Animation*)+sizeof(PlayerAnimations)+sizeof(PlayerActionAnimations)+sizeof(PlayerEquipmentAnimations)+
+sizeof(PlayerHeadAnimations)+sizeof(PlayerEquipmentOffsetPos)+sizeof(HeadOffsetPos )+sizeof(ArmorOffsetPos  )+sizeof(HelmetOffsetPos  )+sizeof(SwordOffsetPos  )+
+sizeof(Animation*)+sizeof(Animation*)+sizeof(Animation*));
     Player* player = alloc_alloc(alloc,sizeof(Player));
     PlayerExp* player_exp = alloc_alloc(alloc,sizeof(PlayerExp));
     player_exp->experience_points = 0;

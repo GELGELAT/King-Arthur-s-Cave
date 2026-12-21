@@ -2,6 +2,8 @@
 #define PLAYER_STRUCT_H
 #include "raylib.h"
 #include "AnimationStruct.h"
+#include "AllocatorType.h"
+
 typedef struct PlayerCharacteristics
 {
     int heal_points;
@@ -146,5 +148,6 @@ typedef struct Player
     PlayerPos* player_pos;
     PlayerCurrentAnimations* current_animations;
     PlayerAnimations* player_anim;
+    Allocator* alloc;
 }Player;
 #endif
