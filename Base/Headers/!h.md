@@ -1,7 +1,14 @@
 
 #include "raylib.h"
 
+#include "EnemyLogicEnumsTypes.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "ActionsVars.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AssetsLogicVars.h"
 
+#include "GameAllEnumsVars.h"
 
 Struct
 #include "AnimationStruct.h"

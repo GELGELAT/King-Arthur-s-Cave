@@ -1,5 +1,20 @@
-#include "ZombieArmLogic.h"
+#include "ZombieArmLogicAPI.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "ActionsVars.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AssetsLogicVars.h"
+#include "EnemyStruct.h"
+#include "GameMainStruct.h"
+#include "ActionStruct.h"
+#include "GameMapsStruct.h"
+#include <stddef.h>
 
+#include "PlayerStruct.h"
+#include "MiscScriptsAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsUpdaterLogicAPI.h"
 
 bool arm_zombie_jump_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
 {

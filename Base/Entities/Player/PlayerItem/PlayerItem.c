@@ -1,4 +1,15 @@
-#include "PlayerItem.h"
+#include "PlayerItemAPI.h"
+#include <stdlib.h>
+#include "GameMapsStruct.h"
+#include "GameMainStruct.h"
+#include "ItemStruct.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "PlayerStruct.h"
+#include "ItemSpawnAPI.h"
+#include "AnimationsInitAPI.h"
+#include "PlayerEquipmentAPI.h"
+#include "TextursLogicAPI.h"
+#include "MiscScriptsAPI.h"
 
 Item* player_ground_check(GAME_DATA* game_data,GAME_ANIM* game_anim,int new_x,int new_y)
 {

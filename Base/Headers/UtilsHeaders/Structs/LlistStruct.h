@@ -1,6 +1,5 @@
 #ifndef LLIST_STRUCTS_H
 #define LLIST_STRUCTS_H
-#include "stdio.h"
 typedef struct Llist
 {
     void* data;
@@ -8,7 +7,7 @@ typedef struct Llist
     Llist*previous;
 }Llist;
 
-typedef struct 
+typedef struct LlistManager
 {
     Llist* head;
     Llist* tail;

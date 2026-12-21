@@ -1,4 +1,10 @@
-#include "PlayerHead.h"
+#include "PlayerHeadAPI.h"
+#include "PlayerVars.h"
+#include "ActionsEnumsTypes.h"
+#include "GameMainStruct.h"
+#include "PlayerStruct.h"
+#include "GameVars.h"
+#include "PlayerAnimationsAPI.h"
 
 Animation* head_list[3];
 //int head_breath_alignment_y[4] = {0,-1,0,1};

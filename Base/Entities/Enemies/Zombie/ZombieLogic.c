@@ -1,4 +1,16 @@
 #include "ZombieLogicAPI.h"
+#include "EnemyStruct.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "ActionsVars.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AssetsLogicVars.h"
+#include "MiscScriptsAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "ActionStruct.h"
+
 bool zombie_revival_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path)
 {
     if (enemy->enemy_main->live == ENEMY_STATE_ALIVE)

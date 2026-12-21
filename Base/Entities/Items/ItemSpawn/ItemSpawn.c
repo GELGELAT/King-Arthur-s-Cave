@@ -1,5 +1,16 @@
-#include "ItemSpawn.h"
-
+#include "ItemSpawnAPI.h"
+#include "ItemLogicVars.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include <stddef.h>
+#include "ItemStruct.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AnimationsLogicAPI.h"
+#include "AllocatorAPI.h"
+#include "ItemMiscAPI.h"
+#include "MiscScriptsAPI.h"
+#include <stdlib.h>
+#include <LlistAPI.h>
 
 Item* spawn_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int pos_x,int pos_y,char* item_type)
 {

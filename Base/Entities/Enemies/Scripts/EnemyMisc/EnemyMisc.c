@@ -16,7 +16,9 @@
 #include "ActionsUpdaterLogicAPI.h"
 #include "ItemMiscAPI.h"
 #include "MiscScriptsAPI.h"
-#include "VoidLinkedListAPI.h"
+#include "LlistAPI.h"
+#include "TextursLogicAPI.h"
+
 void plus_to_stamina(Enemy* enemy)
 {
     int* cur_stam = &enemy->enemy_characteristics->enemy_stamina->stamina;

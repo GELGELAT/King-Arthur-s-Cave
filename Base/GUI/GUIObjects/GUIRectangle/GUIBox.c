@@ -1,5 +1,10 @@
-#include "GUIBox.h"
-#include "MiscScripts.h"
+#include "GUIBoxAPI.h"
+#include "AllocatorStruct.h"
+#include "AllocatorAPI.h"
+#include "GUIBoxStruct.h"
+#include "GUIBoxStruct.h"
+#include "GUIBoxAPI.h"
+#include "GUICellsAPI.h"
 
 GUIBox* gui_obj_create_box(GUI_DATA* gui_data,Vector2 start_rel_pos,
     Vector2 end_rel_pos,Color color)

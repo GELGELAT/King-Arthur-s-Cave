@@ -1,5 +1,5 @@
-#include "ItemLogic.h"
 
+#include "ItemLogicVars.h"
 int items_indices;
 
 int armor_stats[] = {4,7,10,12};

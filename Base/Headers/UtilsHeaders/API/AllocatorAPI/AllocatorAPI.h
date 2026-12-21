@@ -1,6 +1,7 @@
-#include <stdio.h>
-#ifndef ALLOCATOR_H
-#define ALLOCATOR_H
+#ifndef ALLOCATOR_API_H
+#define ALLOCATOR_API_H
+#include <stdlib.h>
+#include "AllocatorType.h"
 
 
 

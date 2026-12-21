@@ -3,6 +3,8 @@
 #include "AllocatorType.h"
 #include "GUIEnumType.h"
 #include "LlistType.h"
+#include <stdbool.h>
+
 typedef struct RenderingLevels
 {
     LlistManager** current_canvas_map;
@@ -43,7 +45,8 @@ typedef struct GUI_ANIM
     RenderingLevels* rendering_levels;
     Allocator* alloc;
     GUI_MENU_TYPE current_menu;
-
+    void (*fn)(void* ctx);
+    void* ctx;
 }GUI_ANIM;
 typedef struct GUI_DATA
 {

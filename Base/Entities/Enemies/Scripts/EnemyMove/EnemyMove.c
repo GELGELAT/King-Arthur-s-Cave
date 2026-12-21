@@ -13,7 +13,7 @@
 #include "AssetsAnimSpeedEnumsTypes.h"
 #include "ActionStruct.h"
 #include <stddef.h>
-#include "VoidLinkedListAPI.h"
+#include "LlistAPI.h"
 #include "EnemyPathAPI.h"
 #include "MiscScriptsAPI.h"
 #include "ZombieChickenLogicAPI.h"
@@ -22,6 +22,7 @@
 #include "StructursInitAPI.h"
 #include "ActionsUpdaterLogicAPI.h"
 #include "EnemyMiscAPI.h"
+#include "AllocatorAPI.h"
 
 void enemies_moving(GAME_DATA* game_data,GAME_ANIM* game_anim)
 {

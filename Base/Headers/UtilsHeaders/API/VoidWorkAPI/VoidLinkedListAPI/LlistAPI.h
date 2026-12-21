@@ -1,6 +1,8 @@
-#ifndef VOID_LINKED_LIST_H
-#define VOID_LINKED_LIST_H
-#include "Allocator.h"
+#ifndef LLIST_API_H
+#define LLIST_API_H
+#include "LlistType.h"
+
+
 #include <stdlib.h>
 #include <stdbool.h>
 

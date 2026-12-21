@@ -1,4 +1,18 @@
-#include "RendererEntities.h"
+#include "RendererEntitiesAPI.h"
+#include "EnemyStruct.h"
+#include "GameMapsStruct.h"
+#include "GameMainStruct.h"
+#include <stdlib.h>
+#include "LlistAPI.h"
+#include "ItemStruct.h"
+#include "AssetsLogicVars.h"
+#include "PlayerStruct.h"
+#include "PlayerVars.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "TexturStruct.h"
+#include "AnimationsLogicAPI.h"
+#include "ItemSpawnAPI.h"
+#include "GameVars.h"
 
 void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
 {

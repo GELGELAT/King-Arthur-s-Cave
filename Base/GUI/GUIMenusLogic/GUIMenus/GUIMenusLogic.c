@@ -1,10 +1,25 @@
-#include "GUIMenusLogic.h"
+#include "LlistAPI.h"
+#include "LlistStruct.h"
+
+#include "GUIVObjectAPI.h"
+#include "GUIMainObjStruct.h"
+#include "GUIStartMenuAPI.h"
+#include "GUIGameMenuAPI.h"
+#include "GUIPauseMenuAPI.h"
+#include "GUIMenusLogicAPI.h"
+#include "GUIMainStruct.h"
+#include "GameMainStruct.h"
+#include <stdlib.h>
+#include "MiscScriptsAPI.h"
+
 
 ///логика выбора текущего окна меню
 void gui_menu_open(MAIN* main,GUI_MENU_TYPE menu_opening,bool is_delete_previous)
 {
     if(!gui_menu_is_init(main->gui_main->gui_data,menu_opening))
     {
+            
+
         gui_menu_create(main,menu_opening);
     }
     gui_menu_manager(main->gui_main->gui_data,main->gui_main->gui_anim,menu_opening,is_delete_previous);
@@ -38,6 +53,7 @@ void gui_menu_manager(GUI_DATA* gui_data, GUI_ANIM* gui_anim,GUI_MENU_TYPE menu_
     LlistManager** manager_anim = gui_anim->rendering_levels->current_canvas_map;
     ///очистка буфера отрисовщика окна
     ///если флаг да очищаем и обьекты
+    //pr_int(11111);
     if(is_delete)
     { ///убрать из буфера удалить в дате
         for (size_t i = 0; i < RENDERING_LEVEL_AMOUNT; i++)
@@ -66,6 +82,8 @@ void gui_menu_manager(GUI_DATA* gui_data, GUI_ANIM* gui_anim,GUI_MENU_TYPE menu_
     llist_check_and_activate(manager_data,gui_menu_manager_match,
         gui_menu_manager_activate,gui_data,gui_anim);
     gui_anim->current_menu =new_menu;
+
+    pr_int(manager_anim[1]->size);
 }
 
 

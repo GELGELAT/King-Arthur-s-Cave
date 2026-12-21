@@ -1,7 +1,8 @@
+#include "AllocatorAPI.h"
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
-#include "Allocator.h"
+#include "AllocatorStruct.h"
 
 
 Allocator* create_alloc(size_t initial_size)

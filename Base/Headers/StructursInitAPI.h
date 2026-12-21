@@ -2,7 +2,7 @@
 #define STRUCTURS_INIT_API_H
 
 
-
+#include "raylib.h"
 #include "GameTypes.h"
 typedef struct AnimationMainMap AnimationMainMap;
 

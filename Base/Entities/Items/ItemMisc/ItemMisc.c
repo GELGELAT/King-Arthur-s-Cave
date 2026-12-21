@@ -1,4 +1,16 @@
-#include "ItemMisc.h"
+#include "ItemMiscAPI.h"
+#include "AssetsLogicVars.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "PlayerStruct.h"
+#include "AssetsLogicEnumsTypes.h"
+#include <stddef.h>
+#include "MiscScriptsAPI.h"
+#include "PlayerItemAPI.h"
+#include "AnimationsLogicAPI.h"
+#include "ItemSpawnAPI.h"
+#include <stdlib.h>
+#include "TextursLogicAPI.h"
 
 int coins_value[3][2]={{1,3},{4,10},{3,4}};
 int heals_value[3][2] = {{10,20},{40,50},{3,4}};

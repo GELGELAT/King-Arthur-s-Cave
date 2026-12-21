@@ -1,29 +1,17 @@
-#include <stdlib.h> 
 #include "raylib.h"
-
-
-#include "Allocator.h"
-#include "gui_struct.h"
-
-#include "structurs.h"
-#include "UpdaterLogic.h"
-#include "RendererLogic.h"
-#include "GUIRender.h"
-#include "GUICreate.h"
-
-#include "InitializationLogic.h"
-#include "GUIMenusLogic.h"
-
- ///////
-
-
-
-#include <stdio.h>
-#include <time.h>
-
-
-
-
+#include <stdlib.h>
+#include<time.h>
+#include "GameMainStruct.h"
+#include "GUIMainStruct.h"
+#include "GameMiscStruct.h"
+#include "StructursInitAPI.h"
+#include "GUICreateAPI.h"
+#include "InitializationLogicAPI.h"
+#include "GUIMenusLogicAPI.h"
+#include "GUIUpdaterAPI.h"
+#include "GUIRenderAPI.h"
+#include "UpdaterLogicAPI.h"
+#include "RendererLogicAPI.h"
 
 int main(void)
 {
@@ -40,7 +28,7 @@ int main(void)
     main->gui_main=gui_main;
     
     WINDOW_INIT(game_data,gui_main);
-    gui_menu_open(main,MENU_START,false);
+    gui_menu_open(main,MENU_START,true);
     while (!WindowShouldClose())
     {
         switch (gui_main->gui_data->current_menu)

@@ -1,6 +1,24 @@
-#include "InitializationLogic.h"
-#include "GUIInitializationLogic.h"
+#include "InitializationLogicAPI.h"
 
+#include "GameMainStruct.h"
+#include "GameMiscStruct.h"
+#include "GUIMainStruct.h"
+#include "AllocatorStruct.h"
+#include "GameMapsStruct.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "FogLogicAPI.h"
+#include "EnemyLogicAPI.h"
+#include "PlayerStruct.h"
+#include "TextursInitAPI.h"
+#include "AnimationsInitAPI.h"
+#include "PlayerAnimationsAPI.h"
+#include "ActionsTilesLogicAPI.h"
+#include "StructursInitAPI.h"
+#include "MiscScriptsAPI.h"
+#include "GeneratorsAPI.h"
+#include "TextursLogicAPI.h"
+#include "EnemyMiscAPI.h"
+#include "ItemMiscAPI.h"
 
 void WINDOW_INIT(GAME_DATA* game_data, GUI_MAIN* gui_main)
 {

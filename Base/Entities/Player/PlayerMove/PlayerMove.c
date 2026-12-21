@@ -1,4 +1,13 @@
-#include "PlayerMove.h"
+#include "PlayerMoveAPI.h"
+#include "PlayerMoveAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "EnemyStruct.h"
+#include "EnemySpawnAPI.h"
+#include "PlayerStruct.h"
+#include "MiscScriptsAPI.h"
+#include <stdint.h>
+#include "LlistAPI.h"
 
 void player_attaks(GAME_DATA* game_data, GAME_ANIM* game_anim,int enemy_x, int enemy_y)
 {

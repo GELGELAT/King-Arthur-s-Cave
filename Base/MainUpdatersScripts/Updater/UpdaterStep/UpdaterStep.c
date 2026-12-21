@@ -1,4 +1,24 @@
-#include "UpdaterStep.h"
+#include "UpdaterStepAPI.h"
+#include <stdbool.h>
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "LlistAPI.h"
+#include "LlistStruct.h"
+#include "PlayerStruct.h"
+#include "GameVars.h"
+#include "GameMiscStruct.h"
+#include "GameAllEnumsVars.h"
+#include "ActionStruct.h"
+#include "FogLogicAPI.h"
+#include "EnemyLogicAPI.h"
+#include "EnemyMoveAPI.h"
+#include "ActionsTilesLogicAPI.h"
+#include "PlayerItemAPI.h"
+#include "AnimationsLogicAPI.h"
+#include "StructursInitAPI.h"
+#include "ActionsUpdaterLogicAPI.h"
+#include "ItemSpawnAPI.h"
+
 bool enemy_step_flag = false;
 bool card_using_flag = false;
 int player_action_move_dx[] = {0,1,0,-1,0};

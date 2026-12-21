@@ -1,4 +1,16 @@
-#include "structurs.h"
+#include "StructursInitAPI.h"
+#include "GameMainStruct.h"
+#include "GameMapsStruct.h"
+#include "PlayerStruct.h"
+#include "PlayerStruct.h"
+#include <stdlib.h>
+#include "ActionStruct.h"
+#include "AllocatorStruct.h"
+#include "GameMiscStruct.h"
+#include "TexturStruct.h"
+#include "AllocatorAPI.h"
+#include "EnemyVars.h"
+#include "LlistAPI.h"
 
 int enemy_indexes = 0;
 Player* create_player(Allocator* alloc,int start_posX,int start_posY)

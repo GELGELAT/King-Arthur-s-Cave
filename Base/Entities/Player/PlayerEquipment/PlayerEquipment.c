@@ -1,4 +1,15 @@
-#include "PlayerEquipment.h"
+#include "PlayerEquipmentAPI.h"
+#include "PlayerVars.h"
+#include <stdlib.h>
+#include "GameMainStruct.h"
+#include "AnimationStruct.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "PlayerStruct.h"
+#include "ItemLogicVars.h"
+#include "GameVars.h"
+#include "PlayerAnimationsAPI.h"
+
 int equipment_list[10] = {0};
 Vector2* equipment_pos_list[10] = {0};
 //ANIM ARRS

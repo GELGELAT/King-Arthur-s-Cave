@@ -4,6 +4,8 @@
 #include "GameTypes.h"
 #include "AnotherAnimationTypes.h"
 #include "GUIMainType.h"
+#include <stdbool.h>
+
 typedef struct GAME_DATA
 {
     Player *player;

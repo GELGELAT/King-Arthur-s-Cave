@@ -1,4 +1,6 @@
-#include "void_linked_list.h"
+#include "LlistAPI.h"
+#include "LlistStruct.h"
+
 Llist* llist_create(void* data)
 {
     Llist* lst = malloc(sizeof(Llist));

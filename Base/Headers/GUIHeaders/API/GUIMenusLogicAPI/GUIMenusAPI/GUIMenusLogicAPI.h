@@ -3,6 +3,7 @@
 #include "GameMainTypes.h"
 #include "GUIMainType.h"
 #include "GUIEnumType.h"
+#include <stdbool.h>
 
 void gui_menu_open(MAIN *main, GUI_MENU_TYPE menu_opening, bool is_delete_previous);
 
