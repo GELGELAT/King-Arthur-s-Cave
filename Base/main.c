@@ -25,6 +25,8 @@ int main(void)
     GUI_MAIN* gui_main = gui_create_gui_main(40,20);
     GAME_MAIN* game_main= create_game_main();
     MAIN* main = malloc(sizeof(MAIN));
+    main->is_game_init = false;
+    main->is_game_create = true;
     game_main->game_data=game_data;
     game_main->game_anim=game_anim;
     main->game_main=game_main;
@@ -42,10 +44,20 @@ int main(void)
                     ClearBackground(BLACK);
                     GUI_DRAW(gui_main);
                 EndDrawing();
-                if(gui_main->gui_data->current_menu==MENU_GAME&&game_data->is_game_init==false)
+                if(gui_main->gui_data->current_menu==MENU_GAME&&main->is_game_init==false)
                 {
                     game_data->is_game_init=true;
                     GAME_INIT(game_data,50,50,64,game_anim);
+                }
+                else if(main->is_game_create==false)
+                {
+                    game_data = create_game_data();
+                    game_anim = create_game_anim();
+                    main->game_main->game_anim=game_anim;
+                    main->game_main->game_data=game_data;
+                    game_data->misc->monitor_size->monitor_width = gui_main->gui_data->screen_info->screen_size->screen_width;
+                    game_data->misc->monitor_size->monitor_height = gui_main->gui_data->screen_info->screen_size->screen_height;
+                    main->is_game_create= true;
                 }
                 break;
             case MENU_GAME:

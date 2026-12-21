@@ -36,6 +36,7 @@ typedef struct MAIN
 {
     GUI_MAIN* gui_main;
     GAME_MAIN* game_main;
-    
+    bool is_game_init;
+    bool is_game_create;
 }MAIN;
 #endif
