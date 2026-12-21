@@ -13,12 +13,14 @@ typedef struct ActionsMap
     LlistManager*actions_effects_queue;
     char** tiles_glow;
     int current_state;
+    Allocator* alloc;
 }ActionsMap;
 typedef struct EnemyMap
 {
     LlistManager * move_queue;
     LlistManager * enemy_map;
     int** index_map;
+    Allocator* alloc;
 }EnemyMap;
 
 
@@ -26,18 +28,21 @@ typedef struct ItemsMap
 {
     int** index_map;
     LlistManager* items_map;
+    Allocator* alloc;
 }ItemsMap;
 typedef struct FogMap
 {
     char** grid;
     int tilesX;
     int tilesY;
+    Allocator* alloc;
 }FogMap;
 typedef struct CollisionMap
 {
     char** grid;
     int tilesX;
     int tilesY;
+    Allocator* alloc;
 }CollisionMap;
 typedef struct Cell
 {

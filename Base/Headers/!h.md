@@ -35,6 +35,7 @@ Types
 #include "AllocatorType.h"
 #include "GUIMainType.h"
 #include "LlistType.h"
+#include "AllocatorType.h"
 
 ActionsEnumsTypes экшн END и тд
 AssetsLogicEnumsTypes

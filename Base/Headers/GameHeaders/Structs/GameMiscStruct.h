@@ -11,6 +11,7 @@ typedef struct Path
 {
     Vector2 **parents_position_tiles;
     char **visited_tiles;
+    Allocator* alloc;
 
 } Path;
 typedef struct SpeedAnim
