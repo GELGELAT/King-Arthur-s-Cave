@@ -45,4 +45,6 @@ made a small GUI library
 <img width="786" height="585" alt="изображение" src="https://github.com/user-attachments/assets/c2dc7093-0b51-4a88-bf76-e89521436422" />
 ------------------------------------
 dynamic opening and closing of a menu
+------------------------------------
+return to main menu with clean data of game
 
