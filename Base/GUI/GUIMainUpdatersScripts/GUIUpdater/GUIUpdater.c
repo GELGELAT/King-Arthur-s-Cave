@@ -1,26 +1,36 @@
 #include "GUIUpdaterAPI.h"
-#include "GUIMainStruct.h"
+ #include "GameMainStruct.h"
+#include "GUIPlayerUpdaterAPI.h"
+
 #include <stdlib.h>
 #include "LlistAPI.h"
 #include "GUIMainObjStruct.h"
 #include "GUIButtonAPI.h"
 #include "MiscScriptsAPI.h"
 
-void GUI_UPDATE(GUI_MAIN* gui_main)
+void GUI_UPDATE(MAIN* main)
 {
     //gui_menu_manager(gui_main->gui_data,gui_main->gui_anim);
-    gui_menu_objects_updater(gui_main->gui_data,gui_main->gui_anim);
+    gui_menu_objects_updater(main);
+    if(main->is_game_init)
+    {
+        gui_player_state_updater(main);
+    }
+    
 }
 
 
-void gui_menu_objects_updater(GUI_DATA* gui_data, GUI_ANIM* gui_anim)
+void gui_menu_objects_updater(MAIN* main)
 {
+    
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     LlistManager** manager_anim = gui_anim->rendering_levels->current_canvas_map;
     LlistManager*manager_anim_ ;
     for (size_t i = 0; i < RENDERING_LEVEL_AMOUNT; i++)
     {
         manager_anim_=manager_anim[i];
-        llist_activate(manager_anim_,gui_menu_object_update,gui_data,gui_anim);
+        llist_activate(manager_anim_,gui_menu_object_update,main,NULL);
     }
     if(gui_anim->fn)
     {
@@ -29,13 +39,14 @@ void gui_menu_objects_updater(GUI_DATA* gui_data, GUI_ANIM* gui_anim)
         gui_anim->ctx=NULL;
     }
 }
-void gui_menu_object_update(void* obj_,void*gui_data_,void*gui_anim_)
+void gui_menu_object_update(void* obj_,void*main_,void*ctx_)
 {
-    GUI_DATA*gui_data = (GUI_DATA*)gui_data_;
-    GUI_ANIM*gui_anim = (GUI_ANIM*)gui_anim_;
+        MAIN* main = (MAIN*)main_;
+
+    //GUI_ANIM*gui_anim = (GUI_ANIM*)gui_anim_;
     gui_main_obj* obj = (gui_main_obj*)obj_;
     if(obj->obj_type==BUTTON)
     {
-        gui_update_button(obj->object,gui_anim_);
+        gui_update_button(obj->object,main);
     }
 }

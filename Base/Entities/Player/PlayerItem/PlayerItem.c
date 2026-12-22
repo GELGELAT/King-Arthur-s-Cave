@@ -11,15 +11,20 @@
 #include "TextursLogicAPI.h"
 #include "MiscScriptsAPI.h"
 
-Item* player_ground_check(GAME_DATA* game_data,GAME_ANIM* game_anim,int new_x,int new_y)
+Item* player_ground_check(MAIN* main,int new_x,int new_y)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     Item* item =NULL;
     CellsMap* objects_map =game_data->maps->cells_map;
     int** items_indices = game_data->maps->items_map->index_map;
     
     if (items_indices[new_x][new_y] != -1)
     {
-         item = take_item(game_data,game_anim,items_indices[new_x][new_y]);
+         item = take_item(main,items_indices[new_x][new_y]);
     }
     if (item)
     {
@@ -30,10 +35,15 @@ Item* player_ground_check(GAME_DATA* game_data,GAME_ANIM* game_anim,int new_x,in
     return NULL;    
 }
 
-Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
+Item* take_item(MAIN* main,int index)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     Player* player = game_data->player;
-    Item* item = item_get_by_index(game_data,index);
+    Item* item = item_get_by_index(main,index);
     char* item_type = item->item_main->name;
     for (int i = 0; i<4;i++)
     {
@@ -42,7 +52,7 @@ Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
             if (player->player_stats->player_equipment_tier->armor_tier < i+1) 
             {
                 player->player_stats->player_equipment_tier->armor_tier = i+1;
-                apply_equipment(game_data,game_anim,player,ARMOR_CHEST_ASSET,i);
+                apply_equipment(main,player,ARMOR_CHEST_ASSET,i);
                 return item;
             }
             return NULL;
@@ -52,7 +62,7 @@ Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
             if (player->player_stats->player_equipment_tier->sword_tier < i+1)
             {
                 player->player_stats->player_equipment_tier->sword_tier = i+1;
-                apply_equipment(game_data,game_anim,player,WEAPON_ASSET,i);
+                apply_equipment(main,player,WEAPON_ASSET,i);
                 return item;
             }
             return NULL;
@@ -62,7 +72,7 @@ Item* take_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int index)
             if (player->player_stats->player_equipment_tier->HELMET_tier < i+1)
             {
                 player->player_stats->player_equipment_tier->HELMET_tier = i+1;
-                apply_equipment(game_data,game_anim,player,HELMET_ASSET,i);
+                apply_equipment(main,player,HELMET_ASSET,i);
                 return item;
             }
             return NULL;

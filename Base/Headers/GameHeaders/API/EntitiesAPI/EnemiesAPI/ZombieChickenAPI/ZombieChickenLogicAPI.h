@@ -5,7 +5,7 @@
 #include "raylib.h"
 #include "EnemyTypes.h"
 
-bool chicken_zombie_dobble_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path);
+bool chicken_zombie_dobble_move(MAIN* main, Enemy *enemy, Vector2 *path);
 
 
 #endif

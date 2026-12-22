@@ -13,7 +13,7 @@ Vector2 player_head_alignment[10][10] = {0};
 Vector2 player_head_offsets[10][2];
 
 Animation* head_action_anim_list[10];
-void init_head_offsets_and_alignment_animations(GAME_DATA* game_data,GAME_ANIM* game_anim) 
+void init_head_offsets_and_alignment_animations(MAIN* main) 
 {
     //OFFSET
     int center_x = 24;
@@ -32,9 +32,13 @@ void init_head_offsets_and_alignment_animations(GAME_DATA* game_data,GAME_ANIM* 
     player_head_alignment[BREATH][2] = (Vector2){0,0};
     player_head_alignment[BREATH][3] = (Vector2){0,1};
 }
-void init_head_animations(GAME_DATA* game_data,GAME_ANIM* game_anim) 
+void init_head_animations(MAIN* main) 
 {
     
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     game_data->player->player_anim->player_head_animation->ordinary_head_animation=game_anim->animations->player_animation->human_head_animations->human_head_0_animations->ordinary;
     game_data->player->player_anim->player_head_animation->angry_head_animation=game_anim->animations->player_animation->human_head_animations->human_head_0_animations->angry;
     game_data->player->player_anim->player_head_animation->weak_head_animation=game_anim->animations->player_animation->human_head_animations->human_head_0_animations->weak;
@@ -56,8 +60,12 @@ void init_head_animations(GAME_DATA* game_data,GAME_ANIM* game_anim)
     game_data->player->player_anim->player_head_animation->size_x=48;
     game_data->player->player_anim->player_head_animation->size_y=48;
 }
-void update_current_head(GAME_DATA* game_data)
+void update_current_head(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Player* player = game_data->player;
     int current_anim_index = get_current_animation(player->current_animations->current_anim[0]);
     game_data->player->current_animations->current_head_anim[0] = head_action_anim_list[current_anim_index]; //CURR_ANIM

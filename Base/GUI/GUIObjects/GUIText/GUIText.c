@@ -7,8 +7,9 @@
 #include "GUITextStruct.h"
 #include "GUITextAPI.h"
 #include "GUICellsAPI.h"
+ #include "GameMainTypes.h"
 
-GUIText* gui_obj_create_text(GUI_DATA *gui_data,char* txt,
+GUIText* gui_obj_create_text(MAIN* main,char* txt,
     Vector2 start_rel_pos, Vector2 end_rel_pos,
     int font_size,
     Color color )
@@ -19,8 +20,8 @@ GUIText* gui_obj_create_text(GUI_DATA *gui_data,char* txt,
     text->color=color;
     text->text = txt;
     text->pos=alloc_alloc(alloc,sizeof(TextPos ));
-    text->pos->start=gui_from_rel_pos_to_screen_pos(gui_data,start_rel_pos);
-    text->pos->end=gui_from_rel_pos_to_screen_pos(gui_data,end_rel_pos);
+    text->pos->start=gui_from_rel_pos_to_screen_pos(main,start_rel_pos);
+    text->pos->end=gui_from_rel_pos_to_screen_pos(main,end_rel_pos);
     text->font_size=font_size;
     return text;
 }
@@ -57,4 +58,12 @@ void gui_deleter_text(void *txt_)
 {
     GUIText* txt = (GUIText*)txt_;
     destroy_allocator(txt->alloc);
+}
+
+char* gui_int_to_str(int value) 
+{
+    char *buf = malloc(32);
+    if (!buf) return NULL;
+    snprintf(buf, 32, "%d", value);
+    return buf;
 }

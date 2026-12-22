@@ -4,11 +4,11 @@
 #include "GameMainTypes.h"
 
 
-void init_head_offsets_and_alignment_animations(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void init_head_offsets_and_alignment_animations(MAIN* main);
 
-void init_head_animations(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void init_head_animations(MAIN* main);
 
-void update_current_head(GAME_DATA *game_data);
+void update_current_head(MAIN* main);
 
 
 

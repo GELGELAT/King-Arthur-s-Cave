@@ -3,11 +3,12 @@
 #include "AllocatorAPI.h"
 #include "GUIMainObjType.h"
 #include "GUIMainObjStruct.h"
-#include "GUIMainStruct.h"
+ 
 #include "LlistAPI.h"
 #include "GUITextAPI.h"
 #include "GUIButtonAPI.h"
 #include "GUIBoxAPI.h"
+#include "GameMainStruct.h"
 
 gui_main_obj* gui_vobj_create_gui_obj(void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_TYPE menu_type,RENDERING_LEVEL_IN_GUI render_level)
 {
@@ -20,8 +21,11 @@ gui_main_obj* gui_vobj_create_gui_obj(void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_
     obj->render_level = render_level;
     return obj;
 }
-void gui_vobj_append(GUI_DATA*gui_data,void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_TYPE menu_type,RENDERING_LEVEL_IN_GUI render_level)
+void gui_vobj_append(MAIN* main,void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_TYPE menu_type,RENDERING_LEVEL_IN_GUI render_level)
 {
+ 
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+
     gui_main_obj* obj=gui_vobj_create_gui_obj(obj_,obj_type,menu_type,render_level);
     llist_append(gui_data->obj_maps->objects_map,obj);
 }

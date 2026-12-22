@@ -1,16 +1,26 @@
 #include "GUIRenderAPI.h"
-#include "GUIMainStruct.h"
+ #include "GameMainStruct.h"
+
 #include <stdlib.h>
 #include "LlistAPI.h"
 #include "GUIVObjectAPI.h"
 
-void GUI_DRAW(GUI_MAIN *gui_main)
+void GUI_DRAW(MAIN* main)
 {
-    gui_render_canvas(gui_main->gui_data,gui_main->gui_anim);
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+    GUI_MAIN*gui_main=main->gui_main;
+    gui_render_canvas(main);
 }
 
-void gui_render_canvas(GUI_DATA*gui_data,GUI_ANIM*gui_anim)
+void gui_render_canvas(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     LlistManager** manager=gui_anim->rendering_levels->current_canvas_map;
     for (size_t i = 0; i < 4; i++)
     {

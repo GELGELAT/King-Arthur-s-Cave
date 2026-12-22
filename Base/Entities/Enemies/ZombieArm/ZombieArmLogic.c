@@ -17,8 +17,10 @@
  
 #include "ActionsUpdaterLogicAPI.h"
 
-bool arm_zombie_jump_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
+bool arm_zombie_jump_move(MAIN* main,Enemy* enemy,Vector2* path)
 {
+
+    GAME_DATA*game_data=main->game_main->game_data;
 
 
         
@@ -38,7 +40,7 @@ bool arm_zombie_jump_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
             enemy->enemy_misc->next_move = path[1];
             Action* preparation = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_without_moving_none,action_preparation_none,START,-1,-1,
                     &enemy->enemy_position->position_pixels->pos_pixels,path[1],path[1],1,1,1);
-            append_action_to_actions_map(game_data,preparation);
+            append_action_to_actions_map(main,preparation);
             return true;
             
             
@@ -60,7 +62,7 @@ bool arm_zombie_jump_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
             &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,1,1,5);
             moving1->queue->ending_action = attack;
             attack->queue->ending_action =moving2;
-            append_action_to_actions_map(game_data,moving1);
+            append_action_to_actions_map(main,moving1);
             enemy->enemy_misc->activated = false;
             enemy->enemy_characteristics->enemy_stamina->stamina-=4;
             return true;
@@ -96,7 +98,7 @@ bool arm_zombie_jump_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
 
             Action* moving1 = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_forward_none,action_moving_none,END,-1,-1,
             &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,1,1,5);
-            append_action_to_actions_map(game_data,moving1);
+            append_action_to_actions_map(main,moving1);
             enemy->enemy_misc->activated = false;
             enemy->enemy_characteristics->enemy_stamina->stamina-=4;
             return true;
@@ -122,7 +124,7 @@ bool arm_zombie_jump_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
             &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,1,1,5);
             moving1->queue->ending_action = attack;
             attack->queue->ending_action =moving2;
-            append_action_to_actions_map(game_data,moving1);
+            append_action_to_actions_map(main,moving1);
             enemy->enemy_misc->activated = false;
             enemy->enemy_characteristics->enemy_stamina->stamina-=4;
             return true;

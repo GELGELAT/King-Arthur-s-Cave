@@ -14,11 +14,13 @@
 #include "ItemSpawnAPI.h"
 #include "GameVars.h"
 
-void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
+void draw_enemy_fn(void*enemy_,void *main_, void *ctx_)
 {
+        MAIN* main = (MAIN*)main_;
+
+
     Enemy* cur_enemy = (Enemy*)enemy_;
-    GAME_DATA* game_data=(GAME_DATA*)game_data_;
-    GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
+
     if (cur_enemy->current_animation != NULL)
     {
         //cur_enemy->current_animation = &cur_enemy->enemy_animations->breathe;
@@ -30,16 +32,21 @@ void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
         draw_animation(cur_enemy->enemy_current_effects->current_attack_animation[0],(Vector2){pos_x-cur_enemy->enemy_animations_effects->effect_attack->alignment_x,pos_y-cur_enemy->enemy_animations_effects->effect_attack->alignment_y},cur_enemy->enemy_animations_effects->effect_attack->size_x,cur_enemy->enemy_animations_effects->effect_attack->size_y,4,0,WHITE);
     }
 }
-void draw_enemy(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void draw_enemy(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+
     EnemyMap* enemy_map = game_data->maps->enemy_map;
     LlistManager * move_queue= enemy_map->move_queue;
-    llist_activate(move_queue,draw_enemy_fn,game_data,game_anim);
+    llist_activate(move_queue,draw_enemy_fn,main,NULL);
 }
 
-void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2)
+void draw_item(MAIN* main,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2)
 {
     
+    GAME_DATA*game_data=main->game_main->game_data;
+
     int** item_index_map = game_data->maps->items_map->index_map;
     int index_item = item_index_map[(int)y][(int)x];
     //print_int_map(game_data,item_index_map);
@@ -47,7 +54,7 @@ void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,in
     {
         return;
     }
-    Item* item = item_get_by_index(game_data,index_item);
+    Item* item = item_get_by_index(main,index_item);
     Animation* anim = item->cur_anim;
     int textur_id = item->item_main->textur_index;
     int pos_index = item->item_main->pos_index;
@@ -70,7 +77,7 @@ void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,in
     {
         if (objects[1]==coins_texturs[i])
         {
-            any_coins_draw(game_anim, pos_1,i,textur_id,pos_index);
+            any_coins_draw(main, pos_1,i,textur_id,pos_index);
         }
         else if (objects[1]==heals_texturs[i])
         {
@@ -84,10 +91,12 @@ void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,in
 
 }
 
-void player_draw(GAME_DATA *game_data)
+void player_draw(MAIN* main)
 {
 
      
+    GAME_DATA*game_data=main->game_main->game_data;
+
             //pr_int(cur_enemy->current_animation->texture.id);
     Player* player = game_data->player;
     int pos_player_x = player->player_pos->position_pixels->pos_pixels.x-player->player_anim->player_action_animation->alignment_x;
@@ -104,9 +113,11 @@ void player_draw(GAME_DATA *game_data)
 
 }
 int rand_pos[4][2] = {{0,0},{0,32},{32,0},{32,32}};
-void any_coins_draw(GAME_ANIM* game_anim, Vector2 pos,int coins_type, int frame_index,int pos_index)
+void any_coins_draw(MAIN* main, Vector2 pos,int coins_type, int frame_index,int pos_index)
 {
 
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+ 
     
     Texture2D coins_list = game_anim->texturs->items_texturs->misc_texturs->coins_texturs->coins;
     if (coins_type == SMALL_TYPE)

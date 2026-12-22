@@ -18,8 +18,10 @@ int experience_value[3][2]={{10,20},{40,50},{3,4}};
 char** thing[3] = {coins_texturs,heals_texturs,experience_texturs};
 int (*thing_value[3])[2] ={coins_value,heals_value,experience_value};
 
-void item_throw(GAME_DATA* game_data,GAME_ANIM* game_anim,char* item_type,int start_x,int start_y)
+void item_throw(MAIN* main,char* item_type,int start_x,int start_y)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+
 
     char** col_map = game_data->maps->collision_map->grid;
     int** items_map = game_data->maps->items_map->index_map;
@@ -45,14 +47,14 @@ void item_throw(GAME_DATA* game_data,GAME_ANIM* game_anim,char* item_type,int st
 
     if (vectors_comparison(finded_pos,game_data->player->player_pos->position_tiles->pos_tiles))
     {
-        spawn_item(game_data,game_anim,finded_pos.x,finded_pos.y,item_type);
-        Item* item = player_ground_check(game_data,game_anim,finded_pos.x,finded_pos.y);
-        delete_from_item_anim_queue(game_data,game_anim,item);
-        delete_from_items_map(game_data,item);
+        spawn_item(main,finded_pos.x,finded_pos.y,item_type);
+        Item* item = player_ground_check(main,finded_pos.x,finded_pos.y);
+        delete_from_item_anim_queue(main,item);
+        delete_from_items_map(main,item);
     }
     else
     {
-        spawn_item(game_data,game_anim,finded_pos.x,finded_pos.y,item_type);
+        spawn_item(main,finded_pos.x,finded_pos.y,item_type);
     }
     
 }
@@ -116,8 +118,11 @@ int* get_item_type_textur_type(char* item_type)
     return NULL;
 }
 
-void equipments_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void equipments_rand_spawn(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+
+
     CellsMap* map =game_data->maps->cells_map;
     bool pos_find = false;
     int pos_x,pos_y;
@@ -143,7 +148,7 @@ void equipments_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
                         rand_pos = rand_pos_within(tilesX,tilesY,items_spawn_zones[i][1],items_spawn_zones[i][0],mode[i]);
                         pos_x = rand_pos.x;
                         pos_y = rand_pos.y;
-                        if (col_map[pos_x][pos_y] != 'w' &&col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
+                        if (col_map[pos_x][pos_y] != 'r'&&col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
                         {
                             if (col_map[pos_x][pos_y] == 'w')
                             {
@@ -156,7 +161,7 @@ void equipments_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
                         
                     }
                     char** item_type = items_type[j];
-                    spawn_item(game_data,game_anim,pos_x,pos_y,item_type[k]);
+                    spawn_item(main,pos_x,pos_y,item_type[k]);
                     
                     pos_find = false;
                 }

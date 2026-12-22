@@ -12,9 +12,13 @@
 #include "LlistAPI.h"
 #include "AnimationsLogicAPI.h"
 
-void spawn_enemy(GAME_ANIM *game_anim,GAME_DATA *game_data,int pos_x, int pos_y,int enemy_index, int enemy_type,int skin) //поставить в колизии s и в обьекты имя и в индексы индекс
+void spawn_enemy(MAIN* main,int pos_x, int pos_y,int enemy_index, int enemy_type,int skin) //поставить в колизии s и в обьекты имя и в индексы индекс
 {
     
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     char** colis_map = game_data->maps->collision_map->grid;
     colis_map[pos_x][pos_y] = 's';
     
@@ -23,9 +27,9 @@ void spawn_enemy(GAME_ANIM *game_anim,GAME_DATA *game_data,int pos_x, int pos_y,
     index_map[pos_x][pos_y] = enemy_index;
     
 
-    Enemy* enemy = create_enemy(game_anim,enemy_index,enemy_type,pos_x,pos_y,skin); 
+    Enemy* enemy = create_enemy(main,enemy_index,enemy_type,pos_x,pos_y,skin); 
     
-    append_enemy_to_queue(game_data,game_anim,enemy,ENEMY_MAP);
+    append_enemy_to_queue(main,enemy,ENEMY_MAP);
     
     CellsMap* objects_map = game_data->maps->cells_map;
     objects_map->cells[pos_x][pos_y]->objects[2] = enemy->enemy_main->name;
@@ -40,8 +44,12 @@ int enemy_defens[4] = {2,3,4,5};
 
 
 
-Enemy* create_enemy(GAME_ANIM* game_anim,int enemy_indexes,int enemy_type,int start_posX,int start_posY,int skin)
+Enemy* create_enemy(MAIN* main,int enemy_indexes,int enemy_type,int start_posX,int start_posY,int skin)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Allocator*alloc = create_alloc(sizeof(Enemy)
     +sizeof(EnemyMisc)+sizeof(EnemyMain)+sizeof(EnemyStats)+sizeof(EnemyCharacteristics)+sizeof(EnemyPos)
     +sizeof(EnemyTilesPos)+sizeof(EnemyPixelsPos)+sizeof(EnemyAnimations)
@@ -221,8 +229,12 @@ Enemy* create_enemy(GAME_ANIM* game_anim,int enemy_indexes,int enemy_type,int st
     return enemy;
 }
 
-void append_enemy_to_queue(GAME_DATA *game_data, GAME_ANIM* game_anim,Enemy *enemy, int map_index)
+void append_enemy_to_queue(MAIN* main,Enemy *enemy, int map_index)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     EnemyMap *enemy_map = game_data->maps->enemy_map;
     LlistManager*current_map;
     if (map_index == ENEMY_MAP)
@@ -236,7 +248,7 @@ void append_enemy_to_queue(GAME_DATA *game_data, GAME_ANIM* game_anim,Enemy *ene
     {
         current_map = enemy_map->move_queue;
         llist_append(current_map,enemy);
-        append_to_anim_enemy_list_updater(game_data,game_anim,enemy);
+        append_to_anim_enemy_list_updater(main,enemy);
     }
 }
 
@@ -258,8 +270,12 @@ void enemy_deleter(void* enemy_)
     Allocator* alloc = enemy->alloc;
     destroy_allocator(alloc);
 }
-void delete_from_enemy_map(GAME_DATA* game_data,int id,ENEMY_QUEUE_ pool_id)
+void delete_from_enemy_map(MAIN* main,int id,ENEMY_QUEUE_ pool_id)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     EnemyMap *enemy_map=game_data->maps->enemy_map;
     LlistManager* manager;
     if(pool_id==ENEMY_MAP)

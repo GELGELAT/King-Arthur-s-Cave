@@ -6,16 +6,16 @@
 
 Texturs *create_texturs_struct(Allocator *alloc);
 
-void texturs_init(GAME_ANIM *game_anim);
+void texturs_init(MAIN* main);
 
-void mics_items_textur_init(GAME_ANIM *game_anim);
+void mics_items_textur_init(MAIN* main);
 
-void equipment_textur_init(GAME_ANIM *game_anim);
+void equipment_textur_init(MAIN* main);
 
-void enemies_textur_init(GAME_ANIM *game_anim);
+void enemies_textur_init(MAIN* main);
 
-void player_textur_init(GAME_ANIM *game_anim);
+void player_textur_init(MAIN* main);
 
-void tiles_textur_init(GAME_ANIM *game_anim);
-void effects_textur_init(GAME_ANIM *game_anim);
+void tiles_textur_init(MAIN* main);
+void effects_textur_init(MAIN* main);
 #endif

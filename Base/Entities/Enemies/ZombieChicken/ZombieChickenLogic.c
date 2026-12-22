@@ -17,9 +17,13 @@
  
 #include "ActionsUpdaterLogicAPI.h"
 
-bool chicken_zombie_dobble_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
+bool chicken_zombie_dobble_move(MAIN* main,Enemy* enemy,Vector2* path)
 {
 
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int rand = rand_num_within(0,9);
     if (rand >=5)
     {
@@ -54,7 +58,7 @@ bool chicken_zombie_dobble_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
                 &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,1,1,5);
                 attack2->queue->ending_action=moving2;
 
-                append_action_to_actions_map(game_data,attack1);
+                append_action_to_actions_map(main,attack1);
                 enemy->enemy_characteristics->enemy_stamina->stamina-=4;
             }
             else if (vectors_comparison(player_pos,path[1]) && col_map[(int)path[0].x][(int)path[0].y] != 'm')
@@ -96,7 +100,7 @@ bool chicken_zombie_dobble_move(GAME_DATA* game_data,Enemy* enemy,Vector2* path)
                 Action* moving1 = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_back_none,action_moving_none,END,-1,-1,
                 &enemy->enemy_position->position_pixels->pos_pixels,new_tile_attack ,old_tile_attack,1,1,5);
                 attack1->queue->ending_action=moving1;
-                append_action_to_actions_map(game_data,moving);
+                append_action_to_actions_map(main,moving);
                 enemy->enemy_characteristics->enemy_stamina->stamina-=2;
             }
             

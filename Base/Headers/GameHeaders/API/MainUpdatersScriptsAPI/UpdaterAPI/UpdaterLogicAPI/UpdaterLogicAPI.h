@@ -8,11 +8,11 @@
 
 
 
-void GAME_UPDATE(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void GAME_UPDATE(MAIN* main);
 
-void game_update(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void game_update(MAIN* main);
 
-void update_animations(GAME_ANIM *game_anim);
+void update_animations(MAIN* main);
 
 #endif
 

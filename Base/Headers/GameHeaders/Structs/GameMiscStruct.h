@@ -2,6 +2,7 @@
 #define MISC_STRUCT_H
 #include "raylib.h"
 
+
 typedef struct MonitorSize
 {
     int monitor_width;

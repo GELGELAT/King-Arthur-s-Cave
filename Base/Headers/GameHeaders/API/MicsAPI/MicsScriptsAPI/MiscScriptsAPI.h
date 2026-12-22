@@ -9,19 +9,19 @@
 
 
 int rand_num_within(int min, int max);
-void print_collision_map(GAME_DATA *game_data);
+void print_collision_map(MAIN* main);
 
-void print_objects_map(GAME_DATA *game_data);
+void print_objects_map(MAIN* main);
 
-void print_char_map(GAME_DATA *game_data, char **map);
+void print_char_map(MAIN* main, char **map);
 
-void print_vectors_map(GAME_DATA *game_data);
+void print_vectors_map(MAIN* main);
 
 void print_vector_arr(Vector2 *path, int amount);
 
 bool vectors_comparison(Vector2 first_vector, Vector2 second_vector);
 
-void print_int_map(GAME_DATA *game_data, int **map);
+void print_int_map(MAIN* main, int **map);
 
 void pr_int(int x);
 

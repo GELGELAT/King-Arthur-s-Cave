@@ -4,7 +4,7 @@
 #include "GameMainTypes.h"
 #include "AnimationTypes.h"
 
-void update_all_animations(GAME_ANIM *game_anim);
+void update_all_animations(MAIN* main);
 
 void update_animation(Animation *anim);
 

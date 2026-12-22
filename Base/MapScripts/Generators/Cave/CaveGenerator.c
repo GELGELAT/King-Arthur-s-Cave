@@ -16,8 +16,12 @@ adjacent_walls_map* create_adjacent_walls_map(Allocator* alloc,int tilesX,int ti
     return adjacent_walls_map;
 }
 
-void build_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_walls_map)
+void build_adjacent_walls_map(MAIN* main,adjacent_walls_map* adjacent_walls_map)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int dx[] = {0,1,1,1,0,-1,-1,-1};
     int dy[] = {-1,-1,0,1,1,1,0,-1};
     char** map =game_data->maps->collision_map->grid;
@@ -48,8 +52,12 @@ void build_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_
         }
     }
 }
-void print_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_walls_map)
+void print_adjacent_walls_map(MAIN* main,adjacent_walls_map* adjacent_walls_map)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     for (int x = 0;x<tilesX;x++)
@@ -63,8 +71,12 @@ void print_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_
     }
 }
 
-void random_filling(GAME_DATA *game_data)
+void random_filling(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     float percentage_fill = 0.4; //0,4
     float percentage_filling = 0.4;//0.4
 
@@ -100,8 +112,12 @@ void random_filling(GAME_DATA *game_data)
     }
 }
 
-void cellular_smoothing(GAME_DATA* game_data,adjacent_walls_map* adjacent_walls_map)
+void cellular_smoothing(MAIN* main,adjacent_walls_map* adjacent_walls_map)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     int death_limit = 2;

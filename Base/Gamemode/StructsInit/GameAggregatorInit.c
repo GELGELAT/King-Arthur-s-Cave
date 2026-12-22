@@ -8,6 +8,7 @@
 #include "PlayerStruct.h"
 #include "TexturStruct.h"
 #include "AnimationStructursInitAPI.h"
+#include "StructursStruct.h"
 
 GAME_DATA* create_game_data()
 {
@@ -15,13 +16,15 @@ GAME_DATA* create_game_data()
     Allocator* alloc_data = create_alloc(1024);
     Allocator* alloc_struct = create_alloc(1024);
     Allocator* alloc_path = create_alloc(1024);
-    Allocator* alloc = create_alloc(sizeof(GAME_DATA)+sizeof(Maps)+sizeof(Allocators)+sizeof(Misc)+sizeof(MonitorSize));
+    Allocator* alloc = create_alloc(sizeof(GAME_DATA)+sizeof(Maps)+sizeof(Allocators)+sizeof(Misc)+sizeof(MonitorSize)+sizeof(Structurs ));
     GAME_DATA* game_data = alloc_alloc(alloc,sizeof(GAME_DATA));
+    
+
     game_data->alloc=alloc;
     Maps* maps = alloc_alloc(alloc,sizeof(Maps));
     Allocators* allocs = alloc_alloc(alloc,sizeof(Allocators));
     Misc* misc = alloc_alloc(alloc,sizeof(Misc));
-    
+    game_data->struc=alloc_alloc(alloc,sizeof(Structurs ));
     game_data->maps = maps;
     game_data->allocators = allocs;
     game_data->misc = misc;
@@ -29,7 +32,6 @@ GAME_DATA* create_game_data()
     game_data->allocators->alloc_data = alloc_data; 
     game_data->allocators->alloc_misc = alloc_path; 
     game_data->allocators->alloc_struct=alloc_struct;
-    game_data->is_game_init=false;
     return game_data;
 }
 

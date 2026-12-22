@@ -1,8 +1,10 @@
 #include "raylib.h"
 #include <stdlib.h>
 #include<time.h>
+#include "GUIEnumType.h"
+
 #include "GameMainStruct.h"
-#include "GUIMainStruct.h"
+ 
 #include "GameMiscStruct.h"
  
 #include "GUICreateAPI.h"
@@ -20,34 +22,35 @@ int main(void)
 {
     srand((unsigned int)time(NULL));
 
-    GAME_DATA* game_data = create_game_data();
+    GAME_DATA*game_data = create_game_data();
     GAME_ANIM* game_anim = create_game_anim();
     GUI_MAIN* gui_main = gui_create_gui_main(40,20);
     GAME_MAIN* game_main= create_game_main();
     MAIN* main = malloc(sizeof(MAIN));
     main->is_game_init = false;
     main->is_game_create = true;
+    main->sys_mode=START_MODE;
     game_main->game_data=game_data;
     game_main->game_anim=game_anim;
     main->game_main=game_main;
     main->gui_main=gui_main;
     
-    WINDOW_INIT(game_data,gui_main);
-    gui_menu_open(main,MENU_START,true);
+    WINDOW_INIT(main);
+    gui_menu_open(main,MENU_START,true,START_MODE);
     while (!WindowShouldClose())
     {
-        switch (gui_main->gui_data->current_menu)
+        switch (main->sys_mode)
         {
-            case MENU_START:
-                GUI_UPDATE(gui_main);
+            case START_MODE:
+                GUI_UPDATE(main);
                 BeginDrawing();
                     ClearBackground(BLACK);
-                    GUI_DRAW(gui_main);
+                    GUI_DRAW(main);
                 EndDrawing();
                 if(gui_main->gui_data->current_menu==MENU_GAME&&main->is_game_init==false)
                 {
-                    game_data->is_game_init=true;
-                    GAME_INIT(game_data,50,50,64,game_anim);
+                    main->is_game_init=true;
+                    //GAME_INIT(main,50,50,64);  
                 }
                 else if(main->is_game_create==false)
                 {
@@ -60,33 +63,33 @@ int main(void)
                     main->is_game_create= true;
                 }
                 break;
-            case MENU_GAME:
-                GAME_UPDATE(game_data,game_anim);
-                GUI_UPDATE(gui_main);
+            case GAME_MODE:
+                GAME_UPDATE(main);
+                GUI_UPDATE(main);
                 BeginDrawing();
                     BeginMode2D(game_data->misc->camera);
                         ClearBackground(BLACK);
-                        GAME_DRAW(game_data,game_anim);
+                        GAME_DRAW(main);
                     EndMode2D();
-                    GUI_DRAW(gui_main);
+                    GUI_DRAW(main);
                 EndDrawing();
                 
                 break;
-            case MENU_PAUSE:
-                GUI_UPDATE(gui_main);
+            case PAUSE_MODE:
+                GUI_UPDATE(main);
                 BeginDrawing();
                     BeginMode2D(game_data->misc->camera);
                         ClearBackground(BLACK);
-                        GAME_DRAW(game_data,game_anim);
+                        GAME_DRAW(main);
                     EndMode2D();
-                    GUI_DRAW(gui_main);
+                    GUI_DRAW(main);
                 EndDrawing();
-                if(gui_main->gui_data->current_menu==MENU_START)
+                if(main->sys_mode==START_MODE)
                 {
                     clear_all_data_anim(main);
                 }
                 break;
-            case MENU_EXIT:
+            case EXIT_MODE:
                 return 0;
         }
         

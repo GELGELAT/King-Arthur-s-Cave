@@ -2,7 +2,7 @@
 #define UPDATER_CAMERA_API_H
 #include "GameMainTypes.h"
 
-void camera_updater(GAME_DATA *game_data);
+void camera_updater(MAIN* main);
 
 #endif
 

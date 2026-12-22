@@ -52,8 +52,12 @@ int rand_num_within(int min, int max)
     return num;
 }
 
-void print_collision_map(GAME_DATA* game_data)
+void print_collision_map(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     char **map = game_data->maps->collision_map->grid;
     
     int tilesX = game_data->maps->cells_map->tilesX;
@@ -68,8 +72,12 @@ void print_collision_map(GAME_DATA* game_data)
     }
 }
 
-void print_objects_map(GAME_DATA* game_data)
+void print_objects_map(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     CellsMap* map = game_data->maps->cells_map;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
@@ -87,8 +95,12 @@ void print_objects_map(GAME_DATA* game_data)
         printf("\n");
     }
 }
-void print_char_map(GAME_DATA* game_data,char** map)
+void print_char_map(MAIN* main,char** map)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     for (int x = 0; x < tilesX; x++)
@@ -101,8 +113,12 @@ void print_char_map(GAME_DATA* game_data,char** map)
     }
 }
 
-void print_vectors_map(GAME_DATA* game_data)
+void print_vectors_map(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Vector2** map = game_data->misc->path->parents_position_tiles;
         int tilesX = game_data->maps->cells_map->tilesX;
         int tilesY = game_data->maps->cells_map->tilesY;
@@ -142,8 +158,12 @@ bool vectors_comparison(Vector2 first_vector,Vector2 second_vector)
     return 0;
 }
 
-void print_int_map(GAME_DATA* game_data,int** map)
+void print_int_map(MAIN* main,int** map)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     for (int x = 0; x < tilesX; x++)

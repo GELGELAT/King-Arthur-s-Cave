@@ -7,10 +7,10 @@
 #include "EnemyTypes.h"
 
 
-void clear_visited_tiles(GAME_DATA *game_data);
+void clear_visited_tiles(MAIN* main);
 
-Vector2 *path_finding(Allocator *alloc_path, GAME_DATA *game_data, Enemy *enemy, int mode);
+Vector2 *path_finding(Allocator *alloc_path, MAIN* main, Enemy *enemy, int mode);
 
-Vector2 *restore_path(Allocator *alloc_path, GAME_DATA *game_data, Enemy *enemy, int player_pos_x, int player_pos_y);
+Vector2 *restore_path(Allocator *alloc_path, MAIN* main, Enemy *enemy, int player_pos_x, int player_pos_y);
 #endif
 

@@ -7,8 +7,13 @@
 #include "AssetsLogicEnumsTypes.h"
 #include "LlistAPI.h"
 
-void update_all_animations(GAME_ANIM* game_anim)
+void update_all_animations(MAIN* main)
 {
+    
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     LlistManager* anim_map = game_anim->maps->animation_main_map->anim_main_map;
     llist_activate(anim_map,vanim_manager_updater,NULL,NULL);
 }

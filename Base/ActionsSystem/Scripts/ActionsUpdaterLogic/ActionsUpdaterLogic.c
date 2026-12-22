@@ -34,26 +34,35 @@ int action_breath_none[2] ={BREATH,NONE};
 int action_preparation_none[2] ={PREPARATION,NONE};
 
 
-void main_action_map_updater(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void main_action_map_updater(MAIN* main)
 {
+    
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    
     LlistManager * llist_manag = game_data->maps->actins_map->actions_main_queue;
     llist_check_and_delete_or_activate(llist_manag
         ,action_fill_check,action_deleter,action_activation
-    ,game_data,game_anim);
+    ,main,NULL);
 }
 
 
 
 
-void effects_action_map_updater(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void effects_action_map_updater(MAIN* main)
 {
+        GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+ 
     LlistManager * llist_manag = game_data->maps->actins_map->actions_effects_queue;
     llist_check_and_delete_or_activate(llist_manag
         ,action_fill_check,action_deleter,action_activation
-    ,game_data,game_anim);
+    ,main,NULL);
 }
-void append_action_to_actions_map(GAME_DATA* game_data,Action* action)
+void append_action_to_actions_map(MAIN* main,Action* action)
 {
+        GAME_DATA*game_data=main->game_main->game_data;
+
     ActionsMap* action_maps = game_data->maps->actins_map;
     int map_number = action->flow;
 

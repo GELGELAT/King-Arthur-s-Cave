@@ -7,6 +7,7 @@
 AnimationMainMap* create_animation_main_map(GAME_ANIM* game_anim)
 {
 
+
     AnimationMainMap* animation_main_map = alloc_alloc(game_anim->alloc,sizeof(AnimationMainMap));
     animation_main_map->anim_main_map = llist_manager_create();
     return animation_main_map;

@@ -8,8 +8,13 @@
 #include "LlistAPI.h"
 
 
-void enemies_finding(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void enemies_finding(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     char** col_map = game_data->maps->collision_map->grid;
     int** id_map = game_data->maps->enemy_map->index_map;
 
@@ -55,7 +60,7 @@ void enemies_finding(GAME_DATA* game_data,GAME_ANIM* game_anim)
                         int current_id = id_map[current_pos_x][current_pos_y];
                         Enemy* enemy = llist_find(game_data->maps->enemy_map->enemy_map,
                         enemy_map_match_id,(void*)(intptr_t)current_id);
-                        append_enemy_to_queue(game_data,game_anim,enemy,2);
+                        append_enemy_to_queue(main,enemy,2);
 
                     }
                 }
@@ -105,7 +110,7 @@ char enemy_activation(char** col_map,int current_pos_x,int current_pos_y,int rel
         Vector2 current_absolut_pos = queue[head][0];
         Vector2 current_relative_pos = queue[head][1];
         head+=1;
-        if (col_map[(int)current_absolut_pos.x][(int)current_absolut_pos.y]=='w' )
+        if (col_map[(int)current_absolut_pos.x][(int)current_absolut_pos.y]=='w')
         {
 
             return 's';

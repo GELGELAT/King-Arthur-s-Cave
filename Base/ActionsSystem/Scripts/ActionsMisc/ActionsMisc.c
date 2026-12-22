@@ -4,12 +4,14 @@
 #include "ActionsEnumsTypes.h"
 #include "EnemyStruct.h"
 #include "ActionStruct.h"
-#include "GameMainTypes.h"
+#include "GameMainStruct.h"
 #include "AllocatorAPI.h"
 #include "ActionWithoutAPI.h"
 #include "ActionRandomAPI.h"
 #include "ActionForwardAPI.h"
 #include "ActionBackAPI.h"
+ 
+
 int current_direction = 0;
 void player_animation_direction(int directing_x,int directing_y,Player* player)
 {
@@ -99,32 +101,32 @@ bool action_fill_check(void* data_)
     }
     return true;
 }
-void action_activation(void* action_,void* game_data_,void* game_anim_)
+void action_activation(void* action_,void* main_,void* ctx_)
 {
 
     Action* current_action = (Action*)action_;
-    GAME_DATA* game_data = (GAME_DATA*)game_data_;
-    GAME_ANIM* game_anim =(GAME_ANIM*)game_anim_;
+    MAIN* main = (MAIN*)main_;
+ 
     
     int* movement_type = current_action->main->movement_type;
     if (movement_type[0] == WITHOUT_MOVING)
     {
-        without_movement_action_update(game_data,game_anim,current_action);
+        without_movement_action_update(main,current_action);
         
     }
     else if (movement_type[0] == FORWARD)
     {
-        forward_movement_action_update(game_data,game_anim,current_action);
+        forward_movement_action_update(main,current_action);
         
     }
     else if (movement_type[0] == BACK)
     {
-        back_movement_action_update(game_data,game_anim,current_action);
+        back_movement_action_update(main,current_action);
         
     }
     else if (movement_type[0] == RANDOM_MOVING)
     {
-        random_movement_action_update(game_data,game_anim,current_action);
+        random_movement_action_update(main,current_action);
         
     }
     

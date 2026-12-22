@@ -25,24 +25,37 @@
 #include "EnemyMiscAPI.h"
 #include "AllocatorAPI.h"
 
-void enemies_moving(GAME_DATA* game_data,GAME_ANIM* game_anim)
+#include "GUIMenusLogicAPI.h"
+
+void enemies_moving(MAIN* main)
 {
+    
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     LlistManager* enemy_move_queue = game_data->maps->enemy_map->move_queue;
-    llist_activate(enemy_move_queue,enemy_moving,game_data,game_anim);
+    llist_activate(enemy_move_queue,enemy_moving,main,NULL);
 
 }
 
-void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
+void enemy_moving(void* enemy_,void *main_, void *ctx_)
 {
+    MAIN* main=(MAIN*)main_;
+
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Enemy* enemy = (Enemy*)enemy_;
-    GAME_DATA* game_data=(GAME_DATA*)game_data_;
-    GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
+    
+    //GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
     Allocator* alloc_path = create_alloc(1024*1024);
     int** id_map = game_data->maps->enemy_map->index_map;
     CellsMap* objecta_map = game_data->maps->cells_map;
     char** col_map = game_data->maps->collision_map->grid;
-    Vector2* persecution_path = path_finding(alloc_path,game_data,enemy,PERSECUTION_MODE);
-    Vector2* search_path = path_finding(alloc_path,game_data,enemy,SEARCH_MODE);
+    Vector2* persecution_path = path_finding(alloc_path,main,enemy,PERSECUTION_MODE);
+    Vector2* search_path = path_finding(alloc_path,main,enemy,SEARCH_MODE);
     Vector2* path = persecution_path;
 
     
@@ -72,7 +85,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
     }
     if (enemy->enemy_animations->skin == CHICKEN_ZOMBIE && enemy->enemy_main->name == enemy_texturs[0])
     {
-        bool move = chicken_zombie_dobble_move(game_data,enemy,path);
+        bool move = chicken_zombie_dobble_move(main,enemy,path);
         if (move)
         {
             destroy_allocator(alloc_path);
@@ -83,7 +96,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
     
     else if (enemy->enemy_animations->skin == ARM_ZOMBIE && enemy->enemy_main->name == enemy_texturs[0])
     {
-        bool move = arm_zombie_jump_move(game_data,enemy,path);
+        bool move = arm_zombie_jump_move(main,enemy,path);
         if (move)
         {
             destroy_allocator(alloc_path);
@@ -93,7 +106,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
     }
     else if (enemy->enemy_animations->skin == RESETTER_ZOMBIE && enemy->enemy_main->name == enemy_texturs[2])
     {
-        bool move = zombie_revival_move(game_data,enemy,path);
+        bool move = zombie_revival_move(main,enemy,path);
         if (move)
         {
             //pr_int(444);
@@ -124,7 +137,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
             &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,ENEMY_WALK_SPEED_ANIM);
             attack1->queue->ending_action=moving1;
 
-            append_action_to_actions_map(game_data,attack1);
+            append_action_to_actions_map(main,attack1);
         }
         else
         {
@@ -135,14 +148,14 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
             &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,ENEMY_WALK_SPEED_ANIM);
             attack1->queue->ending_action=moving1;
 
-            append_action_to_actions_map(game_data,attack1);
+            append_action_to_actions_map(main,attack1);
         }
         
         
-        //enemy_attack(game_data,enemy);
+        //enemy_attack(main,enemy);
         
     }
-    else if (game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='m')
+    else if (game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='m'||game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='r')
     {
         
         if (enemy->enemy_animations->skin == CHICKEN_ZOMBIE || enemy->enemy_animations->skin == ARM_ZOMBIE)
@@ -174,7 +187,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
         //pr_int(enemy->enemy_main->index);
         Action* moving = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_forward_none,action_moving_none,END,-1,-1,
                 &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,2,ENEMY_WALK_SPEED_ANIM);
-        append_action_to_actions_map(game_data,moving);
+        append_action_to_actions_map(main,moving);
 
     }
     destroy_allocator(alloc_path);
@@ -182,11 +195,15 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
     
 }
 
-void enemy_attack(GAME_DATA* game_data,Enemy* enemy)
+void enemy_attack(MAIN* main,Enemy* enemy)
 {
     //enemy->current_animation[0] = &enemy->enemy_animations->attack;
     //pr_int(enemy->current_animation->currentFrame);
     
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     
     pr_int_with_text(game_data->player->player_stats->player_characteristics->heal_points,"player hp");
 
@@ -199,12 +216,19 @@ void enemy_attack(GAME_DATA* game_data,Enemy* enemy)
         damage_after_def =0;
     }
     game_data->player->player_stats->player_characteristics->heal_points = player_heals - damage_after_def;
+    
+
+            
     pr_int_with_text(game_data->player->player_stats->player_characteristics->heal_points,"player hp");
     //enemy->current_animation[0] = &enemy->enemy_animations->breathe;
 
 }
-void enemy_fast_attack(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy_attacker,Enemy* enemy_accepting)
+void enemy_fast_attack(MAIN* main,Enemy* enemy_attacker,Enemy* enemy_accepting)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     //enemy->current_animation[0] = &enemy->enemy_animations->attack;
     //pr_int(enemy->current_animation->currentFrame);
     if (enemy_accepting != NULL)
@@ -220,7 +244,7 @@ void enemy_fast_attack(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy_at
             damage_after_def =1;
         }
         enemy_accepting->enemy_characteristics->heal_points = enemy_heals - damage_after_def;
-        //enemy_life_check(game_data,game_anim,enemy_accepting,enemy_accepting->enemy_position->position_tiles->pos_tiles.x,enemy_accepting->enemy_position->position_tiles->pos_tiles.y);
+        //enemy_life_check(main,game_anim,enemy_accepting,enemy_accepting->enemy_position->position_tiles->pos_tiles.x,enemy_accepting->enemy_position->position_tiles->pos_tiles.y);
     }
     else
     {

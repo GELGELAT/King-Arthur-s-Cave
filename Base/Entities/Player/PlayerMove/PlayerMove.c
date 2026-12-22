@@ -9,8 +9,13 @@
 #include <stdint.h>
 #include "LlistAPI.h"
 
-void player_attaks(GAME_DATA* game_data, GAME_ANIM* game_anim,int enemy_x, int enemy_y)
+void player_attaks(MAIN* main,int enemy_x, int enemy_y)
 {
+
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
     
     EnemyMap* enemy_map = game_data->maps->enemy_map;
