@@ -7,7 +7,6 @@
 #include "ActionsMiscAPI.h"
 #include "ActionStruct.h"
 #include "LlistAPI.h"
- 
 
 //MOVEMENT
 int movement_without_moving_none[2]= {WITHOUT_MOVING,NONE};
@@ -40,7 +39,7 @@ void main_action_map_updater(MAIN* main)
     
     GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-
+    
     LlistManager * llist_manag = game_data->maps->actins_map->actions_main_queue;
     llist_check_and_delete_or_activate(llist_manag
         ,action_fill_check,action_deleter,action_activation

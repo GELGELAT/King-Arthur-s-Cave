@@ -11,6 +11,7 @@ void gui_draw_text(void *text_);
 char *gui_misc_get_txt(char *txt_);
 
 void gui_deleter_text(void *txt_);
+char* gui_int_to_str(int value);
 
 #endif
 

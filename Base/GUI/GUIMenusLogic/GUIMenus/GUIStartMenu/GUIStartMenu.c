@@ -7,6 +7,9 @@
 #include <stddef.h>
 #include "GUIVObjectAPI.h"
 #include "GUIMenusLogicAPI.h"
+#include "InitializationLogicAPI.h"
+
+
 void gui_menu_create_start(MAIN* main)
 {
     GUI_MAIN*gui_main=main->gui_main;
@@ -25,7 +28,7 @@ void gui_menu_create_start(MAIN* main)
     char* play_txt=gui_misc_get_txt("Play");
     GUIButton* start_btn = gui_obj_create_button(main,
     (Vector2){14,8},(Vector2){26,10},
-    play_txt,gui_btn_open_game,main,RED,50);
+    play_txt,gui_btn_open_story_game,main,RED,50);
     gui_vobj_append(main,start_btn,BUTTON,MENU_START,RENDERING_LEVEL_FIRST);
 
     //// КНОПКА НАСТРОЙКИ
@@ -61,10 +64,13 @@ void gui_btn_sex_game(void* main_)
 {
     //pr_float(123);
 }
-void gui_btn_open_game(void* main_)
+void gui_btn_open_story_game(void* main_)
 {
     MAIN* main=(MAIN*)main_;
-    gui_menu_open(main,MENU_GAME,true,GAME_MODE);
+    GAME_INIT(main,50,50,64);
+    gui_menu_open(main,MENU_STORY,true,START_MODE);
+
+    //gui_menu_open(main,MENU_GAME,true,GAME_MODE);
 }
 void gui_btn_exit(void* main_)
 {

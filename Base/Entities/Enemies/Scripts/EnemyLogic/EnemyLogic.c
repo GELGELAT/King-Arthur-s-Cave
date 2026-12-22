@@ -110,7 +110,7 @@ char enemy_activation(char** col_map,int current_pos_x,int current_pos_y,int rel
         Vector2 current_absolut_pos = queue[head][0];
         Vector2 current_relative_pos = queue[head][1];
         head+=1;
-        if (col_map[(int)current_absolut_pos.x][(int)current_absolut_pos.y]=='w' )
+        if (col_map[(int)current_absolut_pos.x][(int)current_absolut_pos.y]=='w')
         {
 
             return 's';

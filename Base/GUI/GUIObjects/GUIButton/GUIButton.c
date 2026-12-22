@@ -46,6 +46,8 @@ GUIButton* gui_obj_create_button(MAIN* main,
         btn->btn_text->text->font_size=real_font_size-1;
     }
     btn->ctx =ctx;
+    btn->btn_info->dinamic_txt = NULL;
+    btn->btn_info->btn_click->dinamic_txt = false;
     return btn;
 }
 
@@ -68,6 +70,10 @@ void gui_update_button(void *btn_,void*main_)
         gui_anim->fn=btn->fn;
         gui_anim->ctx=btn->ctx;
         
+    }
+    if(btn->btn_info->btn_click->dinamic_txt)
+    {
+        btn->fn(btn->ctx);
     }
 }
 void gui_draw_button(void *btn_) 

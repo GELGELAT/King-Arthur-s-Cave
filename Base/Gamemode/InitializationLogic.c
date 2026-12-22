@@ -24,6 +24,8 @@
 #include "PlayerStructursInitAPI.h"
 #include "MapsStructursInitAPI.h"
 #include "ActionStructursInitAPI.h"
+#include "StructursAPI.h"
+#include "StructursTypes.h"
 
 void WINDOW_INIT(MAIN* main)
 {
@@ -35,12 +37,13 @@ void GAME_INIT(MAIN* main,int tilesX, int tilesY, int tileSize)
 }
 void game_data_init(MAIN* main,int tilesX, int tilesY, int tileSize)
 {
-    structurs_init(main,tilesX,  tilesY,  tileSize);
+    structurs_initialization(main,tilesX,  tilesY,  tileSize);
     cave_init(main);
     spawn_pos_init(main);
     map_objects_init(main);
     items_init(main);
     enemy_init(main);
+    structurs_spawn(main);
     fog_init(main);
     player_review(main);
     enemies_finding(main);
@@ -70,7 +73,7 @@ void anim_speed_init(MAIN* main,float player_speed_move)
     
 }
 
-void structurs_init(MAIN* main,int tilesX, int tilesY, int tileSize)
+void structurs_initialization(MAIN* main,int tilesX, int tilesY, int tileSize)
 {
     texturs_init(main);
     anim_init(main);
@@ -87,6 +90,7 @@ void structurs_init(MAIN* main,int tilesX, int tilesY, int tileSize)
     path_init(main);
     items_map_init(main);
     init_actions_tiles_queue(main);
+        structurs_init(main);
 
     
 

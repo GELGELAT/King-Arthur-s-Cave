@@ -1,5 +1,6 @@
 #include "GUIUpdaterAPI.h"
  #include "GameMainStruct.h"
+#include "GUIPlayerUpdaterAPI.h"
 
 #include <stdlib.h>
 #include "LlistAPI.h"
@@ -11,6 +12,11 @@ void GUI_UPDATE(MAIN* main)
 {
     //gui_menu_manager(gui_main->gui_data,gui_main->gui_anim);
     gui_menu_objects_updater(main);
+    if(main->is_game_init)
+    {
+        gui_player_state_updater(main);
+    }
+    
 }
 
 

@@ -13,6 +13,8 @@
 #include <stdlib.h>
 #include "MiscScriptsAPI.h"
 #include "GUIDiedMenuAPI.h"
+#include "GUIWinMenuAPI.h"
+#include "GUIStoryMenuAPI.h"
 
 
 ///логика выбора текущего окна меню
@@ -43,9 +45,19 @@ void gui_menu_create(MAIN* main,GUI_MENU_TYPE menu)
     }
     else if (menu == MENU_DIED)
     {
+        
         gui_menu_create_died_menu(main);
     }
-    
+    else if (menu == MENU_WIN)
+    {
+        
+        gui_menu_create_win_menu(main);
+    }
+    else if (menu == MENU_STORY)
+    {
+        
+        gui_menu_create_story_menu(main);
+    }
 }
 bool gui_menu_is_init(MAIN* main,GUI_MENU_TYPE menu)
 {
@@ -97,7 +109,6 @@ void gui_menu_manager(MAIN* main,GUI_MENU_TYPE menu_opening ,bool is_delete)
         gui_menu_manager_activate,main,NULL);
     gui_anim->current_menu =new_menu;
 
-    pr_int(manager_anim[1]->size);
 }
 
 

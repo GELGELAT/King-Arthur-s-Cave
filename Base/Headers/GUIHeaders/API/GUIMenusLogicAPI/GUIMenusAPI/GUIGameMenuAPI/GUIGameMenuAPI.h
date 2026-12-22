@@ -6,6 +6,7 @@
 void gui_menu_create_game(MAIN *main);
 
 void gui_btn_open_pause_menu(void *main_);
+void gui_btn_dinamic_txt(void* main_);
 
 
 #endif

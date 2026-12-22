@@ -92,7 +92,7 @@ Vector2* path_finding(Allocator* alloc_path,MAIN* main,Enemy* enemy,int mode)
                 parent_map[new_x][new_y] = (Vector2){current_x,current_y};
                 return restore_path(alloc_path,main,enemy,new_x,new_y);
             }
-            else if ( mode == 1 &&colid_map[new_x][new_y] != 'w'&& colid_map[new_x][new_y] != 'b' && visited_map[new_x][new_y] != '1')
+            else if ( mode == 1 &&colid_map[new_x][new_y] != 'w'&& colid_map[new_x][new_y] != 'b' && visited_map[new_x][new_y] != '1'&& visited_map[new_x][new_y] != 'r')
             {
                 
                 queue[tail] = (Vector2){new_x,new_y};
@@ -100,7 +100,7 @@ Vector2* path_finding(Allocator* alloc_path,MAIN* main,Enemy* enemy,int mode)
                 parent_map[new_x][new_y] = (Vector2){current_x,current_y};
                 visited_map[new_x][new_y] = '1';
             }
-            else if (mode == 2 && colid_map[new_x][new_y] != 'w'&& colid_map[new_x][new_y] != 'b' && visited_map[new_x][new_y] != '1' && colid_map[new_x][new_y] != 'm')
+            else if (mode == 2 && colid_map[new_x][new_y] != 'w'&& colid_map[new_x][new_y] != 'b' && visited_map[new_x][new_y] != '1' && colid_map[new_x][new_y] != 'm'&& visited_map[new_x][new_y] != 'r')
             {
                 queue[tail] = (Vector2){new_x,new_y};
                 tail+=1;

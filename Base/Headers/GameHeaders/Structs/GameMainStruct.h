@@ -8,6 +8,7 @@
 #include "GUIEnumType.h"
 #include "AllocatorType.h"
 #include "LlistType.h"
+#include "StructursTypes.h"
 
 typedef struct RenderingLevels
 {
@@ -75,6 +76,7 @@ typedef struct GAME_DATA
     Allocators *allocators;
     Misc *misc;
     Allocator* alloc;
+    Structurs* struc;
 } GAME_DATA;
 
 typedef struct GAME_ANIM

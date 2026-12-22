@@ -7,6 +7,7 @@
 #include <stddef.h>
 #include "GUIVObjectAPI.h"
 #include "GUIMenusLogicAPI.h"
+#include "MiscScriptsAPI.h"
 
 
 void gui_menu_create_pause(MAIN* main)

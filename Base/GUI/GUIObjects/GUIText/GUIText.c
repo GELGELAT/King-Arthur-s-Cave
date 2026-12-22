@@ -59,3 +59,11 @@ void gui_deleter_text(void *txt_)
     GUIText* txt = (GUIText*)txt_;
     destroy_allocator(txt->alloc);
 }
+
+char* gui_int_to_str(int value) 
+{
+    char *buf = malloc(32);
+    if (!buf) return NULL;
+    snprintf(buf, 32, "%d", value);
+    return buf;
+}

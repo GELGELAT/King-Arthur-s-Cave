@@ -50,7 +50,7 @@ int main(void)
                 if(gui_main->gui_data->current_menu==MENU_GAME&&main->is_game_init==false)
                 {
                     main->is_game_init=true;
-                    GAME_INIT(main,50,50,64);  
+                    //GAME_INIT(main,50,50,64);  
                 }
                 else if(main->is_game_create==false)
                 {

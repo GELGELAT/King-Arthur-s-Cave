@@ -6,7 +6,7 @@ void gui_menu_create_start(MAIN *main);
 
 void gui_btn_sex_game(void *main_);
 
-void gui_btn_open_game(void *main_);
+void gui_btn_open_story_game(void *main_);
 
 void gui_btn_exit(void *gui_data_);
 

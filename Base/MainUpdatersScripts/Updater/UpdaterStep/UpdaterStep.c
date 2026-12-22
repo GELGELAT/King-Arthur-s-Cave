@@ -19,6 +19,7 @@
 
 #include "ActionsUpdaterLogicAPI.h"
 #include "ItemSpawnAPI.h"
+#include "StructursStruct.h"
 
 bool enemy_step_flag = false;
 bool card_using_flag = false;
@@ -165,6 +166,10 @@ void moves_actions_logic(MAIN* main,int* player_step_direction)
         if ((map[new_tile_x][new_tile_y] == 'b'))
         {
             
+        }
+        if ((map[new_tile_x][new_tile_y] == 'r'))
+        {
+            main->game_main->game_data->struc->rope->info->is_take=true;
         }
         if ((map[new_tile_x][new_tile_y] == 's'))
         {

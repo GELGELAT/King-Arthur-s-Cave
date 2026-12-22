@@ -155,7 +155,7 @@ void enemy_moving(void* enemy_,void *main_, void *ctx_)
         //enemy_attack(main,enemy);
         
     }
-    else if (game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='m')
+    else if (game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='m'||game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='r')
     {
         
         if (enemy->enemy_animations->skin == CHICKEN_ZOMBIE || enemy->enemy_animations->skin == ARM_ZOMBIE)
@@ -216,11 +216,9 @@ void enemy_attack(MAIN* main,Enemy* enemy)
         damage_after_def =0;
     }
     game_data->player->player_stats->player_characteristics->heal_points = player_heals - damage_after_def;
-    if(game_data->player->player_stats->player_characteristics->heal_points<=0)
-    {
-            gui_menu_open(main,MENU_DIED,true,PAUSE_MODE);
+    
 
-    }
+            
     pr_int_with_text(game_data->player->player_stats->player_characteristics->heal_points,"player hp");
     //enemy->current_animation[0] = &enemy->enemy_animations->breathe;
 

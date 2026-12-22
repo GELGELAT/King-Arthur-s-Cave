@@ -19,7 +19,7 @@ void game_data_init(MAIN* main, int tilesX, int tilesY, int tileSize);
 
 void window_init(MAIN* main);
 
-void structurs_init(MAIN* main, int tilesX, int tilesY, int tileSize);
+void structurs_initialization(MAIN* main, int tilesX, int tilesY, int tileSize);
 
 void anim_init(MAIN* main);
 

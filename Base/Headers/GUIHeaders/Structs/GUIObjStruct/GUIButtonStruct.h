@@ -11,6 +11,7 @@ typedef struct ButtonColorInfo
 } ButtonColorInfo;
 typedef struct ButtonClickInfo
 {
+    bool dinamic_txt;
     bool hovered;
     bool clicked;
 } ButtonClickInfo;
@@ -18,6 +19,7 @@ typedef struct ButtonInfo
 {
     ButtonClickInfo* btn_click;
     ButtonColorInfo* btn_color;
+    void* dinamic_txt;
 } ButtonInfo;
 
 typedef struct ButtonText

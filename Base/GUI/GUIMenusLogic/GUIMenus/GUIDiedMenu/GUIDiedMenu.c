@@ -16,7 +16,7 @@ void gui_menu_create_died_menu(MAIN* main)
     ////ЗАТЕМНЕНИЕ ЭКРАНА
     GUIBox* darker_box = gui_obj_create_box(main,
     (Vector2){0,0},(Vector2){40,20},
-    (Color){0,0,0,100});
+    (Color){0,0,0,60});
     gui_vobj_append(main,darker_box,BOX,MENU_DIED,RENDERING_LEVEL_ZERO);
     ////СООБЩЕНИЕ СМЕРТИ
     GUIBox* name_box = gui_obj_create_box(main,
@@ -26,14 +26,14 @@ void gui_menu_create_died_menu(MAIN* main)
 
     char* name_txt=gui_misc_get_txt("YOU DIED");
     GUIText* name_text = gui_obj_create_text(main,name_txt,
-    (Vector2){14,8},(Vector2){26,10}
+    (Vector2){3,2},(Vector2){37,7}
     ,100,GOLD);
     gui_vobj_append(main,name_text,TEXT,MENU_DIED,RENDERING_LEVEL_SECOND);
 
     //// КНОПКА СТАТИСТИКА
     char* txt_settings=gui_misc_get_txt("  Stats  ");
     GUIButton* btn_settings = gui_obj_create_button(main,
-    (Vector2){14,11},(Vector2){26,13},
+    (Vector2){14,8},(Vector2){26,10},
     txt_settings,NULL,NULL,RED,FULL_BUTTON);
     gui_vobj_append(main,btn_settings,BUTTON,MENU_DIED,RENDERING_LEVEL_FIRST);
 

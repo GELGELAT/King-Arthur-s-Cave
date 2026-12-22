@@ -123,7 +123,7 @@ void enemies_rand_spawn(MAIN* main)
                     pos_y = rand_pos.y;
                                         iter_find++;
 
-                    if (col_map[pos_x][pos_y] != 'w' && col_map[pos_x][pos_y] != 's' && col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
+                    if (col_map[pos_x][pos_y] != 'w' &&col_map[pos_x][pos_y] != 'r' && col_map[pos_x][pos_y] != 's' && col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
                     {
                         pos_find = true;
                         iter_find=0;
