@@ -73,10 +73,7 @@ Texturs *create_texturs_struct(Allocator *alloc)
 }
 void texturs_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     game_anim->texturs = create_texturs_struct(game_anim->anim_alloc);
     tiles_textur_init(main);
     mics_items_textur_init(main);
@@ -88,10 +85,8 @@ void texturs_init(MAIN* main)
 
 void mics_items_textur_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+  
     Texture2D exp_texturs = LoadTexture("Texturs/Items/Misc/exp.png");
     Texture2D heal_texturs = LoadTexture("Texturs/Items/Misc/heal.png");
     Texture2D coins_texturs = LoadTexture("Texturs/Items/Misc/coins.png");
@@ -112,10 +107,8 @@ void mics_items_textur_init(MAIN* main)
 }
 void equipment_textur_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     Texture2D armor_texturs = LoadTexture("Texturs/Equipment/Armor/armor.png");
 
     game_anim->texturs->items_texturs->equipment_texturs->armors_texturs->armors = armor_texturs;
@@ -133,10 +126,7 @@ void equipment_textur_init(MAIN* main)
 }
 void enemies_textur_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Texture2D skeleton_texturs = LoadTexture("Texturs/Enemies/Skeleton/Skeleton.png");
 
     game_anim->texturs->enemies_texturs->skeleton_enemies_textur->skeleton_texturs = skeleton_texturs;
@@ -154,10 +144,8 @@ void enemies_textur_init(MAIN* main)
 }
 void player_textur_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     Texture2D player_human = LoadTexture("Texturs/Player/player_human.png");
     Texture2D head_human = LoadTexture("Texturs/Player/heads.png");
     game_anim->texturs->player_texturs->player_human->human_textur = player_human;
@@ -166,10 +154,7 @@ void player_textur_init(MAIN* main)
 
 void tiles_textur_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Texture2D ground_floor_texturs = LoadTexture("Texturs/Tiles/floors_ground.png");
     Texture2D ground_wall_texturs = LoadTexture("Texturs/Tiles/walls_ground.png");
     game_anim->texturs->world_texturs->tiles_texturs->wall_texturs->ground_wall = ground_wall_texturs;
@@ -189,10 +174,8 @@ void tiles_textur_init(MAIN* main)
 
 void effects_textur_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     Texture2D weapon_attacks = LoadTexture("Texturs/Effects/Attack/AttacksEffect.png");
     game_anim->texturs->effects_texturs->weapon_effects->weapon_attacks = weapon_attacks;
 }

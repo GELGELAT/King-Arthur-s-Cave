@@ -8,9 +8,7 @@
 void clear_visited_tiles(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     char** visited_map = game_data->misc->path->visited_tiles;
@@ -31,9 +29,7 @@ Vector2* path_finding(Allocator* alloc_path,MAIN* main,Enemy* enemy,int mode)
 {
 
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     clear_visited_tiles(main);
     int start_posX = enemy->enemy_position->position_tiles->pos_tiles.x;
     int start_posY = enemy->enemy_position->position_tiles->pos_tiles.y;
@@ -121,9 +117,6 @@ int amount;
 Vector2* restore_path(Allocator* alloc_path, MAIN* main, Enemy* enemy, int player_pos_x, int player_pos_y)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Vector2 **parent_map = game_data->misc->path->parents_position_tiles;
 
     // не нашли

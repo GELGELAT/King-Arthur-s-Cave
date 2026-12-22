@@ -42,10 +42,10 @@ int main(void)
         switch (main->sys_mode)
         {
             case START_MODE:
-                GUI_UPDATE(gui_main);
+                GUI_UPDATE(main);
                 BeginDrawing();
                     ClearBackground(BLACK);
-                    GUI_DRAW(gui_main);
+                    GUI_DRAW(main);
                 EndDrawing();
                 if(gui_main->gui_data->current_menu==MENU_GAME&&main->is_game_init==false)
                 {

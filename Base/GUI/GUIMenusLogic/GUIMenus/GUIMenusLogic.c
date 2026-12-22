@@ -49,10 +49,8 @@ void gui_menu_create(MAIN* main,GUI_MENU_TYPE menu)
 }
 bool gui_menu_is_init(MAIN* main,GUI_MENU_TYPE menu)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
+    
     GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
     return gui_data->menus_info->is_menu_init[menu];
 }
@@ -60,8 +58,7 @@ bool gui_menu_is_init(MAIN* main,GUI_MENU_TYPE menu)
 //соберает окно которое будет отрисовываться
 void gui_menu_manager(MAIN* main,GUI_MENU_TYPE menu_opening ,bool is_delete)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
+  
     GUI_DATA*gui_data=main->gui_main->gui_data;
     GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
@@ -107,10 +104,8 @@ void gui_menu_manager(MAIN* main,GUI_MENU_TYPE menu_opening ,bool is_delete)
 bool gui_menu_manager_match(void *obj_, void *main_)
 {
         MAIN* main = (MAIN*)main_;
-   GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
+
     GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
 
     gui_main_obj* obj = (gui_main_obj*)obj_;
@@ -121,9 +116,7 @@ bool gui_menu_manager_match(void *obj_, void *main_)
 void gui_menu_manager_activate(void *obj_, void *main_, void *ctx_)
 {
          MAIN* main = (MAIN*)main_;
-   GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
+
     GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
     //GUI_DATA*gui_data = (GUI_DATA*)gui_data_;

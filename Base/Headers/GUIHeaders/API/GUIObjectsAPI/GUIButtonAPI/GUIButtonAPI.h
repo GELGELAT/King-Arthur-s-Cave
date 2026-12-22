@@ -2,6 +2,8 @@
 #define GUI_BUTTON_API_H
 
 #include "GUIMainType.h"
+#include "GameMainTypes.h"
+
 #include "raylib.h"
 #include "GUIButtonType.h"
 

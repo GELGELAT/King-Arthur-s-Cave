@@ -40,12 +40,11 @@ void main_action_map_updater(MAIN* main)
     
     GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     LlistManager * llist_manag = game_data->maps->actins_map->actions_main_queue;
     llist_check_and_delete_or_activate(llist_manag
         ,action_fill_check,action_deleter,action_activation
-    ,game_data,game_anim);
+    ,main,NULL);
 }
 
 
@@ -55,19 +54,16 @@ void effects_action_map_updater(MAIN* main)
 {
         GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
     LlistManager * llist_manag = game_data->maps->actins_map->actions_effects_queue;
     llist_check_and_delete_or_activate(llist_manag
         ,action_fill_check,action_deleter,action_activation
-    ,game_data,game_anim);
+    ,main,NULL);
 }
 void append_action_to_actions_map(MAIN* main,Action* action)
 {
         GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     ActionsMap* action_maps = game_data->maps->actins_map;
     int map_number = action->flow;
 

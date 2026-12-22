@@ -28,8 +28,7 @@ void init_equipment_animations(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     armor_list[0] = &game_anim->animations->items_animation->equipment_animation->armors_animation->wooden_armor_no_line;
     armor_list[1] = &game_anim->animations->items_animation->equipment_animation->armors_animation->leather_armor_no_line;
     armor_list[2] = &game_anim->animations->items_animation->equipment_animation->armors_animation->iron_armor_no_line;
@@ -149,9 +148,7 @@ void apply_equipment(MAIN* main,Player* player,int item_type,int index)
 void update_equipment_pos(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     Player* player = game_data->player;
     int current_anim_index = get_current_animation(player->current_animations->current_anim[0]);
     Vector2 current_player_pos=game_data->player->player_pos->position_pixels->pos_pixels;

@@ -2,7 +2,7 @@
 #define GUI_TEXT_API_H
 #include "raylib.h"
 #include "GUITextType.h"
-#include "GUIMainType.h"
+#include "GameMainTypes.h"
 
 
 GUIText *gui_obj_create_text(MAIN* main, char *txt, Vector2 start_rel_pos, Vector2 end_rel_pos, int font_size, Color color);

@@ -48,7 +48,6 @@ void game_data_init(MAIN* main,int tilesX, int tilesY, int tileSize)
 void window_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
     GUI_MAIN*gui_main=main->gui_main;
     InitWindow(800,600,"tishanooboos");
     
@@ -94,10 +93,8 @@ void structurs_init(MAIN* main,int tilesX, int tilesY, int tileSize)
 }
 void anim_init(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
     game_anim->animations = create_animations_struct(game_anim->anim_alloc);
@@ -106,9 +103,7 @@ void anim_init(MAIN* main)
 void path_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+  
 
 
     int tilesX = game_data->maps->cells_map->tilesX;
@@ -120,9 +115,7 @@ void path_init(MAIN* main)
 void items_map_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+  
 
 
     int tilesX = game_data->maps->cells_map->tilesX;
@@ -139,9 +132,7 @@ void allcator_init(MAIN* main)
 void player_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
 
 
     Player* player = create_player(game_data->misc->monitor_size->monitor_width/2,game_data->misc->monitor_size->monitor_height/2);
@@ -152,9 +143,7 @@ void player_init(MAIN* main)
 void cells_map_init(MAIN* main,int tilesX, int tilesY, int tileSize)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
 
 
     CellsMap* cells_map = create_cells_map(tilesX,tilesY,tileSize);
@@ -167,9 +156,7 @@ void cells_map_init(MAIN* main,int tilesX, int tilesY, int tileSize)
 void camera_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
     Camera2D camera = { 0 };
@@ -184,9 +171,7 @@ void camera_init(MAIN* main)
 void spawn_pos_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
     int dx[] = {0,0,1,1,1,0,-1,-1,-1};
@@ -215,9 +200,7 @@ void spawn_pos_init(MAIN* main)
 void collision_map_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
 
@@ -228,9 +211,7 @@ void action_map_init(MAIN* main)
 {
 
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
 
 
     ActionsMap* map = create_action_map(game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
@@ -239,14 +220,12 @@ void action_map_init(MAIN* main)
 void fog_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
     FogMap* fog_map = create_fog_map(game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);
     game_data->maps->fog_map = fog_map;
-    map_in_fog(game_data);
+    map_in_fog(main);
 
 }
 
@@ -260,9 +239,7 @@ void map_objects_init(MAIN* main)
 {
 
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
     char** collision_map = game_data->maps->collision_map->grid;
@@ -303,9 +280,7 @@ void map_objects_init(MAIN* main)
 void enemy_map_init(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
 
     EnemyMap* map = create_enemy_map(10,game_data->maps->cells_map->tilesX,game_data->maps->cells_map->tilesY);

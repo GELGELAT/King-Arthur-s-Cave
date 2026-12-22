@@ -16,9 +16,7 @@ void GUI_UPDATE(MAIN* main)
 
 void gui_menu_objects_updater(MAIN* main)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
+    
     GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
     LlistManager** manager_anim = gui_anim->rendering_levels->current_canvas_map;

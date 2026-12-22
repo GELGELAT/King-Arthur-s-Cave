@@ -23,10 +23,8 @@ gui_main_obj* gui_vobj_create_gui_obj(void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_
 }
 void gui_vobj_append(MAIN* main,void* obj_,GUI_OBJ_TYPE obj_type,GUI_MENU_TYPE menu_type,RENDERING_LEVEL_IN_GUI render_level)
 {
-    GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
+ 
     GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
     gui_main_obj* obj=gui_vobj_create_gui_obj(obj_,obj_type,menu_type,render_level);
     llist_append(gui_data->obj_maps->objects_map,obj);

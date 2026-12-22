@@ -2,6 +2,7 @@
 #define GUI_UPDATER_API_H
 
 #include "GUIMainType.h"
+ #include "GameMainTypes.h"
 
 void GUI_UPDATE(MAIN* main);
 

@@ -41,7 +41,7 @@ void enemies_moving(MAIN* main)
 
 void enemy_moving(void* enemy_,void *main_, void *ctx_)
 {
-    MAIN* main=(GAME_DATA*)main_;
+    MAIN* main=(MAIN*)main_;
 
     GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;

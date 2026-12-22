@@ -39,9 +39,7 @@ void after_step(MAIN* main)
 void enemies_actions_logic(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
     if (game_data->maps->actins_map->actions_main_queue->size ==0)
     {   
         if (enemy_step_flag)
@@ -53,9 +51,7 @@ void enemies_actions_logic(MAIN* main)
 void player_actions_logic(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     if (game_data->maps->actins_map->actions_main_queue->size ==0&&enemy_step_flag == false) //пока нет активных действий
     {
         
@@ -68,9 +64,7 @@ void player_actions_logic(MAIN* main)
 void card_actions_logic(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     if(IsKeyPressed(KEY_ONE) && game_data->maps->actins_map->current_state == 0)
     {
         
@@ -95,9 +89,7 @@ void card_actions_logic(MAIN* main)
 void moves_actions_logic(MAIN* main,int* player_step_direction)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     if (game_data->maps->actins_map->current_state == 1)
     {
         return;

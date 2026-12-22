@@ -24,9 +24,7 @@
 void random_movement_action_update( MAIN* main,Action* action)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
     
     int during_type = action->main->during_type;
@@ -156,7 +154,7 @@ void random_movement_action_update( MAIN* main,Action* action)
                             Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             int enemy_x = (int)enemy->enemy_position->position_tiles->pos_tiles.x;
                             int enemy_y = (int)enemy->enemy_position->position_tiles->pos_tiles.y;
-                            items_drop(main,game_anim,enemy,(int)enemy_x,(int)enemy_y);
+                            items_drop(main,enemy,(int)enemy_x,(int)enemy_y);
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;

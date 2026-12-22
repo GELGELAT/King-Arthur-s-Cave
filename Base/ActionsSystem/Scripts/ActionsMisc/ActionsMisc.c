@@ -106,10 +106,7 @@ void action_activation(void* action_,void* main_,void* ctx_)
 
     Action* current_action = (Action*)action_;
     MAIN* main = (MAIN*)main_;
-    GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
     
     int* movement_type = current_action->main->movement_type;
     if (movement_type[0] == WITHOUT_MOVING)

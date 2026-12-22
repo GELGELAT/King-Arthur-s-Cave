@@ -21,9 +21,7 @@ int (*thing_value[3])[2] ={coins_value,heals_value,experience_value};
 void item_throw(MAIN* main,char* item_type,int start_x,int start_y)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
     char** col_map = game_data->maps->collision_map->grid;
     int** items_map = game_data->maps->items_map->index_map;
@@ -123,9 +121,7 @@ int* get_item_type_textur_type(char* item_type)
 void equipments_rand_spawn(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
     CellsMap* map =game_data->maps->cells_map;
     bool pos_find = false;

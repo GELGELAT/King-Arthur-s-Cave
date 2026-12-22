@@ -12,6 +12,7 @@
 
 
 
+#include "GameMainTypes.h"
 
 
 

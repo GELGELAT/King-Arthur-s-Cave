@@ -21,9 +21,7 @@ bool arm_zombie_jump_move(MAIN* main,Enemy* enemy,Vector2* path)
 {
 
     GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
 
         
     if (vectors_comparison(path[0],(Vector2){-1,-1}))

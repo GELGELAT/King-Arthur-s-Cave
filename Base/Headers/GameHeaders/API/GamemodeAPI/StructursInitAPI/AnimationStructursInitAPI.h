@@ -5,5 +5,5 @@
 #include "GameMainTypes.h"
 
 
-AnimationMainMap* create_animation_main_map(MAIN* main);
+AnimationMainMap* create_animation_main_map(GAME_ANIM* game_anim);
 #endif

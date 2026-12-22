@@ -53,9 +53,7 @@ void gui_update_button(void *btn_,void*main_)
 {
         MAIN* main = (MAIN*)main_;
 
-    GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
+
     GUI_ANIM*gui_anim=main->gui_main->gui_anim;
 
     GUIButton* btn = (GUIButton*)btn_;

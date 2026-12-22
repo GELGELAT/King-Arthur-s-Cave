@@ -15,9 +15,7 @@ int actions_tiles_glow_plus_one_amount = 4;
 void actions_mark_tiles(MAIN* main,Vector2 current_pos,Vector2* mark_increments,int amount_increments)
 {
         GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
     for (int i=0;i<amount_increments;i++)
     {
@@ -34,9 +32,7 @@ void actions_mark_tiles(MAIN* main,Vector2 current_pos,Vector2* mark_increments,
 void actions_clear_mark_tiles(MAIN* main)
 {
         GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+ 
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
 
     for (int i =0;i<game_data->maps->cells_map->tilesX;i++)
@@ -50,13 +46,11 @@ void actions_clear_mark_tiles(MAIN* main)
 bool actions_mouse_click_check(MAIN* main,Vector2 mouse_click)
 {
         GAME_DATA*game_data=main->game_main->game_data;
-    GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     int mouse_click_x = mouse_click.x;
     int mouse_click_y = mouse_click.y;
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
-    print_char_map(game_data,tiles_map);
+    print_char_map(main,tiles_map);
     if (tiles_map[mouse_click_x][mouse_click_y]>='1' &&tiles_map[mouse_click_x][mouse_click_y]<='4' )
     {
         return true;
@@ -68,19 +62,17 @@ bool actions_mouse_click_check(MAIN* main,Vector2 mouse_click)
 }
 void init_actions_tiles_queue(MAIN* main)
 {
-        GAME_DATA*game_data=main->game_main->game_data;
     GAME_ANIM*game_anim=main->game_main->game_anim;
-    GUI_DATA*gui_data=main->gui_main->gui_data;
-    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_animation);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_1);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_2);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_3);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_4);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_1);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_2);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_3);
-    vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_4);
+
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_animation);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_1);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_2);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_3);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_4);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_1);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_2);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_3);
+    vanim_append_anim_ptr_to_llist(main,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_line_animation_4);
 
 
 }
