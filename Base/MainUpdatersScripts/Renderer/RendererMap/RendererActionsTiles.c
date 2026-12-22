@@ -6,6 +6,10 @@
 
 void actions_glow_tiles_draw(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     char** map = game_data->maps->actins_map->tiles_glow;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;

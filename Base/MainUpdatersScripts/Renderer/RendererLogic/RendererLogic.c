@@ -3,15 +3,15 @@
 #include "RendererActionsTilesAPI.h"
 #include "RendererEntitiesAPI.h"
 
-void GAME_DRAW(MAIN* main,MAIN* main)
+void GAME_DRAW(MAIN* main)
 {
-    game_draw(game_data,game_anim);
+    game_draw(main);
 }
-void game_draw(MAIN* main,MAIN* main)
+void game_draw(MAIN* main)
 {
-    map_draw(game_data,game_anim);
-    actions_glow_tiles_draw(game_data,game_anim);
-    player_draw(game_data);
-    draw_enemy(game_data,game_anim);
-    fog_draw(game_data,game_anim);
+    map_draw(main);
+    actions_glow_tiles_draw(main);
+    player_draw(main);
+    draw_enemy(main);
+    fog_draw(main);
 }

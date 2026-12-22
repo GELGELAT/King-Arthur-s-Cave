@@ -24,45 +24,57 @@ bool enemy_step_flag = false;
 bool card_using_flag = false;
 int player_action_move_dx[] = {0,1,0,-1,0};
 int player_action_move_dy[] = {-1,0,1,0,0};
-void pos_player_updater(MAIN* main,MAIN* main)
+void pos_player_updater(MAIN* main)
 {
-    player_actions_logic(game_data,game_anim);
-    enemies_actions_logic(game_data,game_anim);
+    player_actions_logic(main);
+    enemies_actions_logic(main);
 }
 void after_step(MAIN* main)
 {
-    player_review(game_data);
-    enemies_finding(game_data,game_anim);
-    enemies_moving(game_data,game_anim);
+    player_review(main);
+    enemies_finding(main);
+    enemies_moving(main);
     enemy_step_flag = false;
 }
 void enemies_actions_logic(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     if (game_data->maps->actins_map->actions_main_queue->size ==0)
     {   
         if (enemy_step_flag)
         {
-            after_step(game_data,game_anim);
+            after_step(main);
         }
     }
 }
-void player_actions_logic(MAIN* main,MAIN* main)
+void player_actions_logic(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     if (game_data->maps->actins_map->actions_main_queue->size ==0&&enemy_step_flag == false) //пока нет активных действий
     {
         
         int player_step_direction=-1;
-        card_actions_logic(game_data); //карты действий
-        moves_actions_logic(game_data,game_anim,&player_step_direction); //движение игорка через движения
+        card_actions_logic(main); //карты действий
+        moves_actions_logic(main,&player_step_direction); //движение игорка через движения
         
     }
 }
 void card_actions_logic(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     if(IsKeyPressed(KEY_ONE) && game_data->maps->actins_map->current_state == 0)
     {
         
-        actions_mark_tiles(game_data,game_data->player->player_pos->position_tiles->pos_tiles,actions_tiles_glow_plus_one,actions_tiles_glow_plus_one_amount);
+        actions_mark_tiles(main,game_data->player->player_pos->position_tiles->pos_tiles,actions_tiles_glow_plus_one,actions_tiles_glow_plus_one_amount);
         game_data->maps->actins_map->current_state = 1;
     }
     if ( game_data->maps->actins_map->current_state == 1)
@@ -73,7 +85,7 @@ void card_actions_logic(MAIN* main)
             Vector2 mouseWorld = GetScreenToWorld2D(mouseScreen, game_data->misc->camera);
             //bool a = actions_mouse_click_check(game_data,(Vector2){mouseWorld.x/64, mouseWorld.y/64});
             //printf("%d\n", a);
-            actions_clear_mark_tiles(game_data);
+            actions_clear_mark_tiles(main);
             game_data->maps->actins_map->current_state = 0;
         }
     }
@@ -82,6 +94,10 @@ void card_actions_logic(MAIN* main)
 
 void moves_actions_logic(MAIN* main,int* player_step_direction)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     if (game_data->maps->actins_map->current_state == 1)
     {
         return;
@@ -119,11 +135,11 @@ void moves_actions_logic(MAIN* main,int* player_step_direction)
 
         if (map[new_tile_x][new_tile_y] == 'f')
         {
-            Item* item = player_ground_check(game_data,game_anim,new_tile_x,new_tile_y);
+            Item* item = player_ground_check(main,new_tile_x,new_tile_y);
             if(item)
             {
-                delete_from_item_anim_queue(game_data,game_anim,item);
-                delete_from_items_map(game_data,item);
+                delete_from_item_anim_queue(main,item);
+                delete_from_items_map(main,item);
             }
             map[old_tile_x][old_tile_y] = 'f';
             map[new_tile_x][new_tile_y] = 'p';

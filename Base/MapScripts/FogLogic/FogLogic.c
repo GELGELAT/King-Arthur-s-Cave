@@ -31,6 +31,10 @@ Vector2 parents_visen_map[9][9][2] = {
 
 void map_in_fog(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     CellsMap *map = game_data->maps->cells_map;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
@@ -45,6 +49,10 @@ void map_in_fog(MAIN* main)
 
 void player_review(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     char** fog_map = game_data->maps->fog_map->grid;
     char** col_map = game_data->maps->collision_map->grid;
     CellsMap* obj_map = game_data->maps->cells_map;

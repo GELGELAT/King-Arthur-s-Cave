@@ -35,7 +35,7 @@ int main(void)
     main->game_main=game_main;
     main->gui_main=gui_main;
     
-    WINDOW_INIT(game_data,gui_main);
+    WINDOW_INIT(main);
     gui_menu_open(main,MENU_START,true,START_MODE);
     while (!WindowShouldClose())
     {
@@ -50,7 +50,7 @@ int main(void)
                 if(gui_main->gui_data->current_menu==MENU_GAME&&main->is_game_init==false)
                 {
                     main->is_game_init=true;
-                    GAME_INIT(game_data,50,50,64,game_anim);  
+                    GAME_INIT(main,50,50,64);  
                 }
                 else if(main->is_game_create==false)
                 {
@@ -64,25 +64,25 @@ int main(void)
                 }
                 break;
             case GAME_MODE:
-                GAME_UPDATE(game_data,game_anim);
-                GUI_UPDATE(gui_main);
+                GAME_UPDATE(main);
+                GUI_UPDATE(main);
                 BeginDrawing();
                     BeginMode2D(game_data->misc->camera);
                         ClearBackground(BLACK);
-                        GAME_DRAW(game_data,game_anim);
+                        GAME_DRAW(main);
                     EndMode2D();
-                    GUI_DRAW(gui_main);
+                    GUI_DRAW(main);
                 EndDrawing();
                 
                 break;
             case PAUSE_MODE:
-                GUI_UPDATE(gui_main);
+                GUI_UPDATE(main);
                 BeginDrawing();
                     BeginMode2D(game_data->misc->camera);
                         ClearBackground(BLACK);
-                        GAME_DRAW(game_data,game_anim);
+                        GAME_DRAW(main);
                     EndMode2D();
-                    GUI_DRAW(gui_main);
+                    GUI_DRAW(main);
                 EndDrawing();
                 if(main->sys_mode==START_MODE)
                 {
