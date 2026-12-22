@@ -29,7 +29,7 @@ Vector2 parents_visen_map[9][9][2] = {
 };
 */
 
-void map_in_fog(GAME_DATA *game_data)
+void map_in_fog(MAIN* main)
 {
     CellsMap *map = game_data->maps->cells_map;
     int tilesX = game_data->maps->cells_map->tilesX;
@@ -43,7 +43,7 @@ void map_in_fog(GAME_DATA *game_data)
     }
 }
 
-void player_review(GAME_DATA *game_data)
+void player_review(MAIN* main)
 {
     char** fog_map = game_data->maps->fog_map->grid;
     char** col_map = game_data->maps->collision_map->grid;

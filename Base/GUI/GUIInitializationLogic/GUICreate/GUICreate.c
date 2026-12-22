@@ -1,5 +1,6 @@
 #include "GUICreateAPI.h"
-#include "GUIMainStruct.h"
+ #include "GameMainStruct.h"
+
 #include <stdlib.h>
 #include <stdbool.h>
 #include "LlistAPI.h"

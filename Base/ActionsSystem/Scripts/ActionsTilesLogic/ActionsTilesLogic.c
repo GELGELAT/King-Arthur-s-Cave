@@ -4,6 +4,7 @@
 #include "MiscScriptsAPI.h"
 #include "AnimationStruct.h"
 #include "VoidAnimWorkAPI.h"
+ 
 
 Vector2 actions_tiles_glow_plus_one[4] = {{0,-1},{1,0},{0,1},{-1,0}};
 int actions_tiles_glow_plus_one_amount = 4;
@@ -11,8 +12,12 @@ int actions_tiles_glow_plus_one_amount = 4;
 
 
 
-void actions_mark_tiles(GAME_DATA* game_data,Vector2 current_pos,Vector2* mark_increments,int amount_increments)
+void actions_mark_tiles(MAIN* main,Vector2 current_pos,Vector2* mark_increments,int amount_increments)
 {
+        GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
     for (int i=0;i<amount_increments;i++)
     {
@@ -26,8 +31,12 @@ void actions_mark_tiles(GAME_DATA* game_data,Vector2 current_pos,Vector2* mark_i
 
 }
 
-void actions_clear_mark_tiles(GAME_DATA* game_data)
+void actions_clear_mark_tiles(MAIN* main)
 {
+        GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
 
     for (int i =0;i<game_data->maps->cells_map->tilesX;i++)
@@ -38,8 +47,12 @@ void actions_clear_mark_tiles(GAME_DATA* game_data)
         }
     }
 }
-bool actions_mouse_click_check(GAME_DATA* game_data,Vector2 mouse_click)
+bool actions_mouse_click_check(MAIN* main,Vector2 mouse_click)
 {
+        GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int mouse_click_x = mouse_click.x;
     int mouse_click_y = mouse_click.y;
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
@@ -53,8 +66,12 @@ bool actions_mouse_click_check(GAME_DATA* game_data,Vector2 mouse_click)
         return false;
     }
 }
-void init_actions_tiles_queue(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void init_actions_tiles_queue(MAIN* main)
 {
+        GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_animation);
     vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_1);
     vanim_append_anim_ptr_to_llist(game_anim,&game_anim->animations->world_animation->tiles_animation->action_tiles_animations->tiles_backlight_glow_effect_animation_2);

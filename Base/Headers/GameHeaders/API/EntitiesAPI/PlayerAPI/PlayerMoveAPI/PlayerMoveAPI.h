@@ -4,7 +4,7 @@
 #include "GameMainTypes.h"
 
 
-void player_attaks(GAME_DATA *game_data, GAME_ANIM *game_anim, int enemy_x, int enemy_y);
+void player_attaks(MAIN* main, int enemy_x, int enemy_y);
 
 
 #endif

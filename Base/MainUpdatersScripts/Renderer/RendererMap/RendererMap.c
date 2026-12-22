@@ -5,7 +5,7 @@
 #include "TexturStruct.h"
 #include "RendererEntitiesAPI.h"
 
-void map_draw(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void map_draw(MAIN* main,MAIN* main)
 {
     CellsMap* o_map = game_data->maps->cells_map;
     Vector2 pos_2 = {game_data->maps->cells_map->tileSize,game_data->maps->cells_map->tileSize};
@@ -20,7 +20,7 @@ void map_draw(GAME_DATA *game_data,GAME_ANIM* game_anim)
         }
     }
 }
-void fog_draw(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void fog_draw(MAIN* main,MAIN* main)
 {
     CellsMap* o_map = game_data->maps->cells_map;
     Vector2 pos_2 = {game_data->maps->cells_map->tileSize,game_data->maps->cells_map->tileSize};
@@ -34,7 +34,7 @@ void fog_draw(GAME_DATA *game_data,GAME_ANIM* game_anim)
         }
     }
 }
-void drawing_objects(GAME_DATA *game_data,GAME_ANIM *game_anim,char** objects,int tile_x,int tile_y,Vector2 pos_1,Vector2 pos_2)
+void drawing_objects(MAIN* main,MAIN* main,char** objects,int tile_x,int tile_y,Vector2 pos_1,Vector2 pos_2)
 {
     draw_floor_wall(game_anim,objects,pos_1,pos_2);
     
@@ -44,7 +44,7 @@ void drawing_objects(GAME_DATA *game_data,GAME_ANIM *game_anim,char** objects,in
     
 }
 
-void draw_floor_wall(GAME_ANIM *game_anim,char** objects,Vector2 pos_1,Vector2 pos_2)
+void draw_floor_wall(MAIN* main,char** objects,Vector2 pos_1,Vector2 pos_2)
 {
     for (int i = 0;i<4;i++)
     {
@@ -72,14 +72,14 @@ void draw_fog(char** objects,Vector2 pos_1,Vector2 pos_2)
     }
 }
 
-void floor_tile_draw(GAME_ANIM* game_anim, Vector2 pos, int frame_index)
+void floor_tile_draw(MAIN* main, Vector2 pos, int frame_index)
 {
     Texture2D tiles_list = game_anim->texturs->world_texturs->tiles_texturs->floor_texturs->ground_floor;
     Rectangle source = game_anim->texturs->world_texturs->tiles_texturs->floor_texturs->frames[frame_index];
     Rectangle dest = {pos.x,pos.y,64,64};
     DrawTexturePro(tiles_list,source,dest,(Vector2){0,0}, 0, WHITE);
 }
-void wall_tile_draw(GAME_ANIM* game_anim, Vector2 pos, int frame_index)
+void wall_tile_draw(MAIN* main, Vector2 pos, int frame_index)
 {
     Texture2D tiles_list = game_anim->texturs->world_texturs->tiles_texturs->wall_texturs->ground_wall;
     Rectangle source = game_anim->texturs->world_texturs->tiles_texturs->wall_texturs->frames[frame_index];

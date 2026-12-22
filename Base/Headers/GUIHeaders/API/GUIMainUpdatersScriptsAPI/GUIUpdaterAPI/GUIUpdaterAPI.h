@@ -3,13 +3,13 @@
 
 #include "GUIMainType.h"
 
-void GUI_UPDATE(GUI_MAIN *gui_main);
+void GUI_UPDATE(MAIN* main);
 
 
 
-void gui_menu_objects_updater(GUI_DATA *gui_data, GUI_ANIM *gui_anim);
+void gui_menu_objects_updater(MAIN* main);
 
-void gui_menu_object_update(void *obj_, void *gui_data_, void *gui_anim_);
+void gui_menu_object_update(void *obj_, void*main_,void*ctx_);
 
 #endif
 

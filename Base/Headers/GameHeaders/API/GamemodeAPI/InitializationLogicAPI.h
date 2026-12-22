@@ -11,48 +11,48 @@
 
 
 
-void WINDOW_INIT(GAME_DATA *game_data, GUI_MAIN *gui_main);
+void WINDOW_INIT(MAIN* main);
 
-void GAME_INIT(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim);
+void GAME_INIT(MAIN* main, int tilesX, int tilesY, int tileSize);
 
-void game_data_init(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize, GAME_ANIM *game_anim);
+void game_data_init(MAIN* main, int tilesX, int tilesY, int tileSize);
 
-void window_init(GAME_DATA *game_data, GUI_MAIN *gui_main);
+void window_init(MAIN* main);
 
-void structurs_init(GAME_DATA *game_data, GAME_ANIM *game_anim, int tilesX, int tilesY, int tileSize);
+void structurs_init(MAIN* main, int tilesX, int tilesY, int tileSize);
 
-void anim_init(GAME_ANIM *game_anim);
+void anim_init(MAIN* main);
 
-void path_init(GAME_DATA *game_data);
+void path_init(MAIN* main);
 
-void items_map_init(GAME_DATA *game_data);
+void items_map_init(MAIN* main);
 
-void allcator_init(GAME_DATA *game_data);
+void allcator_init(MAIN* main);
 
-void player_init(GAME_DATA *game_data);
+void player_init(MAIN* main);
 
-void cells_map_init(GAME_DATA *game_data, int tilesX, int tilesY, int tileSize);
+void cells_map_init(MAIN* main, int tilesX, int tilesY, int tileSize);
 
-void camera_init(GAME_DATA *game_data);
+void camera_init(MAIN* main);
 
-void spawn_pos_init(GAME_DATA *game_data);
-
-
-void collision_map_init(GAME_DATA *game_data);
-
-void action_map_init(GAME_DATA *game_data);
-
-void fog_init(GAME_DATA *game_data);
-
-void cave_init(GAME_DATA *game_data);
-
-void map_objects_init(GAME_DATA *game_data);
-
-void enemy_map_init(GAME_DATA *game_data);
+void spawn_pos_init(MAIN* main);
 
 
-void enemy_init(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void collision_map_init(MAIN* main);
 
-void items_init(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void action_map_init(MAIN* main);
+
+void fog_init(MAIN* main);
+
+void cave_init(MAIN* main);
+
+void map_objects_init(MAIN* main);
+
+void enemy_map_init(MAIN* main);
+
+
+void enemy_init(MAIN* main);
+
+void items_init(MAIN* main);
 
 #endif

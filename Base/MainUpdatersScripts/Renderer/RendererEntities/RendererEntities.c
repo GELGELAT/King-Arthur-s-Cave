@@ -14,10 +14,10 @@
 #include "ItemSpawnAPI.h"
 #include "GameVars.h"
 
-void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
+void draw_enemy_fn(void*enemy_,void *main_, void *ctx_)
 {
     Enemy* cur_enemy = (Enemy*)enemy_;
-    GAME_DATA* game_data=(GAME_DATA*)game_data_;
+    MAIN* main=(GAME_DATA*)game_data_;
     GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
     if (cur_enemy->current_animation != NULL)
     {
@@ -30,14 +30,14 @@ void draw_enemy_fn(void*enemy_,void*game_data_,void*game_anim_)
         draw_animation(cur_enemy->enemy_current_effects->current_attack_animation[0],(Vector2){pos_x-cur_enemy->enemy_animations_effects->effect_attack->alignment_x,pos_y-cur_enemy->enemy_animations_effects->effect_attack->alignment_y},cur_enemy->enemy_animations_effects->effect_attack->size_x,cur_enemy->enemy_animations_effects->effect_attack->size_y,4,0,WHITE);
     }
 }
-void draw_enemy(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void draw_enemy(MAIN* main)
 {
     EnemyMap* enemy_map = game_data->maps->enemy_map;
     LlistManager * move_queue= enemy_map->move_queue;
     llist_activate(move_queue,draw_enemy_fn,game_data,game_anim);
 }
 
-void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2)
+void draw_item(MAIN* main,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2)
 {
     
     int** item_index_map = game_data->maps->items_map->index_map;
@@ -84,7 +84,7 @@ void draw_item(GAME_DATA* game_data,GAME_ANIM* game_anim,char** objects,int x,in
 
 }
 
-void player_draw(GAME_DATA *game_data)
+void player_draw(MAIN* main)
 {
 
      
@@ -104,7 +104,7 @@ void player_draw(GAME_DATA *game_data)
 
 }
 int rand_pos[4][2] = {{0,0},{0,32},{32,0},{32,32}};
-void any_coins_draw(GAME_ANIM* game_anim, Vector2 pos,int coins_type, int frame_index,int pos_index)
+void any_coins_draw(MAIN* main, Vector2 pos,int coins_type, int frame_index,int pos_index)
 {
 
     

@@ -1,3 +1,5 @@
+#include "GUIMenusLogicAPI.h"
+
 #include "LlistAPI.h"
 #include "LlistStruct.h"
 
@@ -6,23 +8,24 @@
 #include "GUIStartMenuAPI.h"
 #include "GUIGameMenuAPI.h"
 #include "GUIPauseMenuAPI.h"
-#include "GUIMenusLogicAPI.h"
-#include "GUIMainStruct.h"
+ 
 #include "GameMainStruct.h"
 #include <stdlib.h>
 #include "MiscScriptsAPI.h"
+#include "GUIDiedMenuAPI.h"
 
 
 ///логика выбора текущего окна меню
-void gui_menu_open(MAIN* main,GUI_MENU_TYPE menu_opening,bool is_delete_previous)
+void gui_menu_open(MAIN* main,GUI_MENU_TYPE menu_opening,bool is_delete_previous,SYSTEM_MODE sys_mode)
 {
-    if(!gui_menu_is_init(main->gui_main->gui_data,menu_opening))
+    main->sys_mode=sys_mode;
+    if(!gui_menu_is_init(main,menu_opening))
     {
             
 
         gui_menu_create(main,menu_opening);
     }
-    gui_menu_manager(main->gui_main->gui_data,main->gui_main->gui_anim,menu_opening,is_delete_previous);
+    gui_menu_manager(main,menu_opening,is_delete_previous);
 }
 void gui_menu_create(MAIN* main,GUI_MENU_TYPE menu)
 {
@@ -38,16 +41,30 @@ void gui_menu_create(MAIN* main,GUI_MENU_TYPE menu)
     {
         gui_menu_create_pause(main);
     }
+    else if (menu == MENU_DIED)
+    {
+        gui_menu_create_died_menu(main);
+    }
     
 }
-bool gui_menu_is_init(GUI_DATA* gui_data,GUI_MENU_TYPE menu)
+bool gui_menu_is_init(MAIN* main,GUI_MENU_TYPE menu)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     return gui_data->menus_info->is_menu_init[menu];
 }
 
 //соберает окно которое будет отрисовываться
-void gui_menu_manager(GUI_DATA* gui_data, GUI_ANIM* gui_anim,GUI_MENU_TYPE menu_opening ,bool is_delete)
+void gui_menu_manager(MAIN* main,GUI_MENU_TYPE menu_opening ,bool is_delete)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     GUI_MENU_TYPE new_menu = menu_opening;
     GUI_MENU_TYPE* old_menu = &gui_anim->current_menu;
     LlistManager** manager_anim = gui_anim->rendering_levels->current_canvas_map;
@@ -65,7 +82,7 @@ void gui_menu_manager(GUI_DATA* gui_data, GUI_ANIM* gui_anim,GUI_MENU_TYPE menu_
             llist_find_and_delete(gui_data->obj_maps->objects_map,
                 gui_menu_manager_match,
                 gui_vobj_full_deleter_struct
-            ,gui_data);
+            ,main);
         gui_data->menus_info->is_menu_init[*old_menu]=false;
     }
     else
@@ -80,25 +97,36 @@ void gui_menu_manager(GUI_DATA* gui_data, GUI_ANIM* gui_anim,GUI_MENU_TYPE menu_
     
     LlistManager* manager_data = gui_data->obj_maps->objects_map;
     llist_check_and_activate(manager_data,gui_menu_manager_match,
-        gui_menu_manager_activate,gui_data,gui_anim);
+        gui_menu_manager_activate,main,NULL);
     gui_anim->current_menu =new_menu;
 
     pr_int(manager_anim[1]->size);
 }
 
 
-bool gui_menu_manager_match(void *obj_, void *gui_data_)
+bool gui_menu_manager_match(void *obj_, void *main_)
 {
-    GUI_DATA*gui_data = (GUI_DATA*)gui_data_;
+        MAIN* main = (MAIN*)main_;
+   GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
+
     gui_main_obj* obj = (gui_main_obj*)obj_;
     if(obj->menu_type == gui_data->current_menu)
     return true;
     return false;
 }
-void gui_menu_manager_activate(void *obj_, void *gui_data_, void *gui_anim_)
+void gui_menu_manager_activate(void *obj_, void *main_, void *ctx_)
 {
-    GUI_DATA*gui_data = (GUI_DATA*)gui_data_;
-    GUI_ANIM*gui_anim = (GUI_ANIM*)gui_anim_;
+         MAIN* main = (MAIN*)main_;
+   GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
+    //GUI_DATA*gui_data = (GUI_DATA*)gui_data_;
     gui_main_obj* obj = (gui_main_obj*)obj_;
     LlistManager* cur_level;
     if(obj->render_level == RENDERING_LEVEL_ZERO)

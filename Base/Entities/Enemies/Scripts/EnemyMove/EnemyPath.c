@@ -5,8 +5,12 @@
 #include "EnemyStruct.h"
 #include "AllocatorAPI.h"
 
-void clear_visited_tiles(GAME_DATA *game_data)
+void clear_visited_tiles(MAIN* main)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
     char** visited_map = game_data->misc->path->visited_tiles;
@@ -23,10 +27,14 @@ void clear_visited_tiles(GAME_DATA *game_data)
 
 
 
-Vector2* path_finding(Allocator* alloc_path,GAME_DATA *game_data,Enemy* enemy,int mode)
+Vector2* path_finding(Allocator* alloc_path,MAIN* main,Enemy* enemy,int mode)
 {
 
-    clear_visited_tiles(game_data);
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+    clear_visited_tiles(main);
     int start_posX = enemy->enemy_position->position_tiles->pos_tiles.x;
     int start_posY = enemy->enemy_position->position_tiles->pos_tiles.y;
     bool find_flag = false;
@@ -86,7 +94,7 @@ Vector2* path_finding(Allocator* alloc_path,GAME_DATA *game_data,Enemy* enemy,in
             if (colid_map[new_x][new_y] == 'p')
             {
                 parent_map[new_x][new_y] = (Vector2){current_x,current_y};
-                return restore_path(alloc_path,game_data,enemy,new_x,new_y);
+                return restore_path(alloc_path,main,enemy,new_x,new_y);
             }
             else if ( mode == 1 &&colid_map[new_x][new_y] != 'w'&& colid_map[new_x][new_y] != 'b' && visited_map[new_x][new_y] != '1')
             {
@@ -105,13 +113,17 @@ Vector2* path_finding(Allocator* alloc_path,GAME_DATA *game_data,Enemy* enemy,in
             }
         }
     }
-    return restore_path(alloc_path,game_data,enemy,-1,-1);
+    return restore_path(alloc_path,main,enemy,-1,-1);
 
 }
 
 int amount;
-Vector2* restore_path(Allocator* alloc_path, GAME_DATA* game_data, Enemy* enemy, int player_pos_x, int player_pos_y)
+Vector2* restore_path(Allocator* alloc_path, MAIN* main, Enemy* enemy, int player_pos_x, int player_pos_y)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Vector2 **parent_map = game_data->misc->path->parents_position_tiles;
 
     // не нашли

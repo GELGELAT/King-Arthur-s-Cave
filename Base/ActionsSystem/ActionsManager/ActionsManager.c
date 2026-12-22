@@ -7,7 +7,7 @@ void init_action_factories()
 {
     (*action_factories)[ATTACK] = action_attacks;
 }
-void action_manager(GAME_DATA* game_data,//for alloc
+void action_manager(MAIN* main,//for alloc
     int object_type,int object_index, //main object
     int* movement_type ,int* action_type ,int during_type, // types and sub types
     int affected_type,int affected_index, //sub object
@@ -21,7 +21,7 @@ void action_manager(GAME_DATA* game_data,//for alloc
     position_pixels,old_tile,new_tile, //pos info
     max_fill,amount_full_anim,speed);
 }
-void action_attacks(GAME_DATA* game_data,//for alloc
+void action_attacks(MAIN* main,//for alloc
     int object_type,int object_index, //main object
     int* movement_type ,int* action_type ,int during_type, // types and sub types
     int affected_type,int affected_index, //sub object
@@ -35,7 +35,7 @@ void action_attacks(GAME_DATA* game_data,//for alloc
         int new_tile_x = new_tile.x;
         int new_tile_y = new_tile.y;
         int index = game_data->maps->enemy_map->index_map[new_tile_x][new_tile_y];
-        //Enemy* enemy = get_enemy_from_enemy_map(game_data,index); 
+        //Enemy* enemy = get_enemy_from_enemy_map(main,index); 
         //FORWARD ATTACK PUNCH      
         Action* attack_punch = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_forward_none,(int[]){ATTACK,ATTACK_PUNCH},END,ENEMY_ASSET,index,
         &game_data->player->player_pos->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,PLAYER_ATTACK_SPEED_ANIM);
@@ -46,7 +46,7 @@ void action_attacks(GAME_DATA* game_data,//for alloc
         //Action* receiving_damage = create_action(game_data->allocators->alloc_data,MAIN_MAP,ENEMY_ASSET,index,RANDOM_MOVING,RECEIVING_DAMAGE,START,-1,-1,
         // &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,ENEMY_RECEIVING_DAMAGE_TIME_ANIM,1,5);
         // moving->queue->beginning_action = receiving_damage;
-        append_action_to_actions_map(game_data,attack_punch);
+        append_action_to_actions_map(main,attack_punch);
     }
 }
     */

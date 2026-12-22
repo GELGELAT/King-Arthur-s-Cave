@@ -12,7 +12,7 @@
 #include "ActionsUpdaterLogicAPI.h"
 #include "ActionStruct.h"
 
-bool zombie_revival_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path)
+bool zombie_revival_move(MAIN* main, Enemy *enemy, Vector2 *path)
 {
     if (enemy->enemy_main->live == ENEMY_STATE_ALIVE)
     {
@@ -35,14 +35,14 @@ bool zombie_revival_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path)
             Vector2 new_tile = enemy->enemy_position->position_tiles->pos_tiles;
             Action* breath = create_action(MAIN_MAP,ENEMY_ASSET,enemy->enemy_main->index,movement_without_moving_none,action_breath_none,START,-1,-1,
             &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,1,1,1);
-            append_action_to_actions_map(game_data,breath);
+            append_action_to_actions_map(main,breath);
             enemy->enemy_main->live = ENEMY_STATE_ALIVE;
         }
         return true;
     }
     return true;
 }
-bool revival_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy) 
+bool revival_check(MAIN* main,Enemy* enemy) 
 {
     if (enemy->enemy_main->name == enemy_texturs[2] && enemy->enemy_animations->skin==RESETTER_ZOMBIE && enemy->enemy_misc->activated == false)
     {
@@ -59,7 +59,7 @@ bool revival_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
         &enemy->enemy_position->position_pixels->pos_pixels,new_tile ,old_tile,1,1,5);
         fall->queue->ending_action=corpse;
 
-        append_action_to_actions_map(game_data,fall);
+        append_action_to_actions_map(main,fall);
         return true;
     }
     return false;

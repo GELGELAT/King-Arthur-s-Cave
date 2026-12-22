@@ -16,7 +16,7 @@ adjacent_walls_map* create_adjacent_walls_map(Allocator* alloc,int tilesX,int ti
     return adjacent_walls_map;
 }
 
-void build_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_walls_map)
+void build_adjacent_walls_map(MAIN* main,adjacent_walls_map* adjacent_walls_map)
 {
     int dx[] = {0,1,1,1,0,-1,-1,-1};
     int dy[] = {-1,-1,0,1,1,1,0,-1};
@@ -48,7 +48,7 @@ void build_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_
         }
     }
 }
-void print_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_walls_map)
+void print_adjacent_walls_map(MAIN* main,adjacent_walls_map* adjacent_walls_map)
 {
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;
@@ -63,7 +63,7 @@ void print_adjacent_walls_map(GAME_DATA* game_data,adjacent_walls_map* adjacent_
     }
 }
 
-void random_filling(GAME_DATA *game_data)
+void random_filling(MAIN* main)
 {
     float percentage_fill = 0.4; //0,4
     float percentage_filling = 0.4;//0.4
@@ -100,7 +100,7 @@ void random_filling(GAME_DATA *game_data)
     }
 }
 
-void cellular_smoothing(GAME_DATA* game_data,adjacent_walls_map* adjacent_walls_map)
+void cellular_smoothing(MAIN* main,adjacent_walls_map* adjacent_walls_map)
 {
     int tilesX = game_data->maps->cells_map->tilesX;
     int tilesY = game_data->maps->cells_map->tilesY;

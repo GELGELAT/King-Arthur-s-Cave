@@ -24,19 +24,19 @@ bool enemy_step_flag = false;
 bool card_using_flag = false;
 int player_action_move_dx[] = {0,1,0,-1,0};
 int player_action_move_dy[] = {-1,0,1,0,0};
-void pos_player_updater(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void pos_player_updater(MAIN* main,MAIN* main)
 {
     player_actions_logic(game_data,game_anim);
     enemies_actions_logic(game_data,game_anim);
 }
-void after_step(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void after_step(MAIN* main)
 {
     player_review(game_data);
     enemies_finding(game_data,game_anim);
     enemies_moving(game_data,game_anim);
     enemy_step_flag = false;
 }
-void enemies_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void enemies_actions_logic(MAIN* main)
 {
     if (game_data->maps->actins_map->actions_main_queue->size ==0)
     {   
@@ -46,7 +46,7 @@ void enemies_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim)
         }
     }
 }
-void player_actions_logic(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void player_actions_logic(MAIN* main,MAIN* main)
 {
     if (game_data->maps->actins_map->actions_main_queue->size ==0&&enemy_step_flag == false) //пока нет активных действий
     {
@@ -57,7 +57,7 @@ void player_actions_logic(GAME_DATA *game_data,GAME_ANIM* game_anim)
         
     }
 }
-void card_actions_logic(GAME_DATA* game_data)
+void card_actions_logic(MAIN* main)
 {
     if(IsKeyPressed(KEY_ONE) && game_data->maps->actins_map->current_state == 0)
     {
@@ -80,7 +80,7 @@ void card_actions_logic(GAME_DATA* game_data)
         
 }
 
-void moves_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim,int* player_step_direction)
+void moves_actions_logic(MAIN* main,int* player_step_direction)
 {
     if (game_data->maps->actins_map->current_state == 1)
     {
@@ -135,7 +135,7 @@ void moves_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim,int* player_s
             game_data->player->player_pos->position_tiles->pos_tiles = new_tile;
             Action* moving = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_forward_none,action_moving_none,END,-1,-1,
             &game_data->player->player_pos->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
-            append_action_to_actions_map(game_data,moving);
+            append_action_to_actions_map(main,moving);
             
             
         
@@ -150,7 +150,7 @@ void moves_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim,int* player_s
             Action* moving = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_back_none,action_moving_none,END,-1,-1,
             &game_data->player->player_pos->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
             mine->queue->ending_action=moving;
-            append_action_to_actions_map(game_data,mine);
+            append_action_to_actions_map(main,mine);
 
             
         }
@@ -173,7 +173,7 @@ void moves_actions_logic(GAME_DATA* game_data,GAME_ANIM* game_anim,int* player_s
             &game_data->player->player_pos->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
             attack->queue->ending_action=moving;
             
-            append_action_to_actions_map(game_data,attack);
+            append_action_to_actions_map(main,attack);
         }
 
         

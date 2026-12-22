@@ -7,12 +7,12 @@
 
 
 
-void main_action_map_updater(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void main_action_map_updater(MAIN* main);
 
-void main_action_map_updater_check(void *action_, void *game_data_, void *game_anim_);
+void main_action_map_updater_check(void *action_, void *main_, void *ctx_);
 
-void effects_action_map_updater(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void effects_action_map_updater(MAIN* main);
 
-void append_action_to_actions_map(GAME_DATA *game_data, Action *action);
+void append_action_to_actions_map(MAIN* main, Action *action);
 
 #endif

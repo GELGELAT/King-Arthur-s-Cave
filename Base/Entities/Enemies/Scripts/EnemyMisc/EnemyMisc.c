@@ -33,7 +33,7 @@ void plus_to_stamina(Enemy* enemy)
 
 }
 
-void enemy_life_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy) 
+void enemy_life_check(MAIN* main,Enemy* enemy) 
 {
     if ( enemy == NULL || enemy->enemy_main->live == 0)
     {
@@ -43,7 +43,7 @@ void enemy_life_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
     if ( enemy->enemy_characteristics->heal_points<=0)
     {
         enemy->enemy_characteristics->heal_points=0;
-        if (revival_check(game_data,game_anim,enemy))
+        if (revival_check(main,enemy))
         {
             
             return;
@@ -60,19 +60,19 @@ void enemy_life_check(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
         &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,MOMENTAL_SPEED_ANIM,1,1);
         fall->queue->ending_action =corpse;
         corpse->queue->ending_action =die;
-        append_action_to_actions_map(game_data,fall);
+        append_action_to_actions_map(main,fall);
         /*
         pr_int(enemy->enemy_main->index);
         game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
         game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
         game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
-        items_drop(game_data,game_anim,enemy,(int)enemy_x,(int)enemy_y);
+        items_drop(main,game_anim,enemy,(int)enemy_x,(int)enemy_y);
         */
 
     }
 }
 int list_drop[4][2] ={{1,0},{1,0},{2,0},{0,1}};
-void items_drop(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy,int enemy_x,int enemy_y)
+void items_drop(MAIN* main,Enemy* enemy,int enemy_x,int enemy_y)
 {
     for (int i = 0;i<4;i++)
     {
@@ -82,7 +82,7 @@ void items_drop(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy,int enemy
             {
                 for (int k = 0;k<list_drop[i][j];k++)
                 {
-                    item_throw(game_data,game_anim,textur(EXP_ASSET,j), enemy_x, enemy_y);
+                    item_throw(main,textur(EXP_ASSET,j), enemy_x, enemy_y);
                 }
             }
             
@@ -92,8 +92,13 @@ void items_drop(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy,int enemy
 
 }
 
-void enemies_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void enemies_rand_spawn(MAIN* main)
 {
+    
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     bool pos_find = false;
     size_t iter_find = 0;
     int pos_x,pos_y;
@@ -132,7 +137,7 @@ void enemies_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
                 }
                 int skin = rand_num_within(0,1);
                 
-                spawn_enemy(game_anim,game_data,pos_x,pos_y,enemy_indexes,j,skin);
+                spawn_enemy(main,pos_x,pos_y,enemy_indexes,j,skin);
                 pos_find = false;
             }
             
@@ -141,8 +146,13 @@ void enemies_rand_spawn(GAME_DATA* game_data,GAME_ANIM* game_anim)
         }
     }
 }
-Enemy* get_enemy_from_enemy_map(GAME_DATA* game_data, int enemy_index)
+Enemy* get_enemy_from_enemy_map(MAIN* main, int enemy_index)
 {
+    
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     if (enemy_index == -1)
     {
         return NULL;

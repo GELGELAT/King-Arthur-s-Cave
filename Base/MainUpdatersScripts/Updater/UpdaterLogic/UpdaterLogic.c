@@ -6,12 +6,12 @@
 #include "PlayerEquipmentAPI.h"
 #include "AnimationsUpdaterAPI.h"
 
-void GAME_UPDATE(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void GAME_UPDATE(MAIN* main,MAIN* main)
 {
     game_update(game_data,game_anim);
 }
 
-void game_update(GAME_DATA *game_data,GAME_ANIM* game_anim)
+void game_update(MAIN* main,MAIN* main)
 {
     pos_player_updater(game_data,game_anim);
     camera_updater(game_data);
@@ -22,7 +22,7 @@ void game_update(GAME_DATA *game_data,GAME_ANIM* game_anim)
     update_equipment_pos(game_data);
 }
 
-void update_animations(GAME_ANIM* game_anim)
+void update_animations(MAIN* main)
 {
     update_all_animations(game_anim);
 }

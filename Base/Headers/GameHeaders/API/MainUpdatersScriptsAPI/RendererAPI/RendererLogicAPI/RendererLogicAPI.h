@@ -3,9 +3,9 @@
 
 #include "GameMainTypes.h"
 
-void GAME_DRAW(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void GAME_DRAW(MAIN* main);
 
-void game_draw(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void game_draw(MAIN* main);
 
 #endif
 

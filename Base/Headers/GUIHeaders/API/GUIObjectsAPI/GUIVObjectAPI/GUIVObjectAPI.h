@@ -3,13 +3,14 @@
 
 #include "GUIEnumType.h"
 #include "GUIMainType.h"
+#include "GameMainTypes.h"
 
 #include "GUIMainObjType.h"
 
 
 gui_main_obj *gui_vobj_create_gui_obj(void *obj_, GUI_OBJ_TYPE obj_type, GUI_MENU_TYPE menu_type, RENDERING_LEVEL_IN_GUI render_level);
 
-void gui_vobj_append(GUI_DATA *gui_data, void *obj_, GUI_OBJ_TYPE obj_type, GUI_MENU_TYPE menu_type, RENDERING_LEVEL_IN_GUI render_level);
+void gui_vobj_append(MAIN* main, void *obj_, GUI_OBJ_TYPE obj_type, GUI_MENU_TYPE menu_type, RENDERING_LEVEL_IN_GUI render_level);
 
 void gui_vobj_draw_object(void *GUI_main_obj_);
 

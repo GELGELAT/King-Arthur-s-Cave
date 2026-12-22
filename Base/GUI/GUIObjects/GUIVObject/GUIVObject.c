@@ -3,7 +3,7 @@
 #include "AllocatorAPI.h"
 #include "GUIMainObjType.h"
 #include "GUIMainObjStruct.h"
-#include "GUIMainStruct.h"
+ 
 #include "LlistAPI.h"
 #include "GUITextAPI.h"
 #include "GUIButtonAPI.h"

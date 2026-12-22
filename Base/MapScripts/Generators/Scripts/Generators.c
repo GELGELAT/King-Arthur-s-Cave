@@ -5,7 +5,7 @@
 #include "AdjacentWallsMapStruct.h"
 #include "CaveGeneratorAPI.h"
 
-void generate_cave_cellular_smoothing(GAME_DATA* game_data)
+void generate_cave_cellular_smoothing(MAIN* main)
 {
     /*
     создаём карту соседних стен

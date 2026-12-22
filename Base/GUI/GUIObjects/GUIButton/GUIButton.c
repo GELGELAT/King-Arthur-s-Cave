@@ -7,7 +7,7 @@
 #include "GUIBoxStruct.h"
 #include "GUIBoxAPI.h"
 #include "GUITextAPI.h"
-#include "GUIMainStruct.h"
+ 
 
 GUIButton* gui_obj_create_button(GUI_DATA *gui_data, 
     Vector2 start_rel_pos, Vector2 end_rel_pos,

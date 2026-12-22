@@ -8,24 +8,24 @@
 #include "ItemTypes.h"
 #include "EnemyTypes.h"
 
-void append_player_anim_to_arr(GAME_ANIM *game_anim, Animation **anim);
+void append_player_anim_to_arr(MAIN* main, Animation **anim);
 
 void draw_animation(Animation *anim, Vector2 pos, int size_x, int size_y, int pos_index, float rotate, Color color);
 
 
-Animation get_item_animation(GAME_ANIM *game_anim, int index);
+Animation get_item_animation(MAIN* main, int index);
 
-void append_item_anim_to_arr(GAME_ANIM *game_anim, Animation *anim);
+void append_item_anim_to_arr(MAIN* main, Animation *anim);
 
-void delete_from_item_anim_queue(GAME_DATA *game_data, GAME_ANIM *game_anim, Item *item);
+void delete_from_item_anim_queue(MAIN* main, Item *item);
 
-void append_item_animation(GAME_ANIM *game_anim, int object_type, int textur_type, int object_id);
+void append_item_animation(MAIN* main, int object_type, int textur_type, int object_id);
 
-void append_to_anim_enemy_list_updater(GAME_DATA *game_data, GAME_ANIM *game_anim, Enemy *enemy);
+void append_to_anim_enemy_list_updater(MAIN* main, Enemy *enemy);
 
-void delete_from_anim_enemy_list_updater(GAME_DATA *game_data, GAME_ANIM *game_anim, Enemy *enemy);
+void delete_from_anim_enemy_list_updater(MAIN* main, Enemy *enemy);
 
-void play_full_animation(GAME_DATA *game_data, Action *action, float directing_x, float directing_y);
+void play_full_animation(MAIN* main, Action *action, float directing_x, float directing_y);
 
 
 

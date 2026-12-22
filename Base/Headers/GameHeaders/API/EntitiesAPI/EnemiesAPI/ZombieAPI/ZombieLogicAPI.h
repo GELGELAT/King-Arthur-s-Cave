@@ -6,9 +6,9 @@
 
 
 
-bool zombie_revival_move(GAME_DATA *game_data, Enemy *enemy, Vector2 *path);
+bool zombie_revival_move(MAIN* main, Enemy *enemy, Vector2 *path);
 
-bool revival_check(GAME_DATA *game_data, GAME_ANIM *game_anim, Enemy *enemy);
+bool revival_check(MAIN* main, Enemy *enemy);
 
 #endif
 

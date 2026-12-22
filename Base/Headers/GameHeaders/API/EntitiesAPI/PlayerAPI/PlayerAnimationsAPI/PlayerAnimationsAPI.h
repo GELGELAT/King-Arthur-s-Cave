@@ -6,9 +6,9 @@
 
 
 
-void player_anim_init(GAME_DATA *game_data, GAME_ANIM *game_anim);
+void player_anim_init(MAIN* main);
 
-void init_player_animations(GAME_DATA *game_data);
+void init_player_animations(MAIN* main);
 
 int get_current_animation(Animation *current_animation);
 

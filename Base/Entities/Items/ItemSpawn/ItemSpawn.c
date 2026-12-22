@@ -12,21 +12,25 @@
 #include <stdlib.h>
 #include <LlistAPI.h>
 
-Item* spawn_item(GAME_DATA* game_data,GAME_ANIM* game_anim,int pos_x,int pos_y,char* item_type)
+Item* spawn_item(MAIN* main,int pos_x,int pos_y,char* item_type)
 {
-    Item* item = create_item(game_anim,items_indices,pos_x,pos_y,item_type);
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+    Item* item = create_item(main,items_indices,pos_x,pos_y,item_type);
     
     
-    append_to_items_map(game_data,item);
+    append_to_items_map(main,item);
     CellsMap* objects_map = game_data->maps->cells_map;
     if (objects_map->cells[pos_x][pos_y]->objects[1] == NULL)
     {
         objects_map->cells[pos_x][pos_y]->objects[1] = item_type;
     }
-    append_item_anim_to_arr(game_anim,item->cur_anim);
+    append_item_anim_to_arr(main,item->cur_anim);
     return item;
 }
-Item* create_item(GAME_ANIM* game_anim,int index,int pos_x,int pos_y,char* item_type)
+Item* create_item(MAIN* main,int index,int pos_x,int pos_y,char* item_type)
 {
     Allocator* alloc = create_alloc(sizeof(Item)+sizeof(ItemMain)
     +sizeof(ItemPos)+sizeof(ItemPixelsPos)+sizeof(ItemTilesPos)+sizeof(Animation)+sizeof(Animation*));
@@ -52,7 +56,7 @@ Item* create_item(GAME_ANIM* game_anim,int index,int pos_x,int pos_y,char* item_
     int* item_info = get_item_type_textur_type(item_type);
     if (item_info !=NULL)
     {
-        item->item_main->anim = create_item_animation(game_anim,item_info[0],item_info[1],item->item_main->index);
+        item->item_main->anim = create_item_animation(main,item_info[0],item_info[1],item->item_main->index);
         free(item_info);
     }
     item->cur_anim=&item->item_main->anim;
@@ -60,8 +64,12 @@ Item* create_item(GAME_ANIM* game_anim,int index,int pos_x,int pos_y,char* item_
 }
 
 
-void append_to_items_map(GAME_DATA* game_data,Item* item)
+void append_to_items_map(MAIN* main,Item* item)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     int pos_x = item->item_position->position_tiles->pos_tiles.x;
     int pos_y = item->item_position->position_tiles->pos_tiles.y;
     int index = item->item_main->index;
@@ -69,8 +77,12 @@ void append_to_items_map(GAME_DATA* game_data,Item* item)
     map->index_map[pos_x][pos_y] = index;
     llist_append(map->items_map,item);
 }
-void delete_from_items_map(GAME_DATA* game_data,Item* item)
+void delete_from_items_map(MAIN* main,Item* item)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     LlistManager * map = game_data->maps->items_map->items_map;
     llist_find_and_delete(map,item_match,item_deleter,item);
 }
@@ -87,8 +99,12 @@ void item_deleter(void* item_)
     Item* item = (Item*) item_;
     destroy_allocator(item->alloc);
 }
-Item* item_get_by_index(GAME_DATA* game_data,int index)
+Item* item_get_by_index(MAIN* main,int index)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     LlistManager * map = game_data->maps->items_map->items_map;
     return llist_find(map,item_match_by_index,(void*)(intptr_t)index);
 }
@@ -100,8 +116,12 @@ bool item_match_by_index(void* item1_,void * index_)
     return 1;
     return 0;
 }
-Animation create_item_animation(GAME_ANIM* game_anim,int object_type,int textur_type,int object_id)
+Animation create_item_animation(MAIN* main,int object_type,int textur_type,int object_id)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     Animation anim;
     if (object_type ==EXP_ASSET)
     {   

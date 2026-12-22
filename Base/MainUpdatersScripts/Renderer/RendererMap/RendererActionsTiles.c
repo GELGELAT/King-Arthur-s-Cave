@@ -4,7 +4,7 @@
 #include "AnimationStruct.h"
 #include "AnimationsLogicAPI.h"
 
-void actions_glow_tiles_draw(GAME_DATA* game_data,GAME_ANIM* game_anim)
+void actions_glow_tiles_draw(MAIN* main)
 {
     char** map = game_data->maps->actins_map->tiles_glow;
     int tilesX = game_data->maps->cells_map->tilesX;

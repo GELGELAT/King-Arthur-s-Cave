@@ -24,51 +24,56 @@ void draw_animation(Animation* anim,Vector2 pos,int size_x,int size_y,int pos_in
     Rectangle dest = {pos.x+rand_pos[pos_index][0],pos.y+rand_pos[pos_index][1],size_x,size_y};
     DrawTexturePro(anim->texture,anim->cur_frameRec,dest,(Vector2){0,0}, rotate, color);
 }
-void append_player_anim_to_arr(GAME_ANIM* game_anim,Animation** anim)
+void append_player_anim_to_arr(MAIN* main,Animation** anim)
 {
-    vanim_append_anim_2_ptr_to_llist(game_anim,anim);
+
+    vanim_append_anim_2_ptr_to_llist(main,anim);
 
 }
 
-void append_item_anim_to_arr(GAME_ANIM* game_anim,Animation* anim)
+void append_item_anim_to_arr(MAIN* main,Animation* anim)
 {
-    vanim_append_anim_ptr_to_llist(game_anim,anim);
+    vanim_append_anim_ptr_to_llist(main,anim);
     
 }
 
-void delete_from_item_anim_queue(GAME_DATA* game_data,GAME_ANIM* game_anim,Item* item)
+void delete_from_item_anim_queue(MAIN* main,Item* item)
 {
-    vanim_delete_anim_ptr_from_llist(game_anim,item->cur_anim);
+    vanim_delete_anim_ptr_from_llist(main,item->cur_anim);
 }
 
 
 
-void append_to_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
+void append_to_anim_enemy_list_updater(MAIN* main,Enemy* enemy)
 {//связали монстра с анимацией и апдейтором
     if (enemy->current_animation != NULL)
     { 
-        vanim_append_anim_2_ptr_to_llist(game_anim,enemy->current_animation);
+        vanim_append_anim_2_ptr_to_llist(main,enemy->current_animation);
     }
     if (enemy->enemy_current_effects->current_attack_animation[0] == NULL)
     {
-        vanim_append_anim_2_ptr_to_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
+        vanim_append_anim_2_ptr_to_llist(main,enemy->enemy_current_effects->current_attack_animation);
     }
         
 }
-void delete_from_anim_enemy_list_updater(GAME_DATA* game_data,GAME_ANIM* game_anim,Enemy* enemy)
+void delete_from_anim_enemy_list_updater(MAIN* main,Enemy* enemy)
 {
-    vanim_delete_anim_2_ptr_from_llist(game_anim,enemy->enemy_current_effects->current_attack_animation);
-    vanim_delete_anim_2_ptr_from_llist(game_anim,enemy->current_animation);
+    vanim_delete_anim_2_ptr_from_llist(main,enemy->enemy_current_effects->current_attack_animation);
+    vanim_delete_anim_2_ptr_from_llist(main,enemy->current_animation);
 }
-void play_full_animation(GAME_DATA* game_data,Action* action,float directing_x,float directing_y)
+void play_full_animation(MAIN* main,Action* action,float directing_x,float directing_y)
 {
     
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
     if (action->misc->max_fill == 2)
     {
         Animation* current_animation;
         if (action->object->object_type == ENEMY_ASSET)
         {
-            Enemy* enemy = get_enemy_from_enemy_map(game_data,action->object->object_index);
+            Enemy* enemy = get_enemy_from_enemy_map(main,action->object->object_index);
             current_animation = enemy->current_animation[0];
         }
         else if (action->object->object_type == PLAYER_ASSET)

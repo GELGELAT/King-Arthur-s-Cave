@@ -19,9 +19,16 @@
 #include "AssetsAnimSpeedEnumsTypes.h"
 #include "EnemyLogicEnumsTypes.h"
 #include "TextursLogicAPI.h"
+ 
 
-void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Action* action)
+void random_movement_action_update( MAIN* main,Action* action)
 {
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
+    
     int during_type = action->main->during_type;
     if (during_type == END)
     {
@@ -41,12 +48,12 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             Action* beginning_action = action->queue->beginning_action;
             if (beginning_action !=NULL)
             {
-                append_action_to_actions_map(game_data,beginning_action);
+                append_action_to_actions_map(main,beginning_action);
             }
             if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
-                Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                 if (action_type[0] == MOVING)
                 {
                     enemy->current_animation[0] = &enemy->enemy_animations->walk;
@@ -118,16 +125,16 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                     {
                         if (action_type[0] == ATTACK)
                         {
-                            player_attaks(game_data,game_anim,action->pos->new_tile.x,action->pos->new_tile.y);
+                            player_attaks(main,action->pos->new_tile.x,action->pos->new_tile.y);
                         }
                     }
                     else if (object_type == ENEMY_ASSET)
                     {
                         int enemy_index = action->object->object_index;
-                        Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                        Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                         if (action_type[0] == ATTACK)
                         {
-                            enemy_attack(game_data,enemy);
+                            enemy_attack(main,enemy);
                         }
                         else if (action_type[0] == DIE)
                         {
@@ -135,7 +142,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         }
                         
                     }
-                    append_action_to_actions_map(game_data,ending_action);
+                    append_action_to_actions_map(main,ending_action);
                     next_action_flag = true;
                 }
 
@@ -146,10 +153,10 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         if (action_type[0] == DIE)
                         {
                             int enemy_index = action->object->object_index;
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             int enemy_x = (int)enemy->enemy_position->position_tiles->pos_tiles.x;
                             int enemy_y = (int)enemy->enemy_position->position_tiles->pos_tiles.y;
-                            items_drop(game_data,game_anim,enemy,(int)enemy_x,(int)enemy_y);
+                            items_drop(main,game_anim,enemy,(int)enemy_x,(int)enemy_y);
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
@@ -157,7 +164,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         else
                         {
                             int enemy_index = action->object->object_index;
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             enemy->current_animation[0] = &enemy->enemy_animations->breathe;
                             enemy->current_animation[0]->currentFrame =rand_num_within(0,3);
                         }
@@ -196,12 +203,12 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             Action* beginning_action = action->queue->beginning_action;
             if (beginning_action !=NULL)
             {
-                append_action_to_actions_map(game_data,beginning_action);
+                append_action_to_actions_map(main,beginning_action);
             }
             if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
-                Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                 if (action_type[0] == MOVING)
                 {
                     enemy->current_animation[0] = &enemy->enemy_animations->walk;
@@ -239,7 +246,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                 }
                 //player_animation_direction(-directing_x,-directing_y,game_data->player);
             }
-            play_full_animation(game_data,action,directing_x,directing_y);
+            play_full_animation(main,action,directing_x,directing_y);
         
             
             *current_state = FIRST_STAGE;
@@ -291,12 +298,12 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                     {
                         int enemy_index = action->object->object_index;
                         
-                        Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
-                        Enemy* enemy_accepting = get_enemy_from_enemy_map(game_data,action->object->affected_index);
+                        Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
+                        Enemy* enemy_accepting = get_enemy_from_enemy_map(main,action->object->affected_index);
                         
                         
-                        enemy_fast_attack(game_data,game_anim,enemy,enemy_accepting);
-                        enemy_life_check(game_data,game_anim,enemy_accepting);
+                        enemy_fast_attack(main,enemy,enemy_accepting);
+                        enemy_life_check(main,enemy_accepting);
                     }
                 }
             }
@@ -325,7 +332,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         }
                         
                     }
-                    append_action_to_actions_map(game_data,ending_action);
+                    append_action_to_actions_map(main,ending_action);
                     next_action_flag = true;
                 }
 
@@ -337,10 +344,10 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         {
                             
                             int enemy_index = action->object->object_index;
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             int enemy_x = (int)enemy->enemy_position->position_tiles->pos_tiles.x;
                             int enemy_y = (int)enemy->enemy_position->position_tiles->pos_tiles.y;
-                            items_drop(game_data,game_anim,enemy,(int)enemy_x,(int)enemy_y);
+                            items_drop(main,enemy,(int)enemy_x,(int)enemy_y);
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
@@ -348,7 +355,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         else
                         {
                             int enemy_index = action->object->object_index;
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             enemy->current_animation[0] = &enemy->enemy_animations->breathe;
                             enemy->current_animation[0]->currentFrame =rand_num_within(0,3);
                         }
@@ -387,12 +394,12 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
             Action* beginning_action = action->queue->beginning_action;
             if (beginning_action !=NULL)
             {
-                append_action_to_actions_map(game_data,beginning_action);
+                append_action_to_actions_map(main,beginning_action);
             }
             if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
-                Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                 if (action_type[0] == MOVING)
                 {
                     enemy->current_animation[0] = &enemy->enemy_animations->walk;
@@ -482,12 +489,12 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                     {
                         int enemy_index = action->object->object_index;
                         
-                        Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
-                        Enemy* enemy_accepting = get_enemy_from_enemy_map(game_data,action->object->affected_index);
+                        Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
+                        Enemy* enemy_accepting = get_enemy_from_enemy_map(main,action->object->affected_index);
                         
                         
-                        enemy_fast_attack(game_data,game_anim,enemy,enemy_accepting);
-                        enemy_life_check(game_data,game_anim,enemy_accepting);
+                        enemy_fast_attack(main,enemy,enemy_accepting);
+                        enemy_life_check(main,enemy_accepting);
                     }
                 }
             }
@@ -516,7 +523,7 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         }
                         
                     }
-                    append_action_to_actions_map(game_data,ending_action);
+                    append_action_to_actions_map(main,ending_action);
                     next_action_flag = true;
                 }
 
@@ -528,10 +535,10 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         {
                             
                             int enemy_index = action->object->object_index;
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             int enemy_x = (int)enemy->enemy_position->position_tiles->pos_tiles.x;
                             int enemy_y = (int)enemy->enemy_position->position_tiles->pos_tiles.y;
-                            items_drop(game_data,game_anim,enemy,(int)enemy_x,(int)enemy_y);
+                            items_drop(main,enemy,(int)enemy_x,(int)enemy_y);
                             game_data->maps->cells_map->cells[enemy_x][enemy_y]->objects[2] = NULL;
                             game_data->maps->collision_map->grid[enemy_x][enemy_y] = 'f';
                             game_data->maps->enemy_map->index_map[enemy_x][enemy_y] = -1;
@@ -539,13 +546,13 @@ void random_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Act
                         else
                         {
                             int enemy_index = action->object->object_index;
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                             if (enemy->enemy_characteristics->heal_points >0)
                             {
                                 enemy->current_animation[0] = &enemy->enemy_animations->breathe;
                                enemy->current_animation[0]->currentFrame =rand_num_within(0,3);
                             }
-                            enemy_life_check(game_data,game_anim,enemy);
+                            enemy_life_check(main,enemy);
 
                         }
                         

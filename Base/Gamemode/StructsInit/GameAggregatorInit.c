@@ -17,6 +17,8 @@ GAME_DATA* create_game_data()
     Allocator* alloc_path = create_alloc(1024);
     Allocator* alloc = create_alloc(sizeof(GAME_DATA)+sizeof(Maps)+sizeof(Allocators)+sizeof(Misc)+sizeof(MonitorSize));
     GAME_DATA* game_data = alloc_alloc(alloc,sizeof(GAME_DATA));
+    
+
     game_data->alloc=alloc;
     Maps* maps = alloc_alloc(alloc,sizeof(Maps));
     Allocators* allocs = alloc_alloc(alloc,sizeof(Allocators));

@@ -13,7 +13,7 @@ void action_deleter(void *action);
 
 bool action_fill_check(void *data_);
 
-void action_activation(void *action_, void *game_data_, void *game_anim_);
+void action_activation(void *action_, void *main_, void *ctx_);
 
 #endif
 

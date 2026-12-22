@@ -20,9 +20,16 @@
 #include "AssetsAnimSpeedEnumsTypes.h"
 #include "EnemyLogicEnumsTypes.h"
 #include "TextursLogicAPI.h"
+ 
 
-void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Action* action)
+void forward_movement_action_update(MAIN* main,Action* action)
 {
+
+    GAME_DATA*game_data=main->game_main->game_data;
+    GAME_ANIM*game_anim=main->game_main->game_anim;
+    GUI_DATA*gui_data=main->gui_main->gui_data;
+    GUI_ANIM*gui_anim=main->gui_main->gui_anim;
+
     int during_type = action->main->during_type;
     if (during_type == END)
     {
@@ -44,12 +51,12 @@ void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
             Action* beginning_action = action->queue->beginning_action;
             if (beginning_action !=NULL)
             {
-                append_action_to_actions_map(game_data,beginning_action);
+                append_action_to_actions_map(main,beginning_action);
             }
             if (object_type == ENEMY_ASSET)
             {
                 int enemy_index = action->object->object_index;
-                Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                 if (action_type[0] == MOVING)
                 {
                     
@@ -93,14 +100,14 @@ void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                 }
                 player_animation_direction(directing_x,directing_y,game_data->player);
             }
-            play_full_animation(game_data,action,directing_x,directing_y);
+            play_full_animation(main,action,directing_x,directing_y);
             
             *current_state = FIRST_STAGE;
         }
         if (*current_state==FIRST_STAGE)
         {
             //int enemy_index = action->object->object_index;
-            //Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+            //Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
             if (action_type[1] == ATTACK_PUNCH)
             {
                 //pr_int(enemy->enemy_current_effects->current_attack_animation[0]->currentFrame);
@@ -160,12 +167,12 @@ void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                     {
                         if (action_type[0] == ATTACK)
                         {
-                            player_attaks(game_data,game_anim,action->pos->new_tile.x,action->pos->new_tile.y);
-                            Enemy* enemy = get_enemy_from_enemy_map(game_data,action->object->affected_index);
+                            player_attaks(main,action->pos->new_tile.x,action->pos->new_tile.y);
+                            Enemy* enemy = get_enemy_from_enemy_map(main,action->object->affected_index);
                             Action* receiving_damage = create_action(MAIN_MAP,action->object->affected_type,action->object->affected_index,
                                 movement_random_moving_none,(int[]){RECEIVING_DAMAGE,NONE},START,-1,-1,
                             &enemy->enemy_position->position_pixels->pos_pixels,action->pos->new_tile,action->pos->new_tile,ENEMY_RECEIVING_DAMAGE_TIME_ANIM,1,5);
-                            append_action_to_actions_map(game_data,receiving_damage);
+                            append_action_to_actions_map(main,receiving_damage);
                             
                         }
                         else if (action_type[0] == MINE)
@@ -182,17 +189,17 @@ void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                     else if (object_type == ENEMY_ASSET)
                     {
                         int enemy_index = action->object->object_index;
-                        Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                        Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                         if (action_type[0] == ATTACK)
                         {
-                            enemy_attack(game_data,enemy);
+                            enemy_attack(main,enemy);
                             if (enemy->enemy_current_effects->current_attack_animation[0]!=NULL)
                             {
                                 enemy->enemy_current_effects->current_attack_animation[0] = NULL;
                             }
                         }
                     }
-                    append_action_to_actions_map(game_data,ending_action);
+                    append_action_to_actions_map(main,ending_action);
                     next_action_flag = true;
                 }
 
@@ -201,7 +208,7 @@ void forward_movement_action_update(GAME_DATA* game_data,GAME_ANIM* game_anim,Ac
                     if (object_type == ENEMY_ASSET)
                     {
                         int enemy_index = action->object->object_index;
-                        Enemy* enemy = get_enemy_from_enemy_map(game_data,enemy_index);
+                        Enemy* enemy = get_enemy_from_enemy_map(main,enemy_index);
                         enemy->current_animation[0] = &enemy->enemy_animations->breathe;
                         enemy->current_animation[0]->currentFrame =rand_num_within(0,3);
                         if (enemy->enemy_animations->skin == CHICKEN_ZOMBIE || enemy->enemy_animations->skin == ARM_ZOMBIE)
