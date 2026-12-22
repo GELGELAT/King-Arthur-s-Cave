@@ -12,7 +12,6 @@ typedef struct GAME_DATA
     Maps *maps;
     Allocators *allocators;
     Misc *misc;
-    bool is_game_init;
     Allocator* alloc;
 } GAME_DATA;
 

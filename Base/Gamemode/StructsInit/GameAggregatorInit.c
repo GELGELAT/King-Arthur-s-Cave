@@ -29,7 +29,6 @@ GAME_DATA* create_game_data()
     game_data->allocators->alloc_data = alloc_data; 
     game_data->allocators->alloc_misc = alloc_path; 
     game_data->allocators->alloc_struct=alloc_struct;
-    game_data->is_game_init=false;
     return game_data;
 }
 

@@ -46,8 +46,8 @@ int main(void)
                 EndDrawing();
                 if(gui_main->gui_data->current_menu==MENU_GAME&&main->is_game_init==false)
                 {
-                    game_data->is_game_init=true;
-                    GAME_INIT(game_data,50,50,64,game_anim);
+                    main->is_game_init=true;
+                    GAME_INIT(game_data,50,50,64,game_anim);  
                 }
                 else if(main->is_game_create==false)
                 {

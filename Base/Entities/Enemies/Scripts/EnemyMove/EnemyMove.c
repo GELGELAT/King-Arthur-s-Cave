@@ -36,7 +36,7 @@ void enemy_moving(void* enemy_,void* game_data_,void* game_anim_)
 {
     Enemy* enemy = (Enemy*)enemy_;
     GAME_DATA* game_data=(GAME_DATA*)game_data_;
-    GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
+    //GAME_ANIM*game_anim=(GAME_ANIM*)game_anim_;
     Allocator* alloc_path = create_alloc(1024*1024);
     int** id_map = game_data->maps->enemy_map->index_map;
     CellsMap* objecta_map = game_data->maps->cells_map;
