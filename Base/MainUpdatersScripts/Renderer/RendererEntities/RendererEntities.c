@@ -45,7 +45,6 @@ void draw_enemy(MAIN* main)
 
 void draw_item(MAIN* main,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2)
 {
-    
     GAME_DATA*game_data=main->game_main->game_data;
 
     int** item_index_map = game_data->maps->items_map->index_map;

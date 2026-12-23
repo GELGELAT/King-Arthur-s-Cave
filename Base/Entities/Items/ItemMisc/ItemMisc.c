@@ -148,7 +148,7 @@ void equipments_rand_spawn(MAIN* main)
                         rand_pos = rand_pos_within(tilesX,tilesY,items_spawn_zones[i][1],items_spawn_zones[i][0],mode[i]);
                         pos_x = rand_pos.x;
                         pos_y = rand_pos.y;
-                        if (col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
+                        if (col_map[pos_x][pos_y] != 'w'&&col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
                         {
                             if (col_map[pos_x][pos_y] == 'w')
                             {
