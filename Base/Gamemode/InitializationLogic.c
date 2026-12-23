@@ -319,5 +319,6 @@ void items_init(MAIN* main)
    // spawn_item(game_data,game_anim,posX+1,posY-1,textur(WEAPON_ASSET,3));
 
     equipments_rand_spawn(main);
+    food_rand_spawn( main);
 
 }

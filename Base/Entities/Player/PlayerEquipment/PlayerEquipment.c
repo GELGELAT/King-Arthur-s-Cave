@@ -131,7 +131,7 @@ void apply_equipment(MAIN* main,Player* player,int item_type,int index)
     else if (item_type == WEAPON_ASSET)
     {
         player->player_stats->player_characteristics->min_physical_damage = weapon_stats[index];
-        player->player_stats->player_characteristics->max_physical_damage = weapon_stats[index];
+        player->player_stats->player_characteristics->max_physical_damage = weapon_stats[index]+15;
         player->current_animations->current_equipment_anim->current_sword_anim[0] = sword_list[index];
         currant_sword_anim= sword_list[index];
     }

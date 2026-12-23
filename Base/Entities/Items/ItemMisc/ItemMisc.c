@@ -173,3 +173,58 @@ void equipments_rand_spawn(MAIN* main)
         }
     }
 }
+void food_rand_spawn(MAIN* main)
+{
+    GAME_DATA*game_data=main->game_main->game_data;
+
+
+    CellsMap* map =game_data->maps->cells_map;
+    bool pos_find = false;
+    int pos_x,pos_y;
+    int tilesX = game_data->maps->cells_map->tilesX;
+    int tilesY = game_data->maps->cells_map->tilesY;
+    Vector2 rand_pos;
+    char** col_map = game_data->maps->collision_map->grid;
+    int items_amount[4][2][3] = {{{2,2,1},{2,2,1}},{{1,1,2},{1,1,2}},{{2,2,0},{5,4,3}},{{3,2,0},{5,4,3}}};
+    char** items_type[2] ={coins_texturs,heals_texturs};
+    float items_spawn_zones[4][2] = {{0,0.15},{0.15,0.1},{0.25,0.1},{0.35}};
+    int mode[] = {0,0,0,1};
+    for (int i =0;i<4;i++)
+    {
+        for (int j =0;j<2;j++)
+        {
+            for (int k =0;k <3;k++)
+            {
+                
+                for (int p = 0; p<items_amount[i][j][k];p++)
+                {
+                    while (!pos_find)
+                    {
+                        rand_pos = rand_pos_within(tilesX,tilesY,items_spawn_zones[i][1],items_spawn_zones[i][0],mode[i]);
+                        pos_x = rand_pos.x;
+                        pos_y = rand_pos.y;
+                        if (col_map[pos_x][pos_y] != 'w'&&col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
+                        {
+                            if (col_map[pos_x][pos_y] == 'w')
+                            {
+                                col_map[pos_x][pos_y] = 'f';
+                                map->cells[pos_x][pos_y]->objects[0] = textur(FLOOR_ASSET,-1);
+                            }
+                            pos_find = true;
+                        }
+                        
+                        
+                    }
+                    char** item_type = items_type[j];
+                    spawn_item(main,pos_x,pos_y,item_type[k]);
+                    
+                    pos_find = false;
+                }
+                
+            }
+            
+            
+            
+        }
+    }
+}
