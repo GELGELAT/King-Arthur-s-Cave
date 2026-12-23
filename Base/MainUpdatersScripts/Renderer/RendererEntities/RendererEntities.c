@@ -13,6 +13,7 @@
 #include "AnimationsLogicAPI.h"
 #include "ItemSpawnAPI.h"
 #include "GameVars.h"
+#include "MiscScriptsAPI.h"
 
 void draw_enemy_fn(void*enemy_,void *main_, void *ctx_)
 {
@@ -62,6 +63,7 @@ void draw_item(MAIN* main,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2
     {
         if (objects[1]==armor_chest_texturs[i])
         {
+            
             draw_animation(anim,pos_1,64,64,4,0,WHITE);
         }
         else if (objects[1]==weapon_texturs[i])
@@ -85,6 +87,7 @@ void draw_item(MAIN* main,char** objects,int x,int y,Vector2 pos_1,Vector2 pos_2
         }
         else if (objects[1]==experience_texturs[i])
         {
+            pr_float(111);
             draw_animation(anim,pos_1,32,32,pos_index,0,WHITE);
         }
     }

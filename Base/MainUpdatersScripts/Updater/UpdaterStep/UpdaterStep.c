@@ -20,6 +20,8 @@
 #include "ActionsUpdaterLogicAPI.h"
 #include "ItemSpawnAPI.h"
 #include "StructursStruct.h"
+#include "MiscScriptsAPI.h"
+#include "ActionsManagerAPI.h"
 
 bool enemy_step_flag = false;
 bool card_using_flag = false;
@@ -65,12 +67,17 @@ void player_actions_logic(MAIN* main)
 void card_actions_logic(MAIN* main)
 {
     GAME_DATA*game_data=main->game_main->game_data;
-
     if(IsKeyPressed(KEY_ONE) && game_data->maps->actins_map->current_state == 0)
     {
-        
         actions_mark_tiles(main,game_data->player->player_pos->position_tiles->pos_tiles,actions_tiles_glow_plus_one,actions_tiles_glow_plus_one_amount);
         game_data->maps->actins_map->current_state = 1;
+        game_data->player->action_manager=1;
+    }
+    if(IsKeyPressed(KEY_TWO) && game_data->maps->actins_map->current_state == 0)
+    {
+        actions_mark_tiles(main,game_data->player->player_pos->position_tiles->pos_tiles,actions_tiles_glow_romb,actions_tiles_glow_romb_amount);
+        game_data->maps->actins_map->current_state = 1;
+        game_data->player->action_manager=2;
     }
     if ( game_data->maps->actins_map->current_state == 1)
     {
@@ -78,10 +85,15 @@ void card_actions_logic(MAIN* main)
         {
             Vector2 mouseScreen = GetMousePosition();
             Vector2 mouseWorld = GetScreenToWorld2D(mouseScreen, game_data->misc->camera);
-            //bool a = actions_mouse_click_check(game_data,(Vector2){mouseWorld.x/64, mouseWorld.y/64});
-            //printf("%d\n", a);
-            actions_clear_mark_tiles(main);
-            game_data->maps->actins_map->current_state = 0;
+            bool a = actions_mouse_click_check(main,(Vector2){mouseWorld.x/64, mouseWorld.y/64});
+            if(a)
+            {
+                actions_clear_mark_tiles(main);
+                game_data->maps->actins_map->current_state = 0;
+                actions_manager(main,(Vector2){mouseWorld.x/64, mouseWorld.y/64});
+                
+            }
+            
         }
     }
         

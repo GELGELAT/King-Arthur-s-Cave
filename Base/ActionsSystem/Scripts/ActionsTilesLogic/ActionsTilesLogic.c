@@ -8,7 +8,8 @@
 
 Vector2 actions_tiles_glow_plus_one[4] = {{0,-1},{1,0},{0,1},{-1,0}};
 int actions_tiles_glow_plus_one_amount = 4;
-
+Vector2 actions_tiles_glow_romb[8] = {{0,-2},{0,2},{2,0},{-2,0},{1,-1},{-1,-1},{1,1},{-1,1}};
+int actions_tiles_glow_romb_amount = 8;
 
 
 
@@ -50,7 +51,7 @@ bool actions_mouse_click_check(MAIN* main,Vector2 mouse_click)
     int mouse_click_x = mouse_click.x;
     int mouse_click_y = mouse_click.y;
     char** tiles_map = game_data->maps->actins_map->tiles_glow;
-    print_char_map(main,tiles_map);
+    //print_char_map(main,tiles_map);
     if (tiles_map[mouse_click_x][mouse_click_y]>='1' &&tiles_map[mouse_click_x][mouse_click_y]<='4' )
     {
         return true;

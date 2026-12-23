@@ -155,7 +155,7 @@ void enemy_moving(void* enemy_,void *main_, void *ctx_)
         //enemy_attack(main,enemy);
         
     }
-    else if (game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='m'||game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='r')
+    else if (game_data->maps->collision_map->grid[(int)path[0].x][(int)path[0].y]=='m')
     {
         
         if (enemy->enemy_animations->skin == CHICKEN_ZOMBIE || enemy->enemy_animations->skin == ARM_ZOMBIE)
