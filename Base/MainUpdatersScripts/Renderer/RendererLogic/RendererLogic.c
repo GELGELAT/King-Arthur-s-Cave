@@ -15,5 +15,5 @@ void game_draw(MAIN* main)
     player_draw(main);
     draw_enemy(main);
     structurs_draw(main);
-    fog_draw(main);
+    //fog_draw(main);
 }

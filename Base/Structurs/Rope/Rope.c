@@ -11,11 +11,35 @@
   #include "AnimationsLogicAPI.h"
     #include "VoidAnimWorkAPI.h"
   #include "PlayerStruct.h"
-
+    #include "TextursLogicAPI.h"
 void rope_spawn(MAIN* main)
 {
     Rope* rope =main->game_main->game_data->struc->rope;
-        main->game_main->game_data->struc->rope->pos->pos_rel=(Vector2){main->game_main->game_data->player->player_pos->position_tiles->pos_tiles.x+1,main->game_main->game_data->player->player_pos->position_tiles->pos_tiles.y};
+    int pos_x,pos_y;
+    bool pos_find = false;
+    char** col_map = main->game_main->game_data->maps->collision_map->grid;
+ int tilesX = main->game_main->game_data->maps->cells_map->tilesX;
+    int tilesY = main->game_main->game_data->maps->cells_map->tilesY;
+        float items_spawn_zones[4][2] = {{0,0.15},{0.15,0.1},{0.25,0.1},{0.35}};
+    CellsMap* map =main->game_main->game_data->maps->cells_map;
+
+    Vector2 rand_pos;
+    while (!pos_find)
+                    {
+                        rand_pos = rand_pos_within(tilesX,tilesY,items_spawn_zones[0][1],items_spawn_zones[0][0],0);
+                        pos_x = rand_pos.x;
+                        pos_y = rand_pos.y;
+                        if (col_map[pos_x][pos_y] != 'w'&&col_map[pos_x][pos_y] != 'p'&& col_map[pos_x][pos_y] != 'b')
+                        {
+                            if (col_map[pos_x][pos_y] == 'w')
+                            {
+                                col_map[pos_x][pos_y] = 'f';
+                                map->cells[pos_x][pos_y]->objects[0] = textur(FLOOR_ASSET,-1);
+                            }
+                            pos_find = true;
+                        }
+                    }
+        main->game_main->game_data->struc->rope->pos->pos_rel=(Vector2){rand_pos.x+1,rand_pos.y};
 
     //rope->pos->pos_rel.x=
     main->game_main->game_data->maps->collision_map->grid[(int)rope->pos->pos_rel.x][(int)rope->pos->pos_rel.y]='r';

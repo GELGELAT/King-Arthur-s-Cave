@@ -167,7 +167,7 @@ void camera_init(MAIN* main)
     camera.target = game_data->player->player_pos->position_pixels->pos_pixels;;
     camera.offset = (Vector2){ game_data->misc->monitor_size->monitor_width/2.0f, game_data->misc->monitor_size->monitor_height/2.0f };
     camera.rotation = 0.0f;
-    camera.zoom = 1.0f;
+    camera.zoom = 0.4f;
     game_data->misc->camera = camera;
     
 }
@@ -302,7 +302,7 @@ void enemy_init(MAIN* main)
    //spawn_enemy(game_anim,game_data,posX-1,posY+1,enemy_indexes,2,1);
    // spawn_enemy(game_anim,game_data,posX+1,posY-1,enemy_indexes,3,0);
     
-  enemies_rand_spawn(main);
+  //enemies_rand_spawn(main);
 
                 
 }
@@ -318,6 +318,7 @@ void items_init(MAIN* main)
    // spawn_item(game_data,game_anim,posX+1,posY+1,textur(WEAPON_ASSET,2));
    // spawn_item(game_data,game_anim,posX+1,posY-1,textur(WEAPON_ASSET,3));
 
-    equipments_rand_spawn(main);
+    //equipments_rand_spawn(main);
+    food_rand_spawn( main);
 
 }
