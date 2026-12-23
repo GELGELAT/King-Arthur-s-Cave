@@ -1,52 +1,97 @@
-/*
 #include "ActionsManagerAPI.h"
+#include "EnemyLogicEnumsTypes.h"
+#include "ActionsEnumsTypes.h"
+#include "AssetsAnimSpeedEnumsTypes.h"
+#include "ActionsVars.h"
+#include "AssetsLogicEnumsTypes.h"
+#include "AssetsLogicVars.h"
+#include "EnemyStruct.h"
+#include "GameMainStruct.h"
+#include "ActionStruct.h"
+#include "GameMapsStruct.h"
+#include <stddef.h>
+#include "ActionStructursInitAPI.h"
 
-CreateActions(* action_factories)[10];
-
-void init_action_factories()
+#include "PlayerStruct.h"
+#include "MiscScriptsAPI.h"
+ #include "StructursStruct.h"
+#include <stdio.h>
+#include "ActionsUpdaterLogicAPI.h"
+void actions_manager(MAIN* main,Vector2 new_pos)
 {
-    (*action_factories)[ATTACK] = action_attacks;
-}
-void action_manager(MAIN* main,//for alloc
-    int object_type,int object_index, //main object
-    int* movement_type ,int* action_type ,int during_type, // types and sub types
-    int affected_type,int affected_index, //sub object
-    Vector2* position_pixels,Vector2 old_tile,Vector2 new_tile, //pos info
-    float max_fill,float amount_full_anim,float speed) //during
-{
-    (*action_factories)[action_type[0]](game_data,//for alloc
-    object_type,object_index, //main object
-    movement_type ,action_type ,during_type, // types and sub types
-    affected_type,affected_index, //sub object
-    position_pixels,old_tile,new_tile, //pos info
-    max_fill,amount_full_anim,speed);
-}
-void action_attacks(MAIN* main,//for alloc
-    int object_type,int object_index, //main object
-    int* movement_type ,int* action_type ,int during_type, // types and sub types
-    int affected_type,int affected_index, //sub object
-    Vector2* position_pixels,Vector2 old_tile,Vector2 new_tile, //pos info
-    float max_fill,float amount_full_anim,float speed) //during
-{
-    
-    if (action_type[1]==ATTACK_PUNCH)
+    pr_int(111111);
+    int old_tile_x = main->game_main->game_data->player->player_pos->position_tiles->pos_tiles.x;
+    int old_tile_y = main->game_main->game_data->player->player_pos->position_tiles->pos_tiles.y;
+    int new_tile_x = new_pos.x;
+    int new_tile_y = new_pos.y;
+    Player* player = main->game_main->game_data->player;
+    Vector2 new_tile = {new_tile_x,new_tile_y};
+    Vector2 old_tile = {old_tile_x,old_tile_y};
+    GAME_DATA*game_data=main->game_main->game_data;
+    char** map = game_data->maps->collision_map->grid;
+    printf("%c",map[new_tile_x][new_tile_y]);
+    if(player->action_manager==1)
     {
-        //Allocator* alloc =create_alloc(1024);
-        int new_tile_x = new_tile.x;
-        int new_tile_y = new_tile.y;
-        int index = game_data->maps->enemy_map->index_map[new_tile_x][new_tile_y];
-        //Enemy* enemy = get_enemy_from_enemy_map(main,index); 
-        //FORWARD ATTACK PUNCH      
-        Action* attack_punch = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_forward_none,(int[]){ATTACK,ATTACK_PUNCH},END,ENEMY_ASSET,index,
-        &game_data->player->player_pos->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,PLAYER_ATTACK_SPEED_ANIM);
-        Action* moving = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_back_none,action_moving_none,END,-1,-1,
-        &game_data->player->player_pos->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
-        attack_punch->queue->ending_action=moving;
-        
-        //Action* receiving_damage = create_action(game_data->allocators->alloc_data,MAIN_MAP,ENEMY_ASSET,index,RANDOM_MOVING,RECEIVING_DAMAGE,START,-1,-1,
-        // &enemy->enemy_position->position_pixels->pos_pixels,old_tile,new_tile,ENEMY_RECEIVING_DAMAGE_TIME_ANIM,1,5);
-        // moving->queue->beginning_action = receiving_damage;
-        append_action_to_actions_map(main,attack_punch);
+        if (map[new_tile_x][new_tile_y] == 'f')
+        {
+
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'w'))
+        {
+
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'b'))
+        {
+            
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'r'))
+        {
+            
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'm'))
+        {
+            pr_int(111111);
+            int index = game_data->maps->enemy_map->index_map[new_tile_x][new_tile_y];
+            Vector2 new_tile = {new_tile_x,new_tile_y};
+            Vector2 old_tile = {old_tile_x,old_tile_y};
+            Action* attack1 = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_forward_none,action_attack_none,END,ENEMY_ASSET,index,
+            &game_data->player->player_pos->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,PLAYER_ATTACK_SPEED_ANIM);
+            Action* moving1 = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_back_none,action_moving_none,END,-1,-1,
+            &game_data->player->player_pos->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
+            attack1->queue->ending_action=moving1;
+
+            Action* attack2 = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_forward_none,action_attack_none,END,ENEMY_ASSET,index,
+            &game_data->player->player_pos->position_pixels->pos_pixels,old_tile,new_tile,PLAY_FULL_ANIM,1,PLAYER_ATTACK_SPEED_ANIM);
+            Action* moving2 = create_action(MAIN_MAP,PLAYER_ASSET,-1,movement_back_none,action_moving_none,END,-1,-1,
+            &game_data->player->player_pos->position_pixels->pos_pixels,new_tile ,old_tile,PLAY_FULL_ANIM,2,PLAYER_WALK_SPEED_ANIM);
+            moving1->queue->ending_action=attack2;
+            attack2->queue->ending_action=moving2;
+            
+            append_action_to_actions_map(main,attack1);
+        }
     }
+    else if(player->action_manager==2)
+    {
+        if (map[new_tile_x][new_tile_y] == 'f')
+        {
+
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'w'))
+        {
+
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'b'))
+        {
+            
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'r'))
+        {
+            
+        }
+        else if ((map[new_tile_x][new_tile_y] == 'm'))
+        {
+
+        }
+    }
+    player->action_manager =0;
 }
-    */

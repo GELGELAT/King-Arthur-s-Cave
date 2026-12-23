@@ -11,6 +11,7 @@ sizeof(PlayerHeadAnimations)+sizeof(PlayerEquipmentOffsetPos)+sizeof(HeadOffsetP
 sizeof(Animation*)+sizeof(Animation*)+sizeof(Animation*));
     Player* player = alloc_alloc(alloc,sizeof(Player));
     player->alloc=alloc;
+    player->action_manager=0;
     PlayerExp* player_exp = alloc_alloc(alloc,sizeof(PlayerExp));
     player_exp->experience_points = 0;
     player_exp->level = 0;

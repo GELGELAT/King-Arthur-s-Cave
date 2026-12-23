@@ -61,6 +61,7 @@ CellsMap* create_cells_map(int tilesX, int tilesY, int tileSize)
         for (int y = 0; y< tilesY;y++)
         {
             object->cells[x][y] = create_cell(alloc);
+            object->cells[x][y]->objects[1]=NULL; ///ПОБЕДАААААААААААААААААА
             object->cells[x][y]->positin = (Vector2){x*tileSize,y*tileSize};
 
         }

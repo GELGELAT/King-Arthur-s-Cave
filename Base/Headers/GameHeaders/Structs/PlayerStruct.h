@@ -149,5 +149,6 @@ typedef struct Player
     PlayerCurrentAnimations* current_animations;
     PlayerAnimations* player_anim;
     Allocator* alloc;
+    int action_manager;
 }Player;
 #endif

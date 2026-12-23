@@ -4,6 +4,7 @@
 #include "AssetsLogicVars.h"
 #include "TexturStruct.h"
 #include "RendererEntitiesAPI.h"
+#include "MiscScriptsAPI.h"
 
 void map_draw(MAIN* main)
 {
@@ -19,6 +20,7 @@ void map_draw(MAIN* main)
         for(int y = 0;y<game_data->maps->cells_map->tilesY;y++)
         {
             Vector2 pos_1 = game_data->maps->cells_map->cells[y][x]->positin;
+            
             drawing_objects(main,o_map->cells[y][x]->objects,x,y,pos_1,pos_2);
              
         }
