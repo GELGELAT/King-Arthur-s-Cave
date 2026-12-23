@@ -107,7 +107,7 @@ void enemies_rand_spawn(MAIN* main)
     Vector2 rand_pos;
     char** col_map = game_data->maps->collision_map->grid;
     //int enemies_amount[4][4] = {{3,2,1,0},{2,3,1,0},{0,2,3,1},{0,0,2,3}};
-    int enemies_amount[4][4] = {{10,20,5,10},{0,20,10,5},{0,10,5,2},{5,20,0,0}};
+    int enemies_amount[4][4] = {{10,20,5,10},{0,20,10,5},{0,10,5,2},{5,5,0,0}};
     float enemies_spawn_zones[4][2] = {{0,0.15},{0.15,0.1},{0.25,0.1},{0.35}};
     int mode[] = {0,0,0,1};
     for (int i =0;i<4;i++)

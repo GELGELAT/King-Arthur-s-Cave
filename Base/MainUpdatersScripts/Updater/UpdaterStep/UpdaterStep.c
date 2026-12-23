@@ -66,14 +66,16 @@ void player_actions_logic(MAIN* main)
 }
 void card_actions_logic(MAIN* main)
 {
+    main->game_main->game_data->player;
     GAME_DATA*game_data=main->game_main->game_data;
-    if(IsKeyPressed(KEY_ONE) && game_data->maps->actins_map->current_state == 0)
+    if(IsKeyPressed(KEY_ONE) && game_data->maps->actins_map->current_state == 0&&main->game_main->game_data->player->player_stats->player_exp->experience_points>=30)
     {
+
         actions_mark_tiles(main,game_data->player->player_pos->position_tiles->pos_tiles,actions_tiles_glow_plus_one,actions_tiles_glow_plus_one_amount);
         game_data->maps->actins_map->current_state = 1;
         game_data->player->action_manager=1;
     }
-    if(IsKeyPressed(KEY_TWO) && game_data->maps->actins_map->current_state == 0)
+    if(IsKeyPressed(KEY_TWO) && game_data->maps->actins_map->current_state == 0&&main->game_main->game_data->player->player_stats->player_exp->experience_points>=15)
     {
         actions_mark_tiles(main,game_data->player->player_pos->position_tiles->pos_tiles,actions_tiles_glow_romb,actions_tiles_glow_romb_amount);
         game_data->maps->actins_map->current_state = 1;
