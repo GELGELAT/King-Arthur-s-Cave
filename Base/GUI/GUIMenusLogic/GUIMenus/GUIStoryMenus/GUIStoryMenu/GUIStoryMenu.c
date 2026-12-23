@@ -19,13 +19,13 @@ void gui_menu_create_story_menu(MAIN* main)
     DARKBLUE);
     gui_vobj_append(main,name_box,BOX,MENU_STORY,RENDERING_LEVEL_FIRST);
 
-    char* name_txt=gui_misc_get_txt("Jewels have been stolen from the kingdom.\nFind them and do not return without them.");
+    char* name_txt=gui_misc_get_txt("You are a miner who has fallen underground!\nTry to make your way back to the surface.");
     GUIText* name_text = gui_obj_create_text(main,name_txt,
-    (Vector2){3,2},(Vector2){37,7},30,GOLD);
+    (Vector2){3,2},(Vector2){37,7},35,GOLD);
     gui_vobj_append(main,name_text,TEXT,MENU_STORY,RENDERING_LEVEL_SECOND);
 
     //// КНОПКА ПРОДОЛЖЕНИЯ
-    char* play_txt=gui_misc_get_txt(" Yes ");
+    char* play_txt=gui_misc_get_txt("     Yes     ");
     GUIButton* start_btn = gui_obj_create_button(main,
     (Vector2){14,8},(Vector2){26,10},
     play_txt,gui_btn_join_to_game,main,RED,FULL_BUTTON);

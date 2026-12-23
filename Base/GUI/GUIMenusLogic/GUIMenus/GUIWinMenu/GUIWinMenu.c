@@ -8,7 +8,12 @@
 #include "GUIVObjectAPI.h"
 #include "GUIMenusLogicAPI.h"
 #include "GUIPauseMenuAPI.h"
-
+#include "PlayerStruct.h"
+#include <stdint.h>
+#include <stdlib.h>
+#include "GUITextStruct.h"
+#include "GUIButtonStruct.h"
+#include "GUIGameMenuAPI.h"
 void gui_menu_create_win_menu(MAIN* main)
 {
     GUI_MAIN*gui_main=main->gui_main;
@@ -29,11 +34,15 @@ void gui_menu_create_win_menu(MAIN* main)
     gui_vobj_append(main,name_text,TEXT,MENU_WIN,RENDERING_LEVEL_SECOND);
 
     //// КНОПКА СТАТИСТИКА
-    char* txt_settings=gui_misc_get_txt("  Stats  ");
-    GUIButton* btn_settings = gui_obj_create_button(main,
+    char* STAT_txt=gui_misc_get_txt("0");
+    GUIButton* player_STAT = gui_obj_create_button(main,
     (Vector2){14,8},(Vector2){26,10},
-    txt_settings,NULL,NULL,RED,FULL_BUTTON);
-    gui_vobj_append(main,btn_settings,BUTTON,MENU_WIN,RENDERING_LEVEL_FIRST);
+    STAT_txt,gui_btn_dinamic_txt,NULL,RED,50);
+    player_STAT->btn_info->btn_click->dinamic_txt=true;
+    player_STAT->btn_info->dinamic_txt=&main->game_main->game_data->player->player_stats->player_coins->coins;
+    player_STAT->ctx=player_STAT;
+    gui_vobj_append(main,player_STAT,BUTTON,MENU_WIN,RENDERING_LEVEL_FIRST);
+
 
     //// КНОПКА ВЫХОД В ГЛАВНОЕ МЕНЮ
     char* txt_exit=gui_misc_get_txt("Exit to menu");

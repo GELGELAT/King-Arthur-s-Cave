@@ -54,7 +54,7 @@ void window_init(MAIN* main)
     GUI_MAIN*gui_main=main->gui_main;
     InitWindow(800,600,"tishanooboos");
     
-    //ToggleFullscreen();
+    ToggleFullscreen();
     int monitor_width = GetScreenWidth();
     int monitor_height = GetScreenHeight();
     
